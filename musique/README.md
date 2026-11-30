@@ -21,7 +21,9 @@ au tableau plus bas — contre 12 Mo pour tout le reste de l'application après
 R8. **Mise à jour du 03/11** : le propriétaire a relevé le plafond à **150 Mo**
 pour faire entrer les 23 morceaux de נעם שפייר et de Ianir (environ 146 Mo au
 total). **Mise à jour du 26/11** : il l'a relevé à **230 Mo** pour dix
-morceaux de Shneor Lerer et neuf du Yanuka (224,2 Mo au total). Ce qui suit
+morceaux de Shneor Lerer et neuf du Yanuka (224,2 Mo au total). **Mise à
+jour du 30/11** : il l'a relevé à **300 Mo** pour treize autres morceaux de
+Shneor Lerer (292,1 Mo au total). Ce qui suit
 décrit l'état antérieur. Le garde-fou du test, relevé trois fois (40 → 80 → 110 → 130), était
 au bout. Il n'a pas bougé depuis, et ne bougera pas sans décision explicite.
 
@@ -78,7 +80,7 @@ prochain échange, quand les autres auront un nom.
 | `yosef_karduner` | 6,6 Mo |
 | `niggoun_08`, `niggoun_09`, `niggoun_16` *(3 sans titre)* | 27,4 Mo |
 
-**16 morceaux, 96,4 Mo.** L'APK est à 139,4 Mo d'audio sur 42 morceaux.
+**16 morceaux, 96,4 Mo.** La version Play est à 207,3 Mo d'audio sur 55 morceaux (30/11).
 
 > Cet inventaire est régénéré depuis les fichiers, pas tenu à la main.
 

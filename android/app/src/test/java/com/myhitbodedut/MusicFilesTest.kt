@@ -119,7 +119,13 @@ class MusicFilesTest {
      * La cinquième, le 26/11, encore sur décision explicite du propriétaire
      * (« Relever le plafond »), pour dix morceaux de Shneor Lerer et neuf du
      * Yanuka : 224,2 Mo au total, 139,4 pour la version Play. 230 n'est pas
-     * davantage une réserve. Et la version Play a sa propre limite de taille,
+     * davantage une réserve.
+     *
+     * La sixième, le 30/11, encore sur décision explicite du propriétaire, pour
+     * treize autres morceaux de Shneor Lerer (même accord écrit) : 292,1 Mo au
+     * total, 207,3 pour la version Play. Le seuil passe à 300.
+     *
+     * Et la version Play a sa propre limite de taille,
      * qui ne se relève pas d'ici (PUBLICATION_PLAY_STORE.md § 2, ligne « Taille »).
      */
     @Test
@@ -127,14 +133,14 @@ class MusicFilesTest {
         val octets = embarques().sumOf { it.length() }
         val mo = octets / 1_048_576.0
         assertTrue(
-            "audio embarqué : %.1f Mo. Seuil relevé cinq fois ".format(mo) +
-                "(40 → 80 → 110 → 130 → 150 → 230). Le correctif est de n'embarquer qu'une " +
+            "audio embarqué : %.1f Mo. Seuil relevé six fois ".format(mo) +
+                "(40 → 80 → 110 → 130 → 150 → 230 → 300). Le correctif est de n'embarquer qu'une " +
                 "sélection et de laisser le reste dans musique/, que " +
                 "MusicActivity sait déjà ouvrir depuis le téléphone — pas de " +
-                "relever une sixième fois, et surtout pas de télécharger à " +
+                "relever une septième fois, et surtout pas de télécharger à " +
                 "la demande : l'édition complète ne déclare INTERNET que pour le " +
                 "vol en ligne, et c'est une propriété revendiquée.",
-            mo < 230.0,
+            mo < 300.0,
         )
     }
 
@@ -205,7 +211,8 @@ class MusicFilesTest {
         // Yanuka, המלך בשדה, נעם שפייר et יניר קילינסקי (Ianir) : § 3.2. Liste écrite en
         // entier, pas un préfixe : chaque morceau ajouté à Play passe par ici.
         // 26/11 : neuf niggounim du Yanuka (accord oral) et dix morceaux de Shneor Lerer
-        // (accord écrit du 21/11), sur décision du propriétaire.
+        // (accord écrit du 21/11), sur décision du propriétaire. 30/11 : treize autres
+        // morceaux de Shneor Lerer, même accord, sur décision du propriétaire.
         val autorises = listOf(
             "chabad_shabbos_shneor_lerer",
             "chabad_yamim_noraim_shneor_lerer",
@@ -223,9 +230,22 @@ class MusicFilesTest {
             "ianir_kol_bayaar",
             "ianir_mirage",
             "ianir_yohanan_hasandlar",
+            "lerer_acheinu",
             "lerer_ani_maamin",
             "lerer_anim_zemirot",
+            "lerer_berditchever_nigun",
+            "lerer_chabad_jazz",
+            "lerer_hanuka_songs",
+            "lerer_keli_ata",
+            "lerer_ki_hinei_kachomer",
             "lerer_nigun_abaal_shem_tov_for_babies",
+            "lerer_nigun_shabbat_yom_tov",
+            "lerer_oy_rebbe_piano",
+            "lerer_oyfn_pripetchik",
+            "lerer_passover_melodies",
+            "lerer_purim_songs",
+            "lerer_shamil_nigun",
+            "lerer_yaale_tachanuneinu",
             "nigunim_for_neshama_shneor_lerer",
             "relaxing_chabad_melodies_shneor_lerer",
             "shpayer_afilou",

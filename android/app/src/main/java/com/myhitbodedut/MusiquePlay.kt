@@ -16,6 +16,8 @@ internal data class Bundled(val id: String, val rawRes: Int, val titleRes: Int)
  * Yanuka (accord déclaré oral — l'écrit reste à obtenir) et dix morceaux de
  * Shneor Lerer (accord écrit du 21/11 : son nom à côté de la musique,
  * application gratuite, pas de téléchargement des fichiers).
+ * Entrés le 30/11, sur décision du propriétaire : treize autres morceaux de
+ * Shneor Lerer, même accord écrit (dossier Drive de l'artiste).
  */
 internal object MusiquePlay {
     val MORCEAUX = listOf(
@@ -61,5 +63,18 @@ internal object MusiquePlay {
         Bundled("lerer_anim_zemirot", R.raw.lerer_anim_zemirot, R.string.track_lerer_anim_zemirot),
         Bundled("lerer_ani_maamin", R.raw.lerer_ani_maamin, R.string.track_lerer_ani_maamin),
         Bundled("lerer_nigun_abaal_shem_tov_for_babies", R.raw.lerer_nigun_abaal_shem_tov_for_babies, R.string.track_lerer_nigun_abaal_shem_tov_for_babies),
+        Bundled("lerer_acheinu", R.raw.lerer_acheinu, R.string.track_lerer_acheinu),
+        Bundled("lerer_berditchever_nigun", R.raw.lerer_berditchever_nigun, R.string.track_lerer_berditchever_nigun),
+        Bundled("lerer_keli_ata", R.raw.lerer_keli_ata, R.string.track_lerer_keli_ata),
+        Bundled("lerer_ki_hinei_kachomer", R.raw.lerer_ki_hinei_kachomer, R.string.track_lerer_ki_hinei_kachomer),
+        Bundled("lerer_oy_rebbe_piano", R.raw.lerer_oy_rebbe_piano, R.string.track_lerer_oy_rebbe_piano),
+        Bundled("lerer_oyfn_pripetchik", R.raw.lerer_oyfn_pripetchik, R.string.track_lerer_oyfn_pripetchik),
+        Bundled("lerer_shamil_nigun", R.raw.lerer_shamil_nigun, R.string.track_lerer_shamil_nigun),
+        Bundled("lerer_yaale_tachanuneinu", R.raw.lerer_yaale_tachanuneinu, R.string.track_lerer_yaale_tachanuneinu),
+        Bundled("lerer_hanuka_songs", R.raw.lerer_hanuka_songs, R.string.track_lerer_hanuka_songs),
+        Bundled("lerer_purim_songs", R.raw.lerer_purim_songs, R.string.track_lerer_purim_songs),
+        Bundled("lerer_passover_melodies", R.raw.lerer_passover_melodies, R.string.track_lerer_passover_melodies),
+        Bundled("lerer_nigun_shabbat_yom_tov", R.raw.lerer_nigun_shabbat_yom_tov, R.string.track_lerer_nigun_shabbat_yom_tov),
+        Bundled("lerer_chabad_jazz", R.raw.lerer_chabad_jazz, R.string.track_lerer_chabad_jazz),
     )
 }
