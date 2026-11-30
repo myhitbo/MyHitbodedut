@@ -28,7 +28,7 @@ comprise, et ce qu'elle contient (vérifié, `AndroidManifest.xml` et
 | --- | --- |
 | Hitbodedout | Séance minutée en service de premier plan, sujet facultatif, hitbodedout guidée, « je ne sais pas quoi dire », journal, parcours, paliers et trophées, célébration |
 | Barrière du matin | `GateService` + `BlockerView` sur les applications choisies (`AppPickerActivity`), fenêtre horaire, report, Shabbat / fête |
-| Musique | 55 morceaux livrés dans la version Play depuis le 30/11 (§ 3.2 ; 42 du 26/11 au 30/11, 23 du 16/11 au 26/11, 26 avant), morceaux ajoutés par le sélecteur de fichiers, lecture écran éteint |
+| Musique | 66 fichiers livrés dans la version Play depuis le 30/11 (§ 3.2 ; 42 du 26/11 au 30/11, 23 du 16/11 au 26/11, 26 avant), morceaux ajoutés par le sélecteur de fichiers, lecture écran éteint |
 | Textes | Siddour, Tehilim, Tikoun haKlali, Likoutei Tefilot par sujet, 'hizouk, bibliothèque, livres, Halakha (Yalkout Yossef), hilloulot, recherche globale |
 | Calendrier | Zmanim (KosherJava), calendrier hébraïque, Birkat haLevana, alerte « Chabbat dans 3 h », boussole vers Jérusalem |
 | Vol | Zmanim et prières en vol, rappels (Tefilat haDerekh, Omer), **route d'un numéro de vol (adsbdb)** ; le suivi en direct (OpenSky) n'est pas dans la version Play tant qu'il n'y a pas de relais (§ 3.1) |
@@ -56,7 +56,7 @@ comprise, et ce qu'elle contient (vérifié, `AndroidManifest.xml` et
 | `compileSdk` | 36, avec le plugin Android 8.11.1 (était 8.7.3) | ≥ `targetSdk` | **Fait** |
 | `minSdk` | 26 | aucune contrainte | OK |
 | Format | APK pour GitHub ; **AAB** pour Play (`-Pplay=true bundleFullRelease`, flux `play.yml`) | **AAB** obligatoire pour une nouvelle app | **Fait** — AAB 1.0 signé par la clé d'envoi le 15/11 : 89,1 Mo avec les 26 morceaux de `MusiquePlay.kt` (28,5 Mo le 29/10 avec 3 morceaux) ; `play-3` du 17/11 (versionCode 4, version 1.3) : 80,7 Mo avec 23 morceaux, contrôlé le 22/11 (signature, manifeste, contenu) |
-| Taille | `res/raw` ≈ 110 Mo (82 Mo d'audio AAC pour la version GitHub, 30 Mo de JSON) ; version Play : 26 morceaux, environ 70 Mo d'audio (état du 03/11) ; version GitHub : 56 morceaux, environ 146 Mo ; le site ne livre que les 26 de la version Play (§ 3.2). **Depuis le 26/11** : version Play et site, 42 morceaux, 139,4 Mo d'audio ; version GitHub, 75 morceaux, 224,2 Mo. **Depuis le 30/11** : version Play et site, 55 morceaux, 207,3 Mo d'audio, donc au-delà de 200 Mo (avertissement en données mobiles) ; version GitHub, 88 morceaux, 292,1 Mo | Module de base ≤ 500 Mo compressés ; au-delà de 200 Mo, avertissement non bloquant en données mobiles | OK — vérifié |
+| Taille | `res/raw` ≈ 110 Mo (82 Mo d'audio AAC pour la version GitHub, 30 Mo de JSON) ; version Play : 26 morceaux, environ 70 Mo d'audio (état du 03/11) ; version GitHub : 56 morceaux, environ 146 Mo ; le site ne livre que les 26 de la version Play (§ 3.2). **Depuis le 26/11** : version Play et site, 42 morceaux, 139,4 Mo d'audio ; version GitHub, 75 morceaux, 224,2 Mo. **Depuis le 30/11** : version Play et site, 66 fichiers, 403,6 Mo d'audio, donc au-delà de 200 Mo (avertissement en données mobiles) et à une soixantaine de Mo de la limite ; version GitHub, 99 fichiers, 488,4 Mo | Module de base ≤ 500 Mo compressés ; au-delà de 200 Mo, avertissement non bloquant en données mobiles | OK — vérifié |
 | Bibliothèques natives | aucune `.so` | page mémoire 16 Ko exigée pour les `.so` ciblant API 35+ | Sans objet — vérifié |
 | Signature | clé de dev pour GitHub ; `play.yml` exige la clé d'envoi (secrets `PLAY_*`) et refuse un AAB signé par la clé de dev | clé d'envoi privée + Play App Signing | **Fait le 15/11** : clé d'envoi créée, secrets `PLAY_*` posés (§ 5.1, § 5.2) ; empreinte dans `play/A_FAIRE.md` |
 | `versionCode` | `1 + github.run_number` | strictement croissant | OK, à garder |
@@ -228,7 +228,7 @@ confidentialité le décrivent (§ 6.1).
 
 ### 3.2 Droits sur la musique livrée **(bloquant à la revue)**
 
-88 morceaux sont embarqués dans la version GitHub depuis le 30/11 (292,1 Mo en tout ; 55 dans la version Play et le site, 207,3 Mo — 75 et 224,2 Mo, puis 42 et 139,4 Mo du 26/11 au 30/11), dont des enregistrements du Yanuka, d'Ishay Ribo,
+99 fichiers sont embarqués dans la version GitHub depuis le 30/11 (488,4 Mo en tout ; 66 dans la version Play et le site, 403,6 Mo — 75 et 224,2 Mo, puis 42 et 139,4 Mo du 26/11 au 30/11), dont des enregistrements du Yanuka, d'Ishay Ribo,
 Motty Steinmetz, MBD (feuille de route, lignes 242–243). Les autorisations
 sont **déclarées** par le propriétaire (« j'ai obtenu les autorisations
 légales des ayants droit »), mais aucun écrit n'est dans le dépôt.
@@ -299,18 +299,22 @@ version GitHub, qui est elle aussi une diffusion.
   artistes. Dix morceaux livrés ; le reste de son catalogue (une vingtaine
   de sorties) n'a pas pu être récupéré en ligne et attend ses fichiers.
   **30/11** : l'artiste a partagé un dossier Drive de 25 morceaux. Treize
-  nouveaux entrent, sur décision du propriétaire. Six autres sont les mêmes
-  enregistrements que ceux déjà livrés. Le fichier « ימים נוראים » du dossier
-  est une copie de « ניגונים לתרפיה עם מים זורמים », dont l'application livre
-  un extrait de 10 min. Les deux fichiers « שבת » sont un seul enregistrement.
-  Trois sont écartés pour leur poids : « ניגוני חב״ד לתינוקות 4 » (2 h),
-  « ניגונים – הרב הלל » et « ניגוני חב״ד להרפיה עם מים זורמים » (1 h).
+  nouveaux entrent, puis le même jour les trois longs (« ניגוני חב״ד
+  לתינוקות 4 », 2 h ; « ניגונים – הרב הלל », 1 h 30 ; « ניגוני חב״ד להרפיה עם
+  מים זורמים », 1 h), sur décision du propriétaire, découpés aux silences en
+  parties de moins de 25 Mio (limite de Cloudflare Pages). « ניגונים לתרפיה עם מים
+  זורמים » (23 min) remplace l'extrait de 10 min qu'était « Relaxing Chabad
+  Melodies ». Six autres sont les mêmes enregistrements que ceux déjà livrés.
+  Le fichier « ימים נוראים » du dossier est une copie de « ניגונים לתרפיה » ;
+  les deux fichiers « שבת » sont un seul enregistrement. Aucun des niggounim
+  sans titre (`niggoun_NN`) n'est dans le dossier (comparaison audio).
 - **Le plafond de poids** passe de 150 à 230 Mo (`MusicFilesTest`), sur
-  décision du propriétaire, puis à 300 Mo le 30/11.
+  décision du propriétaire, puis à 500 Mo le 30/11.
 
-Audio de la version Play : 55 morceaux et 207,3 Mo depuis le 30/11 (Yanuka 10,
-המלך בשדה 1, Noam Shpayer 8, Ianir 13, Shneor Lerer 23), contre 88 morceaux et
-292,1 Mo pour GitHub. Du 26/11 au 30/11 : 42 morceaux et 139,4 Mo, contre 75 et
+Audio de la version Play : 66 fichiers et 403,6 Mo depuis le 30/11 (Yanuka 10,
+המלך בשדה 1, Noam Shpayer 8, Ianir 13, Shneor Lerer 26, dont trois longs découpés en onze parties de moins de
+25 Mio pour le site), contre 99 fichiers et 488,4 Mo pour GitHub. Il ne reste qu'une soixantaine de Mo sous la limite du
+module de base (500 Mo). Du 26/11 au 30/11 : 42 morceaux et 139,4 Mo, contre 75 et
 224,2 Mo. Auparavant : 23 morceaux depuis le 16/11 (Yanuka 1, המלך בשדה 1,
 Noam Shpayer 8, Ianir 13 ; 26 et environ 70 Mo avant le retrait de trois
 morceaux), contre 56 morceaux et environ 146 Mo pour GitHub (état du 03/11 ; `tools/inventaire_musique.py`) ; le site
