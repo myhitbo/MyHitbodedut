@@ -180,6 +180,18 @@ object ZmanimVignette {
         return v
     }
 
+    /**
+     * Étirée, une vignette garde sa disposition (01/12 : la petite agrandie restait une petite, avec un
+     * grand vide). Depuis Android 12, chacune suit sa taille réelle : petite, puis moyenne dès 250 dp
+     * de large, puis grande dès 250 dp de haut. Avant, la disposition de la vignette posée.
+     */
+    fun adaptees(context: Context, taille: Taille): RemoteViews =
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) RemoteViews(mapOf(
+            android.util.SizeF(110f, 110f) to vues(context, Taille.PETITE),
+            android.util.SizeF(250f, 110f) to vues(context, Taille.MOYENNE),
+            android.util.SizeF(250f, 250f) to vues(context, Taille.GRANDE),
+        )) else vues(context, taille)
+
     /** Toutes les vignettes posées, des trois tailles ; puis le prochain changement programmé. */
     fun rafraichir(context: Context) {
         // Null sur un appareil sans vignettes (Chromebook, Android Go) : l'accueil, qui appelle ceci à
@@ -191,7 +203,9 @@ object ZmanimVignette {
             ZmanimGrandWidget::class.java to Taille.GRANDE)) {
             val ids = manager.getAppWidgetIds(ComponentName(context, classe))
             posees += ids.size
-            ids.forEach { manager.updateAppWidget(it, vues(c, taille)) }
+            if (ids.isEmpty()) continue
+            val rv = adaptees(c, taille)
+            ids.forEach { manager.updateAppWidget(it, rv) }
         }
         programmer(context, posees > 0)
     }
