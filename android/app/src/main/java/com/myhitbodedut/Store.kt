@@ -133,6 +133,7 @@ object Store {
     private const val KEY_VOL_RAPPEL_VU = "vol_rappel_vu"
     private const val KEY_SUIVI_DIRECT = "vol_suivi_direct"
     private const val KEY_BOUSSOLE_ROSE = "boussole_rose"
+    private const val KEY_POSITION_PROPOSEE = "position_proposee"
     private const val KEY_BOUSSOLE_CARTE = "boussole_carte"
     private const val KEY_ALLUMAGE = "allumage_minutes"
     private const val KEY_PAUSED_DATES = "paused_dates"
@@ -730,6 +731,13 @@ object Store {
 
     /** Le suivi de vol en direct (SuiviVol) : désactivé tant que l'utilisateur ne l'active pas. */
     /** L'affichage de la boussole (28/10) : le hassid (design C, par défaut) ou la rose des vents. */
+    /** La position a-t-elle déjà été demandée d'office à l'ouverture des zmanim (01/12) ? Une seule fois. */
+    fun positionProposee(context: Context): Boolean = prefs(context).getBoolean(KEY_POSITION_PROPOSEE, false)
+
+    fun setPositionProposee(context: Context) {
+        prefs(context).edit().putBoolean(KEY_POSITION_PROPOSEE, true).apply()
+    }
+
     fun boussoleRose(context: Context): Boolean = prefs(context).getBoolean(KEY_BOUSSOLE_ROSE, false)
 
     fun setBoussoleRose(context: Context, rose: Boolean) {

@@ -310,11 +310,20 @@ object VueJour {
     }
 
     /** Les horaires d'un jour ; sans lieu, l'invitation à en choisir un. */
-    fun horaires(c: Context, date: LocalDate, enIsrael: Boolean, choisirLieu: () -> Unit): View {
+    fun horaires(c: Context, date: LocalDate, enIsrael: Boolean, maPosition: (() -> Unit)? = null, choisirLieu: () -> Unit): View {
         val carte = carte(c)
         val lieu = Store.lieuZmanim(c)
         if (lieu == null) {
             carte.addView(texte(c, c.getString(R.string.zmanim_sans_lieu), 15f, R.color.ink))
+            // Version Play du 01/12 : « Ma position » n'était qu'au second niveau (Choisir le lieu, puis
+            // la liste) ; sur une installation neuve, rien ne demandait la position. Le bouton direct,
+            // comme sur la boussole.
+            if (maPosition != null) carte.addView(com.google.android.material.button.MaterialButton(c).apply {
+                text = c.getString(R.string.boussole_vide_position)
+                setOnClickListener { maPosition() }
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                    .apply { topMargin = dp(c, 12) }
+            })
             carte.addView(texte(c, c.getString(R.string.zmanim_choisir_lieu), 16f, R.color.brand, gras = true, haut = 12).apply {
                 setPadding(0, dp(c, 8), 0, dp(c, 8))
                 foreground = Apparence.effetToucher(c)
