@@ -136,7 +136,11 @@ object ZmanimVignette {
         // Moyenne et grande : la jauge et « il reste » vont au prochain zman, en évidence dessous (01/12) :
         // à 8:22, jusqu'au sof zman Chema de 8:54, plus jusqu'à la fin de Cha'harit à 9:45. La jauge part
         // du zman d'avant (la nuit : la sortie des étoiles). La petite, sans liste, garde la prière.
-        val versZman = taille != Taille.PETITE
+        // La petite, quand la prière n'a pas de limite (Arvit après 'hatsot layla) : jauge, heure et
+        // « il reste » allaient vides, seul « Arvit » restait (version Play du 01/12). Elle suit alors
+        // le prochain zman, comme les deux autres.
+        val sansLimite = taille == Taille.PETITE && limite == null && moment.debut == null
+        val versZman = taille != Taille.PETITE || sansLimite
         val cible = if (versZman) journee.getOrNull(prochain)?.second else limite
         val depart = if (!versZman) debut(priere, horaires) else journee.getOrNull(prochain - 1)?.second
             ?: JOURNEE.mapNotNull { horaires[it] }.filter { !it.isAfter(maintenant) }.maxOrNull()
@@ -147,6 +151,12 @@ object ZmanimVignette {
             val m = Duration.between(maintenant, it).toMinutes().coerceAtLeast(0)
             context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60))
         } ?: "")
+        if (sansLimite) journee.getOrNull(prochain)?.let { (cle, heure) ->
+            v.setTextViewText(R.id.wv_limite, heure.format(HEURE))
+            val m = Duration.between(maintenant, heure).toMinutes().coerceAtLeast(0)
+            v.setTextViewText(R.id.wv_reste, context.getString(NOMS.getValue(cle)) + " · " +
+                context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60)))
+        }
         when (taille) {
             Taille.MOYENNE -> PROCHAINS.forEachIndexed { k, (l, t) ->
                 val z = journee.getOrNull(prochain + k)
