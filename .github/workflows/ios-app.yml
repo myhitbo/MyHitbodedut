@@ -1,0 +1,97 @@
+name: iOS (app, macOS)
+
+# L'app iOS compilée par le vrai Xcode, et le paquet Coeur testé sur un simulateur iOS (Foundation de Darwin).
+# Le dépôt est public : les runners macOS standard de GitHub sont gratuits (PORTAGE.md § 8.1, D5 revue le 15/11/2026).
+# La signature et l'envoi à TestFlight restent soumis aux préalables P1 et P2 (compte Apple, clé d'API).
+
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - 'tools/export_contenu/**'
+      - '.github/workflows/ios-app.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'tools/export_contenu/**'
+      - '.github/workflows/ios-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    # macos-26-intel : même image (Xcode 26.6, simulateur iOS 26.5) sur x64. Les runners arm64 (macos-26) ne
+    # prenaient plus les travaux le 16/11/2026 (« capacity constraints », annulés après 15 min d'attente).
+    runs-on: macos-26-intel
+    # 90 min : les tests de Coeur au simulateur ont pris 31 min (run 45818384014) puis 45 min (45836683298, annulé
+    # à 60 min au milieu de la recherche globale) selon le runner, pour un travail qui en demande 50 à 65 en tout.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode 26.6
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          xcodebuild -version
+      - name: Contenus exportés
+        run: python3 tools/export_contenu/export.py
+      - name: Projet Xcode (XcodeGen)
+        run: |
+          brew install xcodegen
+          cd ios
+          xcodegen generate --spec project.yml
+      - name: Simulateur iPhone (iOS 26.5)
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          for runtime, appareils in sorted(d.items()):
+              if "iOS-26-5" in runtime:
+                  for a in appareils:
+                      if a["name"].startswith("iPhone"):
+                          print(a["udid"]); sys.exit()
+          ')
+          test -n "$id"
+          echo "SIMULATEUR=$id" >> "$GITHUB_ENV"
+          echo "simulateur : $id"
+      - name: Compilation de l'app (simulateur, sans signature)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/MyHitbodedut.xcodeproj -scheme MyHitbodedut -configuration Debug \
+            -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee app.log | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" app.log
+      # La recherche globale se mesure seule (critère : 300 ms, l'index prêt) : au milieu des 1800 autres tests,
+      # qui tournent en même temps dans le même processus, chaque retour sur le fil principal attendait son tour
+      # (312 à 720 ms au simulateur pour 2,4 ms de recherche sous Linux).
+      - name: Tests de Coeur sur le simulateur
+        working-directory: ios/Paquets/Coeur
+        run: |
+          set -o pipefail
+          xcodebuild test -scheme Coeur-Package -destination "id=$SIMULATEUR" \
+            -skip-testing:EcransTests/RechercheModeleTests 2>&1 | tee tests.log | grep -E "error:|✘|failed|Test run with|TEST (SUCCEEDED|FAILED)" || true
+          grep -q "TEST SUCCEEDED" tests.log
+      - name: La recherche globale, mesurée seule
+        working-directory: ios/Paquets/Coeur
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -scheme Coeur-Package -destination "id=$SIMULATEUR" \
+            -only-testing:EcransTests/RechercheModeleTests 2>&1 | tee recherche.log | grep -E "error:|✘|failed|Test run with|TEST EXECUTE (SUCCEEDED|FAILED)" || true
+          # test-without-building finit par « TEST EXECUTE SUCCEEDED ».
+          grep -q "TEST EXECUTE SUCCEEDED" recherche.log
+          # La suite a bien tourné (un filtre qui ne trouve rien réussirait sans rien tester).
+          grep -q 'Test uneRechercheRendSesResultatsGroupesEnMoinsDe300ms() passed' recherche.log
+      - name: Journaux
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journaux-ios
+          path: |
+            app.log
+            ios/Paquets/Coeur/tests.log
+            ios/Paquets/Coeur/recherche.log
+          if-no-files-found: ignore
