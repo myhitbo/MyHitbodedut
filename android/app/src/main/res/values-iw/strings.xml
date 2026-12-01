@@ -1813,4 +1813,11 @@
         <item quantity="two">שני עולים</item>
         <item quantity="other">%d עולים</item>
     </plurals>
+
+    <!-- Dédicaces fixes (01/12) : une par écran, pour rester discrètes. Les noms ne se traduisent pas. -->
+    <string name="dedicace_accueil">לידידי היקר אלכסנדר\nיהי רצון שה׳ ישלח לך זיווג הגון, פרנסה והצלחה בכל העניינים. תודה שאתה תמיד לצדי.</string>
+    <string name="dedicace_leilouy_nichmat">לעילוי נשמת\nפטרישיה בת משה ופייגלה\nת.נ.צ.ב.ה</string>
+    <string name="dedicace_philippe">בהכרת הטוב לפיליפ, על עזרתו מאז ומעולם.</string>
+    <string name="dedicace_diane">להצלחת דיאן בת פטרישיה, בעלה יונתן וילדיהם רובן, רפאל ואלזה.</string>
+    <string name="dedicace_famille">לבריאות ולהצלחת כל משפחתנו וחברינו.</string>
 </resources>

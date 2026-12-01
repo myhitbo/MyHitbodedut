@@ -832,7 +832,13 @@ function panneauAujourdhui() {
     avisDonnees(),
     // L'accueil selon l'heure (14/10) : la prière du moment, Birkat haLevana les soirs de la fenêtre.
     // Les trophées et « Mon parcours » sont dans Le Chemin (13/11).
-    ...momentAccueil()));
+    ...momentAccueil(),
+    dedicace('dedicace_accueil')));
+}
+
+/** Les dédicaces fixes (01/12, style DedicaceBandeau d'Android) : une par écran, sobres et centrées. */
+function dedicace(cle) {
+  return h('p', { class: 'dedicace-bandeau' }, tr.t(cle));
 }
 
 /**
@@ -2687,6 +2693,7 @@ function ecranLivres() {
   return h('div', { class: 'ecran avec-bandeau' },
     bandeau(tr.t('livres_title'), { puce: h('p', { class: 'bandeau-sous-titre' }, tr.t('livres_hint')), dessin: 'char_torah' }),
     h('div', { class: 'defile' }, h('div', { class: 'contenu liste-siddour' },
+      dedicace('dedicace_leilouy_nichmat'),
       // Les marque-pages des livres (28/10), en tête : la même feuille, sans le siddour.
       livresPrets ? null : attenteLivres(),
       ...(livresPrets ? [ligneSignets('l')].filter(Boolean).map((l) => h('div', { class: 'carte' }, l)) : []),
@@ -2745,6 +2752,7 @@ function ecranBibliotheque() {
   return h('div', { class: 'ecran avec-bandeau' },
     bandeau(tr.t('library_title'), { puce: h('p', { class: 'bandeau-sous-titre' }, tr.t('library_hint')), dessin: 'char_torah' }),
     h('div', { class: 'defile' }, h('div', { class: 'contenu liste-siddour' },
+      dedicace('dedicace_leilouy_nichmat'),
       ...(pret ? LibraryRules.sources(bibliotheque).flatMap((section) => [
         enteteGroupe(section.titre.he, titreTexte(section.titre)),
         ...section.sous_sections.flatMap((sous) => [
@@ -2866,7 +2874,7 @@ function ecranJournal() {
   return h('div', { class: 'ecran avec-bandeau' },
     bandeau(tr.t('journal_title'), { puce: h('div', {},
       h('p', { class: 'bandeau-sous-titre' }, tr.p('journal_summary', faites, faites, tr.duree(store.totalMinutes()))), graphique), dessin: 'char_writing' }),
-    h('div', { class: 'defile' }, h('div', { class: 'contenu' }, contenu)));
+    h('div', { class: 'defile' }, h('div', { class: 'contenu' }, contenu, dedicace('dedicace_famille'))));
 }
 
 /**
@@ -3780,7 +3788,8 @@ function ecranZmanim() {
         h('button', { class: 'secondaire bouton-large', onclick: () => ouvrir('boussole') }, h('span', { 'aria-hidden': 'true' }, '🧭'), h('span', {}, tr.t('zmanim_bouton_boussole')))),
       listeZmanim(iso),
       ...sousHoraires(iso),
-      ...piedZmanim())));
+      ...piedZmanim(),
+      dedicace('dedicace_diane'))));
 }
 
 /** La question du statut (ZmanimActivity.questionRegion, audit du 16/11) : seule la réponse le change. */
@@ -5102,6 +5111,7 @@ function ecranReglages() {
           try { localStorage.removeItem(CLE_CALIBRAGE); sessionStorage.clear(); } catch { /* stockage refusé */ }
           location.replace(location.pathname);
         }) }, tr.t('reset_action'))),
+      dedicace('dedicace_philippe'),
       ligneVersion())));
 }
 

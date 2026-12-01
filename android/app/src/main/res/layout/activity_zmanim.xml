@@ -74,10 +74,22 @@
         android:paddingHorizontal="@dimen/wide_gutter">
 
         <LinearLayout
-            android:id="@+id/zmanim_contenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="24dp" />
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:id="@+id/zmanim_contenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Dédicace (01/12) : après les horaires, hors du contenu que le code reconstruit. -->
+            <TextView
+                style="@style/DedicaceBandeau"
+                android:layout_marginHorizontal="0dp"
+                android:text="@string/dedicace_diane" />
+        </LinearLayout>
     </ScrollView>
 </LinearLayout>

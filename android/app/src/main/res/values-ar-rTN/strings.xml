@@ -1851,4 +1851,11 @@
         <item quantity="many">%d طلعة</item>
         <item quantity="other">%d طلعة</item>
     </plurals>
+
+    <!-- Dédicaces fixes (01/12) : une par écran, pour rester discrètes. Les noms ne se traduisent pas. -->
+    <string name="dedicace_accueil">لصديقي العزيز برشا ألكسندر\nربي هاشم يبعثلك زيفوغ باهي، برناسا وهتسلاحا في كل شي. يعيشك على خاطرك ديما حذايا.</string>
+    <string name="dedicace_leilouy_nichmat">لعيلوي نِشمات\nباتريسيا بات موشي في فايغله\nת.נ.צ.ב.ה</string>
+    <string name="dedicace_philippe">عرفانًا لفيليب، على وقفتو معانا من ديما.</string>
+    <string name="dedicace_diane">لنجاح ديان بات باتريسيا، وراجلها جوناتان، وصغارهم روبن ورافائيل وإلسا.</string>
+    <string name="dedicace_famille">لصحة ونجاح العايلة الكل والأصحاب الكل.</string>
 </resources>

@@ -80,4 +80,11 @@
                 android:text="@string/journal_empty_action" />
         </LinearLayout>
     </FrameLayout>
+
+    <!-- Dédicace (01/12) : un pied discret sous le journal. -->
+    <TextView
+        style="@style/DedicaceBandeau"
+        android:layout_marginBottom="12dp"
+        android:layout_marginTop="4dp"
+        android:text="@string/dedicace_famille" />
 </LinearLayout>

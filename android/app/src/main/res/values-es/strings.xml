@@ -1713,4 +1713,11 @@
         <item quantity="many">%d aliot</item>
         <item quantity="other">%d aliot</item>
     </plurals>
+
+    <!-- Dédicaces fixes (01/12) : une par écran, pour rester discrètes. Les noms ne se traduisent pas. -->
+    <string name="dedicace_accueil">A mi muy querido amigo Alexandre\nQue Hashem te conceda un buen Zivug, Parnasa y Hatzlajá en todo. Gracias por estar siempre a mi lado.</string>
+    <string name="dedicace_leilouy_nichmat">Leilui Nishmat\nPatricia bat Moshe ve Feigele\nת.נ.צ.ב.ה</string>
+    <string name="dedicace_philippe">En gratitud a Philippe, por su apoyo de siempre.</string>
+    <string name="dedicace_diane">Por el éxito de Diane bat Patricia, de su esposo Jonathan y de sus hijos Ruben, Raphaël y Elsa.</string>
+    <string name="dedicace_famille">Por la salud y el éxito de toda nuestra familia y nuestros amigos.</string>
 </resources>

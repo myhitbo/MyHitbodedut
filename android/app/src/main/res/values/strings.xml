@@ -1861,4 +1861,11 @@
         <item quantity="one">%d montée</item>
         <item quantity="other">%d montées</item>
     </plurals>
+
+    <!-- Dédicaces fixes (01/12) : une par écran, pour rester discrètes. Les noms ne se traduisent pas. -->
+    <string name="dedicace_accueil">À mon très cher ami Alexandre\nQu’Hachem t’accorde un bon Zivoug, la Parnassa et la Hatsla’ha en toutes choses. Merci d’être toujours à mes côtés.</string>
+    <string name="dedicace_leilouy_nichmat">Léïlouy Nichmat\nPatricia bat Moshe ve Feigele\nת.נ.צ.ב.ה</string>
+    <string name="dedicace_philippe">En reconnaissance à Philippe, pour son soutien de toujours.</string>
+    <string name="dedicace_diane">Pour la réussite de Diane bat Patricia, de son mari Jonathan et de leurs enfants Ruben, Raphaël et Elsa.</string>
+    <string name="dedicace_famille">Pour la santé et la réussite de toute notre famille et de nos amis.</string>
 </resources>
