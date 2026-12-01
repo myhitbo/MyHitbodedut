@@ -77,7 +77,10 @@ public enum Demonstration {
         reglages.setReminderTimes([6 * 60 + 45, 13 * 60 + 30, 22 * 60 + 15])
         reglages.setGuidedHitbodedut(true)
         reglages.setMusicEnabled(true)
-        reglages.setMusicTrackId("lerer_ani_maamin")
+        // Le morceau par défaut, au titre court : sur une ligne dans l'en-tête de Musique et sur la carte de Sérénité,
+        // qui gardent leur place (un titre sur deux lignes poussait le texte de la carte hors de son voile sombre et
+        // la liste de Musique sous le fondu du bas : audit du 01/12, run 46619765199).
+        reglages.setMusicTrackId("shpayer_beyond")
         // Le bilan de la semaine passée déjà lu : le Jour se montre sans lui (AccueilModele.bilanDeLaSemaine).
         reglages.setBilanVu(BilanSemaine.debutSemaine(aujourdhui).plus(jours: -7).iso)
         let id = ville(langue: langue)

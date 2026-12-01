@@ -41,7 +41,7 @@ struct DemonstrationTests {
         #expect(reglages.targetMinutes == 20)
         #expect(reglages.reminderEnabled)
         #expect(reglages.reminderTimes == [405, 810, 1335])
-        #expect(reglages.musicTrackId == "lerer_ani_maamin")
+        #expect(reglages.musicTrackId == "shpayer_beyond")
         // Le bilan de la semaine passée (du dimanche 8 au samedi 14) est déjà lu.
         #expect(reglages.bilanVu == "2026-11-08")
     }
