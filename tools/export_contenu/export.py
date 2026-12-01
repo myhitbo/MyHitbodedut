@@ -44,7 +44,7 @@ COMPTES = {
     "aéroports": 3226, "morceaux": 23,
 }
 
-# Les morceaux de MusiquePlay.kt qu'iOS ne livre pas encore (26/11, PR 53) : avec eux l'app passerait de 156 à
+# Les morceaux de MusiquePlay.kt qu'iOS ne livre pas encore (26/11, PR 53 ; 30/11, PR 54) : avec eux l'app passerait de 156 à
 # 241 Mo, au-delà des 200 Mo (PORTAGE.md § 4.3) ; en attente de la décision du propriétaire. Même liste que
 # MusiquePlay.horsIOS (Swift), que les tests comparent à musique.json.
 HORS_IOS = {
@@ -67,6 +67,31 @@ HORS_IOS = {
     "lerer_anim_zemirot",
     "lerer_ani_maamin",
     "lerer_nigun_abaal_shem_tov_for_babies",
+    # 30/11, PR 54 : seize autres morceaux de Shneor Lerer, en vingt-quatre fichiers.
+    "lerer_acheinu",
+    "lerer_berditchever_nigun",
+    "lerer_keli_ata",
+    "lerer_ki_hinei_kachomer",
+    "lerer_oy_rebbe_piano",
+    "lerer_oyfn_pripetchik",
+    "lerer_shamil_nigun",
+    "lerer_yaale_tachanuneinu",
+    "lerer_hanuka_songs",
+    "lerer_purim_songs",
+    "lerer_passover_melodies",
+    "lerer_nigun_shabbat_yom_tov",
+    "lerer_chabad_jazz",
+    "lerer_relaxing_flowing_water_1",
+    "lerer_relaxing_flowing_water_2",
+    "lerer_nigunim_rav_hillel_1",
+    "lerer_nigunim_rav_hillel_2",
+    "lerer_nigunim_rav_hillel_3",
+    "lerer_nigunim_rav_hillel_4",
+    "lerer_nigunim_for_babies_4_1",
+    "lerer_nigunim_for_babies_4_2",
+    "lerer_nigunim_for_babies_4_3",
+    "lerer_nigunim_for_babies_4_4",
+    "lerer_nigunim_for_babies_4_5",
 }
 
 # Licence et mention de chaque fichier produit (PORTAGE.md § 4.1 et § 6) : un fichier sans

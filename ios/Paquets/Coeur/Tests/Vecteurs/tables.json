@@ -1,6 +1,6 @@
 {
 "_meta": {"source": "tools/vecteurs_ios/VecteursTables.kt"},
-"comptes": {"paliersEchelles": 6, "tropheesFamilles": 11, "tropheesNiveaux": 128, "tehilimMois": 30, "tehilimSemaine": 7, "sujetsTefila": 10, "sujetsSeance": 10, "mouvements": 5, "posesFeminines": 26, "zmanim": 15, "questions": 10, "ecransPresentation": 8, "conseils": 10, "fetes": 35, "conditions": 27, "conditionsDerivees": 128, "livresReference": 18, "compagnies": 59, "villesPrincipales": 57, "nomsDeMois": 53, "contourIsrael": 45, "polices": 7, "morceaux": 42, "tikkun": 10},
+"comptes": {"paliersEchelles": 6, "tropheesFamilles": 11, "tropheesNiveaux": 128, "tehilimMois": 30, "tehilimSemaine": 7, "sujetsTefila": 10, "sujetsSeance": 10, "mouvements": 5, "posesFeminines": 26, "zmanim": 15, "questions": 10, "ecransPresentation": 8, "conseils": 10, "fetes": 35, "conditions": 27, "conditionsDerivees": 128, "livresReference": 18, "compagnies": 59, "villesPrincipales": 57, "nomsDeMois": 53, "contourIsrael": 45, "polices": 7, "morceaux": 66, "tikkun": 10},
 "hitbodedut": {"sourceLikoutei": "Likoutei Moharan II, 25", "sourceRambam": "Rambam, Hilkhot Tefila 1:2", "mouvements": [{"cle": "sihah", "he": "לְפָרֵשׁ שִׂיחָתוֹ", "titre": "hitbodedut_sihah", "invite": "hitbodedut_sihah_invite", "illustration": "char_open_arms", "source": "Likoutei Moharan II, 25"}, {"cle": "harata", "he": "חֲרָטָה וּתְשׁוּבָה עַל הֶעָבָר", "titre": "hitbodedut_harata", "invite": "hitbodedut_harata_invite", "illustration": "char_thinking", "source": "Likoutei Moharan II, 25"}, {"cle": "bakasha", "he": "בַּקָּשַׁת תַחֲנוּנִים", "titre": "hitbodedut_bakasha", "invite": "hitbodedut_bakasha_invite", "illustration": "char_praying", "source": "Likoutei Moharan II, 25"}, {"cle": "torah", "he": "לַעֲשׂוֹת מֵהַתּוֹרָה תְּפִלָּה", "titre": "hitbodedut_torah", "invite": "hitbodedut_torah_invite", "illustration": "char_torah", "source": "Likoutei Moharan II, 25"}, {"cle": "hodaa", "he": "נוֹתֵן שֶׁבַח וְהוֹדָיָה", "titre": "hitbodedut_hodaa", "invite": "hitbodedut_hodaa_invite", "illustration": "char_praise", "source": "Rambam, Hilkhot Tefila 1:2"}]},
 "paliers": [
 {"nom": "SERIE", "cle": "serie", "base": [3, 7, 14, 18, 21, 30, 40, 50, 70, 100, 150, 180, 250, 365], "pas": 365},
@@ -193,6 +193,30 @@
 {"id": "vehi_sheamda_piano_shneor_lerer", "rawRes": "vehi_sheamda_piano_shneor_lerer", "titleRes": "track_vehi_sheamda_piano_shneor_lerer"},
 {"id": "lerer_anim_zemirot", "rawRes": "lerer_anim_zemirot", "titleRes": "track_lerer_anim_zemirot"},
 {"id": "lerer_ani_maamin", "rawRes": "lerer_ani_maamin", "titleRes": "track_lerer_ani_maamin"},
-{"id": "lerer_nigun_abaal_shem_tov_for_babies", "rawRes": "lerer_nigun_abaal_shem_tov_for_babies", "titleRes": "track_lerer_nigun_abaal_shem_tov_for_babies"}
+{"id": "lerer_nigun_abaal_shem_tov_for_babies", "rawRes": "lerer_nigun_abaal_shem_tov_for_babies", "titleRes": "track_lerer_nigun_abaal_shem_tov_for_babies"},
+{"id": "lerer_acheinu", "rawRes": "lerer_acheinu", "titleRes": "track_lerer_acheinu"},
+{"id": "lerer_berditchever_nigun", "rawRes": "lerer_berditchever_nigun", "titleRes": "track_lerer_berditchever_nigun"},
+{"id": "lerer_keli_ata", "rawRes": "lerer_keli_ata", "titleRes": "track_lerer_keli_ata"},
+{"id": "lerer_ki_hinei_kachomer", "rawRes": "lerer_ki_hinei_kachomer", "titleRes": "track_lerer_ki_hinei_kachomer"},
+{"id": "lerer_oy_rebbe_piano", "rawRes": "lerer_oy_rebbe_piano", "titleRes": "track_lerer_oy_rebbe_piano"},
+{"id": "lerer_oyfn_pripetchik", "rawRes": "lerer_oyfn_pripetchik", "titleRes": "track_lerer_oyfn_pripetchik"},
+{"id": "lerer_shamil_nigun", "rawRes": "lerer_shamil_nigun", "titleRes": "track_lerer_shamil_nigun"},
+{"id": "lerer_yaale_tachanuneinu", "rawRes": "lerer_yaale_tachanuneinu", "titleRes": "track_lerer_yaale_tachanuneinu"},
+{"id": "lerer_hanuka_songs", "rawRes": "lerer_hanuka_songs", "titleRes": "track_lerer_hanuka_songs"},
+{"id": "lerer_purim_songs", "rawRes": "lerer_purim_songs", "titleRes": "track_lerer_purim_songs"},
+{"id": "lerer_passover_melodies", "rawRes": "lerer_passover_melodies", "titleRes": "track_lerer_passover_melodies"},
+{"id": "lerer_nigun_shabbat_yom_tov", "rawRes": "lerer_nigun_shabbat_yom_tov", "titleRes": "track_lerer_nigun_shabbat_yom_tov"},
+{"id": "lerer_chabad_jazz", "rawRes": "lerer_chabad_jazz", "titleRes": "track_lerer_chabad_jazz"},
+{"id": "lerer_relaxing_flowing_water_1", "rawRes": "lerer_relaxing_flowing_water_1", "titleRes": "track_lerer_relaxing_flowing_water_1"},
+{"id": "lerer_relaxing_flowing_water_2", "rawRes": "lerer_relaxing_flowing_water_2", "titleRes": "track_lerer_relaxing_flowing_water_2"},
+{"id": "lerer_nigunim_rav_hillel_1", "rawRes": "lerer_nigunim_rav_hillel_1", "titleRes": "track_lerer_nigunim_rav_hillel_1"},
+{"id": "lerer_nigunim_rav_hillel_2", "rawRes": "lerer_nigunim_rav_hillel_2", "titleRes": "track_lerer_nigunim_rav_hillel_2"},
+{"id": "lerer_nigunim_rav_hillel_3", "rawRes": "lerer_nigunim_rav_hillel_3", "titleRes": "track_lerer_nigunim_rav_hillel_3"},
+{"id": "lerer_nigunim_rav_hillel_4", "rawRes": "lerer_nigunim_rav_hillel_4", "titleRes": "track_lerer_nigunim_rav_hillel_4"},
+{"id": "lerer_nigunim_for_babies_4_1", "rawRes": "lerer_nigunim_for_babies_4_1", "titleRes": "track_lerer_nigunim_for_babies_4_1"},
+{"id": "lerer_nigunim_for_babies_4_2", "rawRes": "lerer_nigunim_for_babies_4_2", "titleRes": "track_lerer_nigunim_for_babies_4_2"},
+{"id": "lerer_nigunim_for_babies_4_3", "rawRes": "lerer_nigunim_for_babies_4_3", "titleRes": "track_lerer_nigunim_for_babies_4_3"},
+{"id": "lerer_nigunim_for_babies_4_4", "rawRes": "lerer_nigunim_for_babies_4_4", "titleRes": "track_lerer_nigunim_for_babies_4_4"},
+{"id": "lerer_nigunim_for_babies_4_5", "rawRes": "lerer_nigunim_for_babies_4_5", "titleRes": "track_lerer_nigunim_for_babies_4_5"}
 ]
 }

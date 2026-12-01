@@ -29,7 +29,9 @@ jobs:
     # macos-26-intel : même image (Xcode 26.6, simulateur iOS 26.5) sur x64. Les runners arm64 (macos-26) ne
     # prenaient plus les travaux le 16/11/2026 (« capacity constraints », annulés après 15 min d'attente).
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    # 90 min : les tests de Coeur au simulateur ont pris 31 min (run 45818384014) puis 45 min (45836683298, annulé
+    # à 60 min au milieu de la recherche globale) selon le runner, pour un travail qui en demande 50 à 65 en tout.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Xcode 26.6
