@@ -263,7 +263,7 @@ def sequence(dossier, nom, travail, decalage=-0.8):
             lignes += textwrap.wrap(bloc, 34) or [""]
         y = 190 + (210 - len(lignes) * 62) // 2
         filtres += lignes_centrees(lignes, y, 46, 62, POLICE, "white", travail,
-                                   quand=(debut, fin + (0.3 if i + 1 < len(plages) else 0)))
+                                   quand=(debut, fin))
     for a, b in rapides:
         filtres.append(pastille(f"▶▶  ×{VITE:.0f}", ECRAN_X + ECRAN_L - 28, ECRAN_Y + 30, 30, travail,
                                 "black@0.6", "white", quand=(monte(a), monte(b)), droite=True))
