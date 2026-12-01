@@ -182,6 +182,9 @@ await capture('textes-he', { langue: 'he', onglet: 'textes' });
 for (const [nom, heure, ciel, options] of [['accueil-aube-fr', '06:40', 'aube', {}], ['accueil-coucher-he', '18:30', 'coucher', { langue: 'he' }],
   ['accueil-nuit-fr-sombre', '21:30', 'nuit', { mode: 'sombre' }], ['accueil-nuit-en', '23:10', 'nuit', { langue: 'en' }]]) {
   await capture(nom, { langue: 'fr', heure, ...options, actions: async (p) => {
+    // Le décor est posé à l'image suivante (requestAnimationFrame(poserCiel) après le rendu) : sous
+    // WebKit, la vérification passait parfois avant lui (PR 56, 01/12). Faute de décor, elle échoue.
+    await p.waitForSelector('.ecran.avec-ciel-page .ciel-decor', { state: 'attached', timeout: 5000 }).catch(() => {});
     const vu = await p.evaluate(() => ({ ecran: document.querySelector('.ecran[data-ciel]')?.dataset.ciel,
       // Le ciel sur toute la page (24/11), plus dans la plaque.
       page: document.querySelector('.ecran.avec-ciel-page .ciel-decor') !== null, plaque: document.querySelector('.plaque svg') === null,
