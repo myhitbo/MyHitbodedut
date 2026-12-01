@@ -102,6 +102,8 @@ object Store {
     /** Les langues d'un texte à lire (04/11) : « he », « fr », « en », « he+fr », « he+en », « fr+en ». */
     private const val KEY_LECTURE_LANGUES = "lecture_langues"
     private const val KEY_LECTURE_MASQUEE = "lecture_masquee"
+    private const val KEY_LECTURE_BARRE_BORD = "lecture_barre_bord"
+    private const val KEY_LECTURE_BARRE_PLACE = "lecture_barre_place"
     private const val KEY_LECTURE_ECRAN_ALLUME = "lecture_ecran_allume"
     private const val KEY_PAUSE_SHABBAT = "pause_shabbat"
     private const val KEY_IN_ISRAEL = "in_israel"
@@ -981,6 +983,19 @@ object Store {
 
     fun setLectureMasquee(context: Context, masquee: Boolean) {
         prefs(context).edit().putBoolean(KEY_LECTURE_MASQUEE, masquee).apply()
+    }
+
+    /**
+     * Le bord où se pose le bouton de lecture (01/12) : « gauche » par défaut, debout le long du
+     * texte ; « droite », ou « haut » et « bas », couché. Un appui long sur la barre la déplace.
+     */
+    fun lectureBarreBord(context: Context): String = prefs(context).getString(KEY_LECTURE_BARRE_BORD, "gauche") ?: "gauche"
+
+    /** La place le long de ce bord, de 0 (en haut, ou à gauche) à 1 ; 0,5 au milieu. */
+    fun lectureBarrePlace(context: Context): Float = prefs(context).getFloat(KEY_LECTURE_BARRE_PLACE, 0.5f)
+
+    fun setLectureBarre(context: Context, bord: String, place: Float) {
+        prefs(context).edit().putString(KEY_LECTURE_BARRE_BORD, bord).putFloat(KEY_LECTURE_BARRE_PLACE, place.coerceIn(0f, 1f)).apply()
     }
 
     /**

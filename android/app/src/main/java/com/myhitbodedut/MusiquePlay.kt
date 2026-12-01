@@ -16,6 +16,11 @@ internal data class Bundled(val id: String, val rawRes: Int, val titleRes: Int)
  * Yanuka (accord déclaré oral — l'écrit reste à obtenir) et dix morceaux de
  * Shneor Lerer (accord écrit du 21/11 : son nom à côté de la musique,
  * application gratuite, pas de téléchargement des fichiers).
+ * Entrés le 30/11, sur décision du propriétaire : seize autres morceaux de
+ * Shneor Lerer, même accord écrit (dossier Drive de l'artiste), dont trois
+ * longs (1 h à 2 h), découpés aux silences en parties de moins de 25 Mio
+ * (limite de Cloudflare Pages pour le site). « Relaxing Chabad Melodies » passe de l'extrait de
+ * 10 min à l'enregistrement complet (23 min).
  */
 internal object MusiquePlay {
     val MORCEAUX = listOf(
@@ -61,5 +66,29 @@ internal object MusiquePlay {
         Bundled("lerer_anim_zemirot", R.raw.lerer_anim_zemirot, R.string.track_lerer_anim_zemirot),
         Bundled("lerer_ani_maamin", R.raw.lerer_ani_maamin, R.string.track_lerer_ani_maamin),
         Bundled("lerer_nigun_abaal_shem_tov_for_babies", R.raw.lerer_nigun_abaal_shem_tov_for_babies, R.string.track_lerer_nigun_abaal_shem_tov_for_babies),
+        Bundled("lerer_acheinu", R.raw.lerer_acheinu, R.string.track_lerer_acheinu),
+        Bundled("lerer_berditchever_nigun", R.raw.lerer_berditchever_nigun, R.string.track_lerer_berditchever_nigun),
+        Bundled("lerer_keli_ata", R.raw.lerer_keli_ata, R.string.track_lerer_keli_ata),
+        Bundled("lerer_ki_hinei_kachomer", R.raw.lerer_ki_hinei_kachomer, R.string.track_lerer_ki_hinei_kachomer),
+        Bundled("lerer_oy_rebbe_piano", R.raw.lerer_oy_rebbe_piano, R.string.track_lerer_oy_rebbe_piano),
+        Bundled("lerer_oyfn_pripetchik", R.raw.lerer_oyfn_pripetchik, R.string.track_lerer_oyfn_pripetchik),
+        Bundled("lerer_shamil_nigun", R.raw.lerer_shamil_nigun, R.string.track_lerer_shamil_nigun),
+        Bundled("lerer_yaale_tachanuneinu", R.raw.lerer_yaale_tachanuneinu, R.string.track_lerer_yaale_tachanuneinu),
+        Bundled("lerer_hanuka_songs", R.raw.lerer_hanuka_songs, R.string.track_lerer_hanuka_songs),
+        Bundled("lerer_purim_songs", R.raw.lerer_purim_songs, R.string.track_lerer_purim_songs),
+        Bundled("lerer_passover_melodies", R.raw.lerer_passover_melodies, R.string.track_lerer_passover_melodies),
+        Bundled("lerer_nigun_shabbat_yom_tov", R.raw.lerer_nigun_shabbat_yom_tov, R.string.track_lerer_nigun_shabbat_yom_tov),
+        Bundled("lerer_chabad_jazz", R.raw.lerer_chabad_jazz, R.string.track_lerer_chabad_jazz),
+        Bundled("lerer_relaxing_flowing_water_1", R.raw.lerer_relaxing_flowing_water_1, R.string.track_lerer_relaxing_flowing_water_1),
+        Bundled("lerer_relaxing_flowing_water_2", R.raw.lerer_relaxing_flowing_water_2, R.string.track_lerer_relaxing_flowing_water_2),
+        Bundled("lerer_nigunim_rav_hillel_1", R.raw.lerer_nigunim_rav_hillel_1, R.string.track_lerer_nigunim_rav_hillel_1),
+        Bundled("lerer_nigunim_rav_hillel_2", R.raw.lerer_nigunim_rav_hillel_2, R.string.track_lerer_nigunim_rav_hillel_2),
+        Bundled("lerer_nigunim_rav_hillel_3", R.raw.lerer_nigunim_rav_hillel_3, R.string.track_lerer_nigunim_rav_hillel_3),
+        Bundled("lerer_nigunim_rav_hillel_4", R.raw.lerer_nigunim_rav_hillel_4, R.string.track_lerer_nigunim_rav_hillel_4),
+        Bundled("lerer_nigunim_for_babies_4_1", R.raw.lerer_nigunim_for_babies_4_1, R.string.track_lerer_nigunim_for_babies_4_1),
+        Bundled("lerer_nigunim_for_babies_4_2", R.raw.lerer_nigunim_for_babies_4_2, R.string.track_lerer_nigunim_for_babies_4_2),
+        Bundled("lerer_nigunim_for_babies_4_3", R.raw.lerer_nigunim_for_babies_4_3, R.string.track_lerer_nigunim_for_babies_4_3),
+        Bundled("lerer_nigunim_for_babies_4_4", R.raw.lerer_nigunim_for_babies_4_4, R.string.track_lerer_nigunim_for_babies_4_4),
+        Bundled("lerer_nigunim_for_babies_4_5", R.raw.lerer_nigunim_for_babies_4_5, R.string.track_lerer_nigunim_for_babies_4_5),
     )
 }

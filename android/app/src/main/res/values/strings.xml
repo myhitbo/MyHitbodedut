@@ -405,6 +405,30 @@
     <string name="track_lerer_anim_zemirot" translatable="false">Anim Zemirot — Shneor Lerer feat. Shua Katzman</string>
     <string name="track_lerer_ani_maamin" translatable="false">Ani Maamin — Shneor Lerer feat. דור אסרף</string>
     <string name="track_lerer_nigun_abaal_shem_tov_for_babies" translatable="false">Nigun Abaal Shem Tov for Babies — Shneor Lerer</string>
+    <string name="track_lerer_acheinu" translatable="false">Acheinu Kol Beit Yisrael — Shneor Lerer</string>
+    <string name="track_lerer_berditchever_nigun" translatable="false">Berditchever Nigun — Shneor Lerer</string>
+    <string name="track_lerer_keli_ata" translatable="false">Keli Ata — Shneor Lerer</string>
+    <string name="track_lerer_ki_hinei_kachomer" translatable="false">Ki Hinei Kachomer — Shneor Lerer</string>
+    <string name="track_lerer_oy_rebbe_piano" translatable="false">Oy Rebbe (piano) — Shneor Lerer</string>
+    <string name="track_lerer_oyfn_pripetchik" translatable="false">Oyfn Pripetchik — Shneor Lerer</string>
+    <string name="track_lerer_shamil_nigun" translatable="false">Shamil Nigun — Shneor Lerer</string>
+    <string name="track_lerer_yaale_tachanuneinu" translatable="false">Yaale Tachanuneinu — Shneor Lerer</string>
+    <string name="track_lerer_hanuka_songs" translatable="false">Hanuka Songs — Shneor Lerer</string>
+    <string name="track_lerer_purim_songs" translatable="false">Purim Songs &amp; Chabad Nigunim — Shneor Lerer</string>
+    <string name="track_lerer_passover_melodies" translatable="false">Passover Melodies — Shneor Lerer</string>
+    <string name="track_lerer_nigun_shabbat_yom_tov" translatable="false">Nigun for Shabbat &amp; Yom Tov — Shneor Lerer</string>
+    <string name="track_lerer_chabad_jazz" translatable="false">Chabad Jazz — Shneor Lerer</string>
+    <string name="track_lerer_relaxing_flowing_water_1" translatable="false">Relaxing Chabad Music with Flowing Water (1/2) — Shneor Lerer</string>
+    <string name="track_lerer_relaxing_flowing_water_2" translatable="false">Relaxing Chabad Music with Flowing Water (2/2) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_rav_hillel_1" translatable="false">Nigunim — Rav Hillel (1/4) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_rav_hillel_2" translatable="false">Nigunim — Rav Hillel (2/4) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_rav_hillel_3" translatable="false">Nigunim — Rav Hillel (3/4) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_rav_hillel_4" translatable="false">Nigunim — Rav Hillel (4/4) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_for_babies_4_1" translatable="false">Chabad Nigunim for Babies 4 (1/5) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_for_babies_4_2" translatable="false">Chabad Nigunim for Babies 4 (2/5) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_for_babies_4_3" translatable="false">Chabad Nigunim for Babies 4 (3/5) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_for_babies_4_4" translatable="false">Chabad Nigunim for Babies 4 (4/5) — Shneor Lerer</string>
+    <string name="track_lerer_nigunim_for_babies_4_5" translatable="false">Chabad Nigunim for Babies 4 (5/5) — Shneor Lerer</string>
 
     <!-- En reserve : ces morceaux sont dans musique/, hors de l'APK.
          Leurs titres restent ici pour ne pas etre perdus au retour. -->

@@ -20,6 +20,7 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import kotlin.math.roundToInt
@@ -84,6 +85,28 @@ class ReglagesLecture private constructor(
         setColor(ColorUtils.setAlphaComponent(accent, 0xF2))
     }
 
+    /** Le bord du bouton (01/12) : debout à gauche par défaut, déplaçable par un appui long sur la barre. */
+    private var bord: String = Store.lectureBarreBord(contexte).takeIf { it in BORDS } ?: "gauche"
+    private var place: Float = Store.lectureBarrePlace(contexte)
+    private val debout get() = bord == "gauche" || bord == "droite"
+
+    /**
+     * La taille d'un bouton de la barre debout : 48 dp, moins sur un écran bas (paysage) pour
+     * qu'elle tienne entière entre le haut et le bas.
+     */
+    private val boutonDebout: Int = run {
+        val hauteur = contexte.resources.displayMetrics.heightPixels / densite
+        val nombre = 6 + (if (avecNusah) 1 else 0) + (if (avecNuit) 1 else 0) + (if (avecLangues) 1 else 0) +
+            (if (sansTahanoun != null) 1 else 0)
+        (((hauteur - 120 - 40 - 18 - 12) / nombre).toInt()).coerceIn(30, 48)
+    }
+
+    /** La largeur couchée de chaque bouton, gardée pour le recoucher. */
+    private val largeursCouchees = HashMap<View, Int>()
+
+    /** La barre qui glisse sous le doigt : [placer] la laisse où elle est. */
+    private var glissante: View? = null
+
     private val pastille = TextView(contexte).apply {
         text = "Aa"
         textSize = 15f
@@ -104,7 +127,7 @@ class ReglagesLecture private constructor(
     /** « תחנון », barré quand « Pas de Ta'hanoun aujourd'hui » est actif pour le jour du texte (Q1). */
     private val tahanoun = TextView(contexte)
 
-    private val barre = LinearLayout(contexte).apply {
+    private val barre = BarreMobile().apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         background = fondArrondi(24)
@@ -122,7 +145,7 @@ class ReglagesLecture private constructor(
     private val niveau = TextView(contexte)
 
     /** La commande du défilement en cours : moins vite, la vitesse, plus vite, arrêter. */
-    private val commande = LinearLayout(contexte).apply {
+    private val commande = BarreMobile().apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         background = fondArrondi(24)
@@ -217,19 +240,17 @@ class ReglagesLecture private constructor(
         barre.addView(icone(R.drawable.ic_lecture_masquer, R.string.lecture_masquer) { masquer() })
         barre.addView(icone(R.drawable.ic_lecture_replier, R.string.lecture_replier) { deplier(false) })
 
-        fun bas(hauteur: Int) = FrameLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, dp(hauteur), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
-        )
-        pastille.layoutParams = bas(36)
-        barre.layoutParams = bas(52)
-        commande.layoutParams = bas(52)
+        listOf(pastille, barre, commande).forEach {
+            it.layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
         racine.addView(barre)
         racine.addView(commande)
         racine.addView(pastille)
+        orienter()
         placer()
-        // Au-dessus du bouton du bas de l'écran (« Terminé », précédent / suivant).
-        // Suivi à chaque mise en page : ce bouton peut aussi disparaître (GONE).
-        if (auDessusDe != null) racine.viewTreeObserver.addOnGlobalLayoutListener { placer() }
+        // Au-dessus du bouton du bas de l'écran (« Terminé », précédent / suivant), qui peut
+        // disparaître (GONE) ; et la place le long du bord, qui dépend des tailles mesurées.
+        racine.viewTreeObserver.addOnGlobalLayoutListener { placer() }
         montrerEtat()
         if (Store.lectureMasquee(contexte)) {
             pastille.visibility = View.GONE
@@ -237,20 +258,147 @@ class ReglagesLecture private constructor(
         }
     }
 
+    /** La barre et la commande, couchées ou debout selon le bord ; chaque bouton suit. */
+    private fun orienter() {
+        for (b in listOf(barre, commande)) {
+            b.orientation = if (debout) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            if (debout) b.setPadding(0, dp(4), 0, dp(4)) else b.setPadding(dp(4), 0, dp(4), 0)
+            for (i in 0 until b.childCount) {
+                val enfant = b.getChildAt(i)
+                val lp = enfant.layoutParams as LinearLayout.LayoutParams
+                // La largeur couchée de chaque bouton, gardée la première fois.
+                val couche = largeursCouchees.getOrPut(enfant) { lp.width }
+                if (enfant.tag == FILET) {
+                    lp.width = if (debout) dp(22) else dp(1)
+                    lp.height = if (debout) dp(1) else dp(22)
+                    if (debout) lp.setMargins(0, dp(4), 0, dp(4)) else lp.setMargins(dp(4), 0, dp(4), 0)
+                } else if (debout) {
+                    lp.width = dp(48)
+                    lp.height = if (couche == ViewGroup.LayoutParams.WRAP_CONTENT) dp(40) else minOf(couche, dp(boutonDebout))
+                } else {
+                    lp.width = couche
+                    lp.height = dp(48)
+                }
+                enfant.layoutParams = lp
+            }
+        }
+        pourcent.textSize = if (debout) 12f else 14f
+        pourcent.minWidth = if (debout) 0 else dp(48)
+        niveau.minWidth = if (debout) 0 else dp(40)
+    }
+
+    /** Le bord et la place le long du bord, au-dessus du bouton du bas de l'écran. */
     private fun placer() {
         val pied = auDessusDe?.takeIf { it.visibility == View.VISIBLE }
             ?.let { it.height + ((it.layoutParams as? ViewGroup.MarginLayoutParams)?.bottomMargin ?: 0) } ?: 0
-        val marge = pied + dp(16)
+        val haut = ViewCompat.getRootWindowInsets(racine)?.getInsets(WindowInsetsCompat.Type.systemBars())?.top ?: 0
         listOf(pastille, barre, commande).forEach { v ->
             val lp = v.layoutParams as FrameLayout.LayoutParams
-            if (lp.bottomMargin != marge) {
-                lp.bottomMargin = marge
+            val gravite = when (bord) {
+                "droite" -> Gravity.TOP or Gravity.RIGHT
+                "haut" -> Gravity.TOP or Gravity.LEFT
+                "bas" -> Gravity.BOTTOM or Gravity.LEFT
+                else -> Gravity.TOP or Gravity.LEFT
+            }
+            val g = if (bord == "gauche") dp(8) else 0
+            val d = if (bord == "droite") dp(8) else 0
+            val h = if (bord == "haut") haut + dp(8) else 0
+            val b = if (bord == "bas") pied + dp(16) else 0
+            val hauteur = if (v === pastille) dp(36) else if (debout) ViewGroup.LayoutParams.WRAP_CONTENT else dp(52)
+            val largeur = if (v !== pastille && debout) dp(52) else ViewGroup.LayoutParams.WRAP_CONTENT
+            if (lp.gravity != gravite || lp.leftMargin != g || lp.rightMargin != d || lp.topMargin != h || lp.bottomMargin != b ||
+                lp.width != largeur || lp.height != hauteur) {
+                lp.gravity = gravite
+                lp.setMargins(g, h, d, b)
+                lp.width = largeur
+                lp.height = hauteur
                 v.layoutParams = lp
+            }
+            if (v.width == 0 || racine.width == 0 || v === glissante) return@forEach
+            // La place le long du bord ; l'autre axe est laissé au glissement et à l'effacement de la pastille.
+            if (debout) {
+                val min = haut + dp(8)
+                val max = (racine.height - pied - dp(16) - v.height).coerceAtLeast(min)
+                v.translationY = min + place * (max - min)
+            } else {
+                val max = (racine.width - dp(8) - v.width).coerceAtLeast(dp(8))
+                v.translationX = dp(8) + place * (max - dp(8))
             }
         }
     }
 
+    /**
+     * Le glissement d'un appui long (01/12) : la barre suit le doigt ; lâchée, elle se pose sur le
+     * bord le plus proche, debout à gauche ou à droite, couchée en haut ou en bas.
+     */
+    private fun poser(v: View) {
+        val cx = v.left + v.translationX + v.width / 2f
+        val cy = v.top + v.translationY + v.height / 2f
+        val w = racine.width.toFloat().coerceAtLeast(1f)
+        val h = racine.height.toFloat().coerceAtLeast(1f)
+        glissante = null
+        bord = listOf("gauche" to cx, "droite" to w - cx, "haut" to cy, "bas" to h - cy).minByOrNull { it.second }!!.first
+        place = (if (debout) cy / h else cx / w).coerceIn(0f, 1f)
+        Store.setLectureBarre(contexte, bord, place)
+        listOf(pastille, barre, commande).forEach { it.translationX = 0f; it.translationY = 0f }
+        orienter()
+        placer()
+        racine.post { placer() }
+    }
+
+    /** La barre et la commande : un appui long, puis glisser, les déplace (01/12). */
+    private inner class BarreMobile : LinearLayout(contexte) {
+        private var x0 = 0f
+        private var y0 = 0f
+        private var tx0 = 0f
+        private var ty0 = 0f
+        private var glisse = false
+        private val seuil = android.view.ViewConfiguration.get(contexte).scaledTouchSlop
+        private val attente = Runnable {
+            glisse = true
+            glissante = this
+            parent?.requestDisallowInterceptTouchEvent(true)
+            performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+            animate().scaleX(1.06f).scaleY(1.06f).alpha(0.85f).setDuration(120L).start()
+        }
+
+        /** Vrai quand la barre glisse : le bouton touché ne reçoit plus rien (ACTION_CANCEL). */
+        private fun suivre(e: MotionEvent): Boolean {
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    x0 = e.rawX; y0 = e.rawY; tx0 = translationX; ty0 = translationY; glisse = false
+                    postDelayed(attente, android.view.ViewConfiguration.getLongPressTimeout().toLong())
+                }
+                MotionEvent.ACTION_MOVE -> if (glisse) {
+                    translationX = tx0 + e.rawX - x0
+                    translationY = ty0 + e.rawY - y0
+                } else if (kotlin.math.hypot(e.rawX - x0, e.rawY - y0) > seuil) removeCallbacks(attente)
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    removeCallbacks(attente)
+                    if (glisse) {
+                        glisse = false
+                        animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(120L).start()
+                        poser(this)
+                        return true
+                    }
+                }
+            }
+            return glisse
+        }
+
+        override fun onInterceptTouchEvent(e: MotionEvent): Boolean = suivre(e)
+
+        @SuppressLint("ClickableViewAccessibility")
+        override fun onTouchEvent(e: MotionEvent): Boolean {
+            // Un toucher sur le fond de la barre, entre deux boutons, est à elle ; le DOWN est déjà
+            // passé par onInterceptTouchEvent.
+            if (e.actionMasked != MotionEvent.ACTION_DOWN) suivre(e)
+            return true
+        }
+    }
+
     private fun filet(): View = View(contexte).apply {
+        tag = FILET
         layoutParams = LinearLayout.LayoutParams(dp(1), dp(22)).apply { setMargins(dp(4), 0, dp(4), 0) }
         setBackgroundColor(ColorUtils.setAlphaComponent(surAccent, 0x55))
     }
@@ -420,8 +568,9 @@ class ReglagesLecture private constructor(
         pastille.visibility = if (ouvert) View.GONE else View.VISIBLE
         pastille.animate().cancel()
         pastille.alpha = 1f
-        pastille.translationY = 0f
+        if (debout) pastille.translationX = 0f else pastille.translationY = 0f
         pastille.isClickable = true
+        racine.post { placer() }
     }
 
     /** Plus rien à l'écran ; la barre du bas dit comment le retrouver. */
@@ -446,8 +595,11 @@ class ReglagesLecture private constructor(
     private fun montrer(visible: Boolean) {
         if (barre.visibility == View.VISIBLE || pastille.visibility != View.VISIBLE) return
         pastille.animate().cancel()
-        pastille.animate().alpha(if (visible) 1f else 0f).translationY(if (visible) 0f else dp(24).toFloat())
-            .setDuration(180L).withEndAction { pastille.isClickable = visible }.start()
+        // Elle s'efface vers son bord.
+        val vers = dp(24).toFloat() * if (bord == "gauche" || bord == "haut") -1 else 1
+        val a = pastille.animate().alpha(if (visible) 1f else 0f)
+        if (debout) a.translationX(if (visible) 0f else vers) else a.translationY(if (visible) 0f else vers)
+        a.setDuration(180L).withEndAction { pastille.isClickable = visible }.start()
     }
 
     /** Le niveau de lecture sur le bord du texte (IndicateurDefilement, 28/10). */
@@ -519,6 +671,8 @@ class ReglagesLecture private constructor(
 
     companion object {
         const val PAS = 0.1f
+        private val BORDS = setOf("gauche", "droite", "haut", "bas")
+        private const val FILET = "filet"
         const val MIN = 0.8f
         const val MAX = 2.0f
 
