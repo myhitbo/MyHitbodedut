@@ -147,16 +147,14 @@ object ZmanimVignette {
             ?: horaires["tset"]?.minusDays(1)
         v.setViewVisibility(R.id.wv_jauge, if (cible != null) View.VISIBLE else View.GONE)
         v.setProgressBar(R.id.wv_jauge, 1000, ecoule(depart, cible, maintenant), false)
+        // Vers un zman, « il reste » le nomme (01/12) : « Arvit » puis « il reste 4:26 » se lisait comme
+        // le temps restant pour Arvit, alors qu'il comptait jusqu'à l'aube.
+        val nomCible = if (versZman) journee.getOrNull(prochain)?.first?.let { context.getString(NOMS.getValue(it)) + " · " } else null
         v.setTextViewText(R.id.wv_reste, cible?.let {
             val m = Duration.between(maintenant, it).toMinutes().coerceAtLeast(0)
-            context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60))
+            nomCible.orEmpty() + context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60))
         } ?: "")
-        if (sansLimite) journee.getOrNull(prochain)?.let { (cle, heure) ->
-            v.setTextViewText(R.id.wv_limite, heure.format(HEURE))
-            val m = Duration.between(maintenant, heure).toMinutes().coerceAtLeast(0)
-            v.setTextViewText(R.id.wv_reste, context.getString(NOMS.getValue(cle)) + " · " +
-                context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60)))
-        }
+        if (sansLimite) journee.getOrNull(prochain)?.let { v.setTextViewText(R.id.wv_limite, it.second.format(HEURE)) }
         when (taille) {
             Taille.MOYENNE -> PROCHAINS.forEachIndexed { k, (l, t) ->
                 val z = journee.getOrNull(prochain + k)
