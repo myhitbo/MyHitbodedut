@@ -136,17 +136,25 @@ object ZmanimVignette {
         // Moyenne et grande : la jauge et « il reste » vont au prochain zman, en évidence dessous (01/12) :
         // à 8:22, jusqu'au sof zman Chema de 8:54, plus jusqu'à la fin de Cha'harit à 9:45. La jauge part
         // du zman d'avant (la nuit : la sortie des étoiles). La petite, sans liste, garde la prière.
-        val versZman = taille != Taille.PETITE
+        // La petite, quand la prière n'a pas de limite (Arvit après 'hatsot layla) : jauge, heure et
+        // « il reste » allaient vides, seul « Arvit » restait (version Play du 01/12). Elle suit alors
+        // le prochain zman, comme les deux autres.
+        val sansLimite = taille == Taille.PETITE && limite == null && moment.debut == null
+        val versZman = taille != Taille.PETITE || sansLimite
         val cible = if (versZman) journee.getOrNull(prochain)?.second else limite
         val depart = if (!versZman) debut(priere, horaires) else journee.getOrNull(prochain - 1)?.second
             ?: JOURNEE.mapNotNull { horaires[it] }.filter { !it.isAfter(maintenant) }.maxOrNull()
             ?: horaires["tset"]?.minusDays(1)
         v.setViewVisibility(R.id.wv_jauge, if (cible != null) View.VISIBLE else View.GONE)
         v.setProgressBar(R.id.wv_jauge, 1000, ecoule(depart, cible, maintenant), false)
+        // Vers un zman, « il reste » le nomme (01/12) : « Arvit » puis « il reste 4:26 » se lisait comme
+        // le temps restant pour Arvit, alors qu'il comptait jusqu'à l'aube.
+        val nomCible = if (versZman) journee.getOrNull(prochain)?.first?.let { context.getString(NOMS.getValue(it)) + " · " } else null
         v.setTextViewText(R.id.wv_reste, cible?.let {
             val m = Duration.between(maintenant, it).toMinutes().coerceAtLeast(0)
-            context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60))
+            nomCible.orEmpty() + context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60))
         } ?: "")
+        if (sansLimite) journee.getOrNull(prochain)?.let { v.setTextViewText(R.id.wv_limite, it.second.format(HEURE)) }
         when (taille) {
             Taille.MOYENNE -> PROCHAINS.forEachIndexed { k, (l, t) ->
                 val z = journee.getOrNull(prochain + k)
@@ -170,6 +178,18 @@ object ZmanimVignette {
         return v
     }
 
+    /**
+     * Étirée, une vignette garde sa disposition (01/12 : la petite agrandie restait une petite, avec un
+     * grand vide). Depuis Android 12, chacune suit sa taille réelle : petite, puis moyenne dès 250 dp
+     * de large, puis grande dès 250 dp de haut. Avant, la disposition de la vignette posée.
+     */
+    fun adaptees(context: Context, taille: Taille): RemoteViews =
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) RemoteViews(mapOf(
+            android.util.SizeF(110f, 110f) to vues(context, Taille.PETITE),
+            android.util.SizeF(250f, 110f) to vues(context, Taille.MOYENNE),
+            android.util.SizeF(250f, 250f) to vues(context, Taille.GRANDE),
+        )) else vues(context, taille)
+
     /** Toutes les vignettes posées, des trois tailles ; puis le prochain changement programmé. */
     fun rafraichir(context: Context) {
         // Null sur un appareil sans vignettes (Chromebook, Android Go) : l'accueil, qui appelle ceci à
@@ -181,7 +201,9 @@ object ZmanimVignette {
             ZmanimGrandWidget::class.java to Taille.GRANDE)) {
             val ids = manager.getAppWidgetIds(ComponentName(context, classe))
             posees += ids.size
-            ids.forEach { manager.updateAppWidget(it, vues(c, taille)) }
+            if (ids.isEmpty()) continue
+            val rv = adaptees(c, taille)
+            ids.forEach { manager.updateAppWidget(it, rv) }
         }
         programmer(context, posees > 0)
     }

@@ -204,7 +204,7 @@ class CalendrierActivity : AppCompatActivity() {
             setBackgroundResource(android.util.TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId)
             setOnClickListener { AjoutTemps.ouvrir(this@CalendrierActivity, choisi) { afficher() } }
         })
-        contenu.addView(VueJour.horaires(this, choisi, israel) { choixLieu.montrer() })
+        contenu.addView(VueJour.horaires(this, choisi, israel, maPosition = { choixLieu.maPosition() }) { choixLieu.montrer() })
         contenu.addView(VueJour.pied(this))
     }
 

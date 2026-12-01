@@ -36,6 +36,12 @@ class ZmanimActivity : AppCompatActivity() {
         // sans bruit (28/10 ; approximative depuis le 31/10, ChoixLieu).
         afficher()
         choixLieu.rafraichir()
+        // Installation neuve, aucun lieu (version Play du 01/12) : la position est demandée une fois,
+        // à la première ouverture ; refusée, le bouton et la liste des villes restent.
+        if (Store.lieuZmanim(this) == null && !Store.positionProposee(this)) {
+            Store.setPositionProposee(this)
+            choixLieu.maPosition()
+        }
     }
 
     private fun afficher() {
@@ -94,7 +100,7 @@ class ZmanimActivity : AppCompatActivity() {
             addView(bouton(R.string.zmanim_bouton_vol, 0, "✈") { startActivity(Intent(this@ZmanimActivity, VolActivity::class.java)) })
             addView(bouton(R.string.zmanim_bouton_boussole, 8, "🧭") { startActivity(Intent(this@ZmanimActivity, BoussoleActivity::class.java)) })
         })
-        contenu.addView(VueJour.horaires(this, aujourdhui, israel) { choixLieu.montrer() })
+        contenu.addView(VueJour.horaires(this, aujourdhui, israel, maPosition = { choixLieu.maPosition() }) { choixLieu.montrer() })
         VueJour.sousHoraires(this, aujourdhui, israel).forEach { contenu.addView(it) }
         contenu.addView(VueJour.carte(this).apply {
             addView(VueJour.texte(this@ZmanimActivity, getString(R.string.reglage_allumage), 15f, R.color.ink))
