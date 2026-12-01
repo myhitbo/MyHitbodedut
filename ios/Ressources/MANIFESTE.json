@@ -12484,8 +12484,8 @@
   {
    "chemin": "Ressources/Contenu/musique.json",
    "source": "android/app/src/main/java/com/myhitbodedut/MusiquePlay.kt",
-   "octets": 2746,
-   "sha256": "156943334002416df7ccd4eb8292d8ecf19fed6fefb95638908ba361e37718cd",
+   "octets": 5818,
+   "sha256": "53caa50775ab160f8ee0bf4942b07eb492cecf5ee61321da160c05ea1514a450",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir chaque morceau"
   },
@@ -13314,114 +13314,250 @@
    "mention": ""
   },
   {
-   "chemin": "Ressources/Musique/hamelech_basade.m4a",
-   "source": "android/app/src/main/res/raw/hamelech_basade.m4a",
-   "octets": 2976053,
-   "sha256": "e92a8211a16861926f96a4d7eeaa7643981bbdef3c935d9e5e0fd1207e2a4ef2",
+   "chemin": "Ressources/Musique/chabad_shabbos_shneor_lerer.m4a",
+   "source": "android/app/src/main/res/raw/chabad_shabbos_shneor_lerer.m4a",
+   "octets": 5333848,
+   "sha256": "b28b8aa492ea80a373ee130fae2467e5318c750f30595dc68c8cf925aebdba01",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_al_harega.m4a",
-   "source": "android/app/src/main/res/raw/ianir_al_harega.m4a",
-   "octets": 2682329,
-   "sha256": "75ca0ba10e98aa713755302bf9f36c3c38a363169ee9253158b68453d1e9e6e0",
+   "chemin": "Ressources/Musique/chabad_yamim_noraim_shneor_lerer.m4a",
+   "source": "android/app/src/main/res/raw/chabad_yamim_noraim_shneor_lerer.m4a",
+   "octets": 9489842,
+   "sha256": "23300a215162b69679991f28702e433e54de9498eedb57d7242f877fdda9d228",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_baal_shem_tov.m4a",
-   "source": "android/app/src/main/res/raw/ianir_baal_shem_tov.m4a",
-   "octets": 3873439,
-   "sha256": "c67322a06ac0b5fd670b274763c57ec0158a44c4e58aa9981b1688ebbfab2e74",
+   "chemin": "Ressources/Musique/lerer_acheinu.m4a",
+   "source": "android/app/src/main/res/raw/lerer_acheinu.m4a",
+   "octets": 2646902,
+   "sha256": "724d6e06597cb378de6929b87eac296c43c8388697fa575af5493627f7c65fea",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_berditchev.m4a",
-   "source": "android/app/src/main/res/raw/ianir_berditchev.m4a",
-   "octets": 2173015,
-   "sha256": "8d45a30b8e7e38a52948ad4b25ea38f5c38952590b8306f0d4d6fa23286f3e74",
+   "chemin": "Ressources/Musique/lerer_ani_maamin.m4a",
+   "source": "android/app/src/main/res/raw/lerer_ani_maamin.m4a",
+   "octets": 1938951,
+   "sha256": "10c1f85a620e8f1868e934fec8e006686d42bebd701552eebcde5f8f0da713df",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_bessarabie.m4a",
-   "source": "android/app/src/main/res/raw/ianir_bessarabie.m4a",
-   "octets": 2958263,
-   "sha256": "9fd59ae1558c4f342b58055949ca90c5ad82078276542780b137a1c4e592eb5e",
+   "chemin": "Ressources/Musique/lerer_anim_zemirot.m4a",
+   "source": "android/app/src/main/res/raw/lerer_anim_zemirot.m4a",
+   "octets": 2267811,
+   "sha256": "34448b4dc3d7de49928056fc0a937e7e14f17856472d5b8e2750a03536afbc74",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_eden_el_salvador.m4a",
-   "source": "android/app/src/main/res/raw/ianir_eden_el_salvador.m4a",
-   "octets": 2259878,
-   "sha256": "3d63573d331d88e124a4bed289943a11316c7a4839e160e3e7376d5592e0561c",
+   "chemin": "Ressources/Musique/lerer_berditchever_nigun.m4a",
+   "source": "android/app/src/main/res/raw/lerer_berditchever_nigun.m4a",
+   "octets": 2239046,
+   "sha256": "d923823fe941bdd2df360e426e6974c06993136adad1704b6dd8babac33d5b27",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_hakol_milfanekha.m4a",
-   "source": "android/app/src/main/res/raw/ianir_hakol_milfanekha.m4a",
-   "octets": 3806245,
-   "sha256": "15c49f9c799b025a7d26873d94b6c3d08befa79607d564a23de2af5eda6e4baf",
+   "chemin": "Ressources/Musique/lerer_chabad_jazz.m4a",
+   "source": "android/app/src/main/res/raw/lerer_chabad_jazz.m4a",
+   "octets": 14806940,
+   "sha256": "0df6d242fef04657701516dee0de6c772ee220960314653ae50fc547d2420df8",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_haleluhu.m4a",
-   "source": "android/app/src/main/res/raw/ianir_haleluhu.m4a",
-   "octets": 3042527,
-   "sha256": "912c944f5b6e12af81456fcf0668a82d4112e5f94b13c41c36de418255e9821b",
+   "chemin": "Ressources/Musique/lerer_hanuka_songs.m4a",
+   "source": "android/app/src/main/res/raw/lerer_hanuka_songs.m4a",
+   "octets": 4357693,
+   "sha256": "d6a172a61780a100fe38812fa9f92f2f8c88670696cad956a74191c7e91c57af",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_hello.m4a",
-   "source": "android/app/src/main/res/raw/ianir_hello.m4a",
-   "octets": 3038338,
-   "sha256": "b810bfd5c6331a45166b6999647469b8fda70aa9e8e98373477fb37eeb14a380",
+   "chemin": "Ressources/Musique/lerer_keli_ata.m4a",
+   "source": "android/app/src/main/res/raw/lerer_keli_ata.m4a",
+   "octets": 1764266,
+   "sha256": "25e6ee8553558ccb4c321036271ad27a10f8e7526103eccaa44854642a77f6c7",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_houppa.m4a",
-   "source": "android/app/src/main/res/raw/ianir_houppa.m4a",
-   "octets": 2552142,
-   "sha256": "8b9e323b2780b442f283c9fdda3f75fda273161dee951a21b12c8d3ab373f0c8",
+   "chemin": "Ressources/Musique/lerer_ki_hinei_kachomer.m4a",
+   "source": "android/app/src/main/res/raw/lerer_ki_hinei_kachomer.m4a",
+   "octets": 3057209,
+   "sha256": "5723d08e23027d05022acebac9e6da48dd35204f728446febb831d461324831d",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_kabbalat_chabbat.m4a",
-   "source": "android/app/src/main/res/raw/ianir_kabbalat_chabbat.m4a",
-   "octets": 2153913,
-   "sha256": "e49ac29895419d1662ce8245223f69a3baf54a57a191c669a866908a98783b21",
+   "chemin": "Ressources/Musique/lerer_nigun_abaal_shem_tov_for_babies.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigun_abaal_shem_tov_for_babies.m4a",
+   "octets": 3588482,
+   "sha256": "8e6657bed681368f7e427bb839b4979a659ef9055734065d801efc9291023db9",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_kol_bayaar.m4a",
-   "source": "android/app/src/main/res/raw/ianir_kol_bayaar.m4a",
-   "octets": 3703017,
-   "sha256": "6c88cb13c8d1822a80eddf22a63de1520da0ad327a1f88a03070d426fb35ead7",
+   "chemin": "Ressources/Musique/lerer_nigun_shabbat_yom_tov.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigun_shabbat_yom_tov.m4a",
+   "octets": 15332908,
+   "sha256": "2fbcb7ff6a55b46f3784cb8372498b34e22813261dddf3dd62c0422a5ab29feb",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_mirage.m4a",
-   "source": "android/app/src/main/res/raw/ianir_mirage.m4a",
-   "octets": 2423246,
-   "sha256": "7c1e0dc9c8a5a19862069476fc6eb542273d6368b8aeae05b24d8176590cafc8",
+   "chemin": "Ressources/Musique/lerer_nigunim_for_babies_4_1.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_for_babies_4_1.m4a",
+   "octets": 19735448,
+   "sha256": "4fff310b00b4a91213ea3162d4493060727f5c5fe3da068f3d66185605542085",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/ianir_yohanan_hasandlar.m4a",
-   "source": "android/app/src/main/res/raw/ianir_yohanan_hasandlar.m4a",
-   "octets": 2742739,
-   "sha256": "de16e9d97b0f5b7167455acb1b1d1d9749e14d734d807bca764b1ed888888829",
+   "chemin": "Ressources/Musique/lerer_nigunim_for_babies_4_2.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_for_babies_4_2.m4a",
+   "octets": 16233446,
+   "sha256": "8265d12787c1f74be349a26adfd76b9674644793a272eddc0349075ae6eb8be8",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_nigunim_for_babies_4_3.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_for_babies_4_3.m4a",
+   "octets": 14840109,
+   "sha256": "daed0f3b79c9e19e9fd717f9362bf5118e311ab30bbafd08b6e02c8cfcc1a546",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_nigunim_for_babies_4_4.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_for_babies_4_4.m4a",
+   "octets": 17209651,
+   "sha256": "f00e3119706a8b4b4e6fc388a35e9b118775341a93dc7145d74df77e394145b3",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_nigunim_for_babies_4_5.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_for_babies_4_5.m4a",
+   "octets": 19132036,
+   "sha256": "038418fe186d488997431781da014380ca1fe8b10f9cadcb7e6d4161be7e4d68",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_nigunim_rav_hillel_1.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_rav_hillel_1.m4a",
+   "octets": 16736517,
+   "sha256": "ee9105bdfb5e6b80748bb951d5c5dd4781ff2593614cf02679a1a434a50ef1b7",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_nigunim_rav_hillel_2.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_rav_hillel_2.m4a",
+   "octets": 12415051,
+   "sha256": "1746eea5adbfe41a61cfae18b76218e8089ebf84db49cccd01167686bd548e68",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_nigunim_rav_hillel_3.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_rav_hillel_3.m4a",
+   "octets": 17184533,
+   "sha256": "5f39f51e2b63b4d60e82cc8188628c57ed040de8b0a8d06efa46b793e3345d5c",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_nigunim_rav_hillel_4.m4a",
+   "source": "android/app/src/main/res/raw/lerer_nigunim_rav_hillel_4.m4a",
+   "octets": 19121589,
+   "sha256": "4d6bfc418636e991f7b03a7a9040af4e4f11fc8bbd91bb472d51641b0cc6bb1b",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_oy_rebbe_piano.m4a",
+   "source": "android/app/src/main/res/raw/lerer_oy_rebbe_piano.m4a",
+   "octets": 2557770,
+   "sha256": "680b6861d3ad133a5363b02190d726995f5b184c3f955aeb44c85a78dd8ae486",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_oyfn_pripetchik.m4a",
+   "source": "android/app/src/main/res/raw/lerer_oyfn_pripetchik.m4a",
+   "octets": 3419688,
+   "sha256": "27bccd59b085a65022c989c209b977550217703d1fa6d0effa90d89e28f7cde9",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_passover_melodies.m4a",
+   "source": "android/app/src/main/res/raw/lerer_passover_melodies.m4a",
+   "octets": 7515976,
+   "sha256": "b57910bea7506ecc53abe080e598b6153b0b9499dabfeb0e83466da0fe784883",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_purim_songs.m4a",
+   "source": "android/app/src/main/res/raw/lerer_purim_songs.m4a",
+   "octets": 7960204,
+   "sha256": "93890469d0cc032dd28da4a0a92a27f9f84a9d65088f027b0d82cc9d010db81b",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_relaxing_flowing_water_1.m4a",
+   "source": "android/app/src/main/res/raw/lerer_relaxing_flowing_water_1.m4a",
+   "octets": 21921988,
+   "sha256": "dd0d05cefbf40b4242c8e6f3dfcad7db73a7a0864f32736883743fdf20a3de3a",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_relaxing_flowing_water_2.m4a",
+   "source": "android/app/src/main/res/raw/lerer_relaxing_flowing_water_2.m4a",
+   "octets": 22073951,
+   "sha256": "f112deb11656331113e694f06a73acb73999f7166607527aac16d812f3ee9e45",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_shamil_nigun.m4a",
+   "source": "android/app/src/main/res/raw/lerer_shamil_nigun.m4a",
+   "octets": 2503608,
+   "sha256": "c61d11b97798aa83b5055d602b0e59bbee56c38453631bb220aa133237f0620a",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/lerer_yaale_tachanuneinu.m4a",
+   "source": "android/app/src/main/res/raw/lerer_yaale_tachanuneinu.m4a",
+   "octets": 3018925,
+   "sha256": "8341008cf3e6d32136c0413d164cbf24c17279755609166fdd22449fe3fddaa9",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/nigunim_for_neshama_shneor_lerer.m4a",
+   "source": "android/app/src/main/res/raw/nigunim_for_neshama_shneor_lerer.m4a",
+   "octets": 14831158,
+   "sha256": "324dc95315c6874f8b7cb6e240f667d8452379d25d2e87fd8417f9620b5e9c79",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/relaxing_chabad_melodies_shneor_lerer.m4a",
+   "source": "android/app/src/main/res/raw/relaxing_chabad_melodies_shneor_lerer.m4a",
+   "octets": 16794991,
+   "sha256": "7a65179b9504192280ae67d3f319697a98878f152fbaca3ccc6c95f9faca317f",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },
@@ -13490,10 +13626,26 @@
    "mention": "voir Contenu/musique.json"
   },
   {
-   "chemin": "Ressources/Musique/yanuka_nigoun_3.m4a",
-   "source": "android/app/src/main/res/raw/yanuka_nigoun_3.m4a",
-   "octets": 3433554,
-   "sha256": "9fc79389f916b280e4c14ed04093ce4319be6378286ada32542f1d5eb71927d3",
+   "chemin": "Ressources/Musique/tzomo_lecho_s_lerer.m4a",
+   "source": "android/app/src/main/res/raw/tzomo_lecho_s_lerer.m4a",
+   "octets": 2466417,
+   "sha256": "d1962f128941b21a5937c4d532a6157daaad4da2594407c7d7d3c458c2f2e9da",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/vehi_sheamda_piano_shneor_lerer.m4a",
+   "source": "android/app/src/main/res/raw/vehi_sheamda_piano_shneor_lerer.m4a",
+   "octets": 2316894,
+   "sha256": "f4f48257d1b5edbb4521772e553b0034e55827e3e35a1528a9750bcaa133fff5",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/vehi_sheamda_s_lerer.m4a",
+   "source": "android/app/src/main/res/raw/vehi_sheamda_s_lerer.m4a",
+   "octets": 2087404,
+   "sha256": "29d66cbd897c0a622684c134cf4e7dff7c17202f393857adaca416004db0e8b3",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },

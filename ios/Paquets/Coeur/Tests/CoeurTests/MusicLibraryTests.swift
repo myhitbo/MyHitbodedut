@@ -103,7 +103,7 @@ struct MusicLibraryTests {
         let b = try bibliotheque()
         let catalogue = try Catalogue.lire()
         let tous = MusicLibrary.all(MusicLibrary.Etat())
-        // Ceux qu'iOS ne livre pas encore (MusiquePlay.horsIOS, 26/11) n'y sont pas.
+        // Ceux qu'iOS ne livre pas (MusiquePlay.horsIOS, 01/12) n'y sont pas.
         let titresLivres = b.titresLivres.filter { ligne in !MusiquePlay.horsIOS.contains { pareil($0, ligne[0]) } }
         #expect(tous.count == titresLivres.count)
         for (rang, ligne) in titresLivres.enumerated() where rang < tous.count {
@@ -124,7 +124,7 @@ struct MusicLibraryTests {
             let e = etat(c)
             // La liste : les livrés dans l'ordre de MusiquePlay, puis les ajoutés.
             let tous = MusicLibrary.all(e)
-            // Ceux qu'iOS ne livre pas encore (MusiquePlay.horsIOS, 26/11) n'y sont pas.
+            // Ceux qu'iOS ne livre pas (MusiquePlay.horsIOS, 01/12) n'y sont pas.
             let attendus = c.tous.filter { !(MusiquePlay.horsIOS.contains($0.id) && $0.livre) }
             #expect(tous.count == attendus.count, "cas \(n) : \(tous.count) morceaux")
             for (rang, attendu) in attendus.enumerated() where rang < tous.count {
@@ -146,11 +146,25 @@ struct MusicLibraryTests {
                     #expect(m.uri == m.id && m.rawRes == nil, "cas \(n), \(m.id)")
                 }
             }
-            let choisi = MusicLibrary.selected(e)?.id
-            #expect(pareil(choisi, c.selected), "cas \(n) : selected \(choisi ?? "nil")")
+            // Un morceau qu'Android livre et qu'iOS écarte (MusiquePlay.horsIOS, 01/12 : המלך בשדה, le premier
+            // d'Android, n'est plus sur iPhone) n'est pas trouvé parmi les livrés (un fichier ajouté du même nom,
+            // si) ; à sa place, iOS en retient un autre, jamais un livré écarté.
+            let horsIOS = { (id: String?) in id.map { i in MusiquePlay.horsIOS.contains { pareil($0, i) } } ?? false }
+            let retenu = MusicLibrary.selected(e)
+            let choisi = retenu?.id
+            if horsIOS(c.selected) {
+                #expect(retenu != nil && !(horsIOS(choisi) && retenu?.isBundled == true), "cas \(n) : selected \(choisi ?? "nil")")
+            } else {
+                #expect(pareil(choisi, c.selected), "cas \(n) : selected \(choisi ?? "nil")")
+            }
             for ligne in c.byId {
+                let ecarte = horsIOS(ligne[1])
                 let trouve = MusicLibrary.byId(e, ligne[0])
                 let idTrouve = trouve?.id
+                if ecarte {
+                    #expect(trouve == nil || trouve?.isBundled == false, "cas \(n) : byId(\(ligne[0] ?? "null")) : \(idTrouve ?? "nil")")
+                    continue
+                }
                 #expect(pareil(idTrouve, ligne[1]), "cas \(n) : byId(\(ligne[0] ?? "null")) : \(idTrouve ?? "nil")")
                 // Le titre tel qu'Android l'écrit : le nom donné, ou le titre livré résolu en français.
                 let titre: String?

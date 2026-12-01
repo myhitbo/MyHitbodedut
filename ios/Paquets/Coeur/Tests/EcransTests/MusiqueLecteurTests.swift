@@ -67,12 +67,12 @@ struct MusiqueLecteurTests {
         let b = banc()
         await b.lecteur.commencerSeance()
         let joues = await b.sortie.joues
-        #expect(joues == [livre("hamelech_basade")])
+        #expect(joues == [livre("shpayer_beyond")])
         let enBoucle = await b.sortie.enBoucle
         #expect(enBoucle)
         let gain = await b.sortie.gain
         #expect(gain == MusiqueRegles.gainMusique(Reglages.defaultVolume))
-        #expect(maintenant(b) == "hamelech_basade")
+        #expect(maintenant(b) == "shpayer_beyond")
         #expect(b.lecteur.seanceEnCours)
         #expect(b.lecteur.charge)
         #expect(b.lecteur.joue)
@@ -91,7 +91,7 @@ struct MusiqueLecteurTests {
         try await seance.commencer(minutes: 10)
         #expect(b.lecteur.seanceEnCours)
         let joues = await b.sortie.joues
-        #expect(joues == [livre("hamelech_basade")])
+        #expect(joues == [livre("shpayer_beyond")])
         try await seance.abandonner()
         #expect(!b.lecteur.seanceEnCours)
         let arrets = await b.sortie.arrets
@@ -134,9 +134,9 @@ struct MusiqueLecteurTests {
         await b.lecteur.commencerSeance()
         await b.lecteur.suivant()
         let joues = await b.sortie.joues
-        #expect(joues == [livre("hamelech_basade"), livre("yanuka_nigoun_3")])
-        #expect(maintenant(b) == "yanuka_nigoun_3")
-        #expect(b.magasin.reglages.musicTrackId == "yanuka_nigoun_3")
+        #expect(joues == [livre("shpayer_beyond"), livre("shpayer_afilou")])
+        #expect(maintenant(b) == "shpayer_afilou")
+        #expect(b.magasin.reglages.musicTrackId == "shpayer_afilou")
         // Changer de morceau arrête l'ancien sans fondu, et le nouveau boucle comme avant.
         let arrets = await b.sortie.arrets
         #expect(arrets == [false])
@@ -146,12 +146,12 @@ struct MusiqueLecteurTests {
 
     @Test func suivantApresLeDernierRevientAuPremier() async {
         var reglages = Reglages()
-        reglages.setMusicTrackId("ianir_bessarabie")
+        reglages.setMusicTrackId("lerer_nigunim_for_babies_4_5")
         let b = banc(reglages)
         await b.lecteur.commencerSeance()
-        #expect(maintenant(b) == "ianir_bessarabie")
+        #expect(maintenant(b) == "lerer_nigunim_for_babies_4_5")
         await b.lecteur.suivant()
-        #expect(maintenant(b) == "hamelech_basade")
+        #expect(maintenant(b) == "shpayer_beyond")
     }
 
     @Test func precedentAuDebutDuMorceauPrendLeMorceauDAvant() async {
@@ -163,7 +163,7 @@ struct MusiqueLecteurTests {
         let dernier = ids.last
         #expect(maintenant(b) == dernier)
         let joues = await b.sortie.joues
-        #expect(joues == [livre("hamelech_basade"), livre("ianir_bessarabie")])
+        #expect(joues == [livre("shpayer_beyond"), livre("lerer_nigunim_for_babies_4_5")])
     }
 
     @Test func precedentApresTroisSecondesReprendLeMorceau() async {
@@ -174,8 +174,8 @@ struct MusiqueLecteurTests {
         let position = await b.sortie.position
         #expect(position == 0)
         let joues = await b.sortie.joues
-        #expect(joues == [livre("hamelech_basade")])
-        #expect(maintenant(b) == "hamelech_basade")
+        #expect(joues == [livre("shpayer_beyond")])
+        #expect(maintenant(b) == "shpayer_beyond")
         #expect(b.lecteur.position == 0)
     }
 
@@ -186,7 +186,7 @@ struct MusiqueLecteurTests {
         await b.lecteur.commencerSeance()
         await b.lecteur.suivant()
         #expect(b.magasin.reglages.musicEnabled)
-        #expect(maintenant(b) == "yanuka_nigoun_3")
+        #expect(maintenant(b) == "shpayer_afilou")
     }
 
     // MARK: La lecture aléatoire
@@ -298,7 +298,7 @@ struct MusiqueLecteurTests {
     }
 
     @Test func leMorceauRetenuIllisibleLeDit() async {
-        let b = banc(illisibles: [livre("hamelech_basade")])
+        let b = banc(illisibles: [livre("shpayer_beyond")])
         await b.lecteur.commencerSeance()
         #expect(b.lecteur.message == Libelle("music_play_failed"))
         #expect(!b.lecteur.charge)
@@ -394,7 +394,7 @@ struct MusiqueLecteurTests {
         await b.lecteur.reprendre()
         #expect(b.magasin.reglages.musicEnabled)
         let joues = await b.sortie.joues
-        #expect(joues == [livre("hamelech_basade")])
+        #expect(joues == [livre("shpayer_beyond")])
     }
 
     @Test func allerEstBorneParLaDuree() async {
@@ -437,7 +437,7 @@ struct MusiqueLecteurTests {
         try await b.magasin.modifierReglages { $0.setMusicEnabled(true) }
         await b.lecteur.musiqueChangee()
         let joues = await b.sortie.joues
-        #expect(joues == [livre("hamelech_basade"), livre("hamelech_basade")])
+        #expect(joues == [livre("shpayer_beyond"), livre("shpayer_beyond")])
     }
 
     @Test func passerALaLectureAleatoireRelanceLaMusique() async throws {

@@ -57,10 +57,10 @@ struct MusiqueMiniLecteurModeleTests {
         let b = banc()
         await b.lecteur.commencerSeance()
         await b.mini.actualiser()
-        #expect(b.mini.titre == MusicLibrary.Titre.libelle(Libelle("track_hamelech_basade")))
+        #expect(b.mini.titre == MusicLibrary.Titre.libelle(Libelle("track_shpayer_beyond")))
         await b.mini.suivant()
-        #expect(b.mini.titre == MusicLibrary.Titre.libelle(Libelle("track_yanuka_nigoun_3")))
-        #expect(b.mini.morceau?.id == "yanuka_nigoun_3")
+        #expect(b.mini.titre == MusicLibrary.Titre.libelle(Libelle("track_shpayer_afilou")))
+        #expect(b.mini.morceau?.id == "shpayer_afilou")
     }
 
     @Test func sansMusiqueIlDitDesactivee() async {
@@ -107,7 +107,7 @@ struct MusiqueMiniLecteurModeleTests {
         #expect(b.mini.ecoule == "0:45")
         await b.mini.precedent()
         #expect(b.mini.position == 0)
-        #expect(b.mini.morceau?.id == "hamelech_basade")
+        #expect(b.mini.morceau?.id == "shpayer_beyond")
     }
 
     @Test func leBoutonAleatoireInverseLeReglageEtLaSeanceSuit() async {

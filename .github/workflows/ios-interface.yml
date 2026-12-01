@@ -13,7 +13,8 @@ name: iOS (interface, macOS)
 # simulateur, le premier écran vient dix à quinze secondes après le démarrage (11,3 à 15,0 s d'un lancement à
 # l'autre dans le même travail, le 24/11), et la compilation passe de 13 à 20 minutes quand deux travaux se
 # partagent la machine ; un seuil assez large pour ne pas échouer au hasard ne dirait rien de l'iPhone. Le travail
-# échoue sur un libellé en défaut, une mesure qui manque (la chaîne de mesure cassée) ou une app de 200 Mo et plus.
+# échoue sur un libellé en défaut, une mesure qui manque (la chaîne de mesure cassée) ou une app de 500 Mo et plus
+# (200 Mo jusqu'au 01/12 : le propriétaire a choisi d'embarquer toute la musique de Lerer et de Shpayer, PORTAGE.md § 4.3).
 
 on:
   push:
@@ -78,7 +79,7 @@ jobs:
           echo "XCTESTRUN=$(ls "$RUNNER_TEMP"/build/Build/Products/*.xctestrun | head -1)" >> "$GITHUB_ENV"
       # Le poids du .app compilé en Release pour le simulateur (x86_64, sans signature) : l'app, ses ressources, ses
       # quatre extensions. Une mesure approchée de l'app livrée (arm64, signée, puis amincie par l'App Store), dont le
-      # poids tient surtout aux ressources, les mêmes. Les octets des fichiers comptent (200 Mo = 200 000 000
+      # poids tient surtout aux ressources, les mêmes. Les octets des fichiers comptent (500 Mo = 500 000 000
       # octets) ; l'occupation du disque (du) est dite à côté.
       - name: Poids de l'app
         id: poids
@@ -120,14 +121,14 @@ jobs:
           mo=$(python3 -c "print(f'{$octets / 1e6:.1f}')")
           du=$(du -sk "$app" | cut -f1)
           {
-            echo "## Poids de l'app : $mo Mo (critère : moins de 200 Mo)"
+            echo "## Poids de l'app : $mo Mo (critère : moins de 500 Mo)"
             echo "Le .app compilé en Release pour le simulateur (x86_64, sans signature) : $octets octets ; $du Kio occupés sur le disque (du)."
             echo '```'
             grep -v "^TOTAL" poids.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           cat poids.txt
-          test "$octets" -lt 200000000
+          test "$octets" -lt 500000000
       - name: Simulateur prêt
         run: |
           xcrun simctl bootstatus "$SIMULATEUR" -b >/dev/null

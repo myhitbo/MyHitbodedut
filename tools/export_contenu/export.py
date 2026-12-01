@@ -41,13 +41,27 @@ EXCLUES = re.compile(r"^(divulgation_|permission_battery|permission_overlay)")
 COMPTES = {
     "textes par rite": 38, "psaumes": 150, "versets": 2527, "psaumes du Tikoun": 10,
     "textes de 'hizouk": 171, "livres": 12, "hilloulot": 3966, "villes": 51,
-    "aéroports": 3226, "morceaux": 23,
+    "aéroports": 3226, "morceaux": 42,
 }
 
-# Les morceaux de MusiquePlay.kt qu'iOS ne livre pas encore (26/11, PR 53 ; 30/11, PR 54) : avec eux l'app passerait de 156 à
-# 241 Mo, au-delà des 200 Mo (PORTAGE.md § 4.3) ; en attente de la décision du propriétaire. Même liste que
-# MusiquePlay.horsIOS (Swift), que les tests comparent à musique.json.
+# Les morceaux de MusiquePlay.kt qu'iOS ne livre pas (décision du propriétaire, 01/12) : sur iPhone, Shneor Lerer
+# et Noam Shpayer seulement. Même liste que MusiquePlay.horsIOS (Swift), que les tests comparent à musique.json.
 HORS_IOS = {
+    "hamelech_basade",
+    "yanuka_nigoun_3",
+    "ianir_mirage",
+    "ianir_al_harega",
+    "ianir_hello",
+    "ianir_baal_shem_tov",
+    "ianir_berditchev",
+    "ianir_kol_bayaar",
+    "ianir_yohanan_hasandlar",
+    "ianir_haleluhu",
+    "ianir_houppa",
+    "ianir_eden_el_salvador",
+    "ianir_hakol_milfanekha",
+    "ianir_kabbalat_chabbat",
+    "ianir_bessarabie",
     "yanuka_a_part_of_me",
     "yanuka_anticipation",
     "yanuka_harping_his_praise",
@@ -57,41 +71,6 @@ HORS_IOS = {
     "yanuka_the_king_will_return",
     "yanuka_the_truth_will_rise",
     "yanuka_yearning",
-    "nigunim_for_neshama_shneor_lerer",
-    "chabad_shabbos_shneor_lerer",
-    "chabad_yamim_noraim_shneor_lerer",
-    "relaxing_chabad_melodies_shneor_lerer",
-    "tzomo_lecho_s_lerer",
-    "vehi_sheamda_s_lerer",
-    "vehi_sheamda_piano_shneor_lerer",
-    "lerer_anim_zemirot",
-    "lerer_ani_maamin",
-    "lerer_nigun_abaal_shem_tov_for_babies",
-    # 30/11, PR 54 : seize autres morceaux de Shneor Lerer, en vingt-quatre fichiers.
-    "lerer_acheinu",
-    "lerer_berditchever_nigun",
-    "lerer_keli_ata",
-    "lerer_ki_hinei_kachomer",
-    "lerer_oy_rebbe_piano",
-    "lerer_oyfn_pripetchik",
-    "lerer_shamil_nigun",
-    "lerer_yaale_tachanuneinu",
-    "lerer_hanuka_songs",
-    "lerer_purim_songs",
-    "lerer_passover_melodies",
-    "lerer_nigun_shabbat_yom_tov",
-    "lerer_chabad_jazz",
-    "lerer_relaxing_flowing_water_1",
-    "lerer_relaxing_flowing_water_2",
-    "lerer_nigunim_rav_hillel_1",
-    "lerer_nigunim_rav_hillel_2",
-    "lerer_nigunim_rav_hillel_3",
-    "lerer_nigunim_rav_hillel_4",
-    "lerer_nigunim_for_babies_4_1",
-    "lerer_nigunim_for_babies_4_2",
-    "lerer_nigunim_for_babies_4_3",
-    "lerer_nigunim_for_babies_4_4",
-    "lerer_nigunim_for_babies_4_5",
 }
 
 # Licence et mention de chaque fichier produit (PORTAGE.md § 4.1 et § 6) : un fichier sans

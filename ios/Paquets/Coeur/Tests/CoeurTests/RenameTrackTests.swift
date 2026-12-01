@@ -11,7 +11,8 @@ import Testing
 @Suite("RenameTrack")
 struct RenameTrackTests {
 
-    private let livre = "hamelech_basade"
+    /// Le premier morceau livré sur iPhone (01/12 : המלך בשדה reste sur Android).
+    private let livre = "shpayer_beyond"
 
     private func titreLivre(_ id: String) -> MusicLibrary.Titre {
         let cle = MusiquePlay.morceaux.first { $0.id == id }?.titleRes ?? "?"

@@ -134,9 +134,9 @@ struct ContenusAppTests {
         let premiere = villes.first?.nom.fr
         #expect(premiere == "Jérusalem")
         let morceaux = try await Self.contenus.musique()
-        #expect(morceaux.count == 23)  // trois retirés le 16/11 sur Android, sans accord écrit ; MusiquePlay.horsIOS (26/11)
+        #expect(morceaux.count == 42)  // Lerer et Shpayer seulement sur iPhone (01/12, MusiquePlay.horsIOS)
         let premier = morceaux.first?.id
-        #expect(premier == "hamelech_basade")
+        #expect(premier == "shpayer_beyond")
         let palettes = try await Self.contenus.palettes()
         let jour = palettes.palette(fond: .vert, accent: .vert, nuit: false)
         let nuit = palettes.palette(fond: .vert, accent: .vert, nuit: true)

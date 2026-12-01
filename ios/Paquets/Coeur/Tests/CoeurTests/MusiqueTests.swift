@@ -100,7 +100,8 @@ struct MusiqueTests {
     }
 
     /// Le poids de l'audio est le poids de l'app : il ne se compresse plus. Le seuil d'Android
-    /// (150 Mo, relevé quatre fois) n'est pas une réserve à remplir.
+    /// (150 Mo, relevé quatre fois) n'est pas une réserve à remplir. 340 Mo depuis le 01/12 : le propriétaire a
+    /// choisi pour l'iPhone toute la musique de Shneor Lerer et de Noam Shpayer (333 Mio, PORTAGE.md § 4.3).
     @Test func lePoidsEmbarqueResteSousLesYeux() throws {
         var octets: UInt64 = 0
         for f in try embarques() {
@@ -108,7 +109,7 @@ struct MusiqueTests {
             octets += taille
         }
         let mo = Double(octets) / 1_048_576
-        #expect(mo < 150, "audio embarqué : \(mo) Mo ; n'embarquer qu'une sélection, pas relever le seuil")
+        #expect(mo < 340, "audio embarqué : \(mo) Mo ; n'embarquer qu'une sélection, pas relever le seuil")
     }
 
     /// AAC 96 kb/s depuis le 29/10 (tools/audio.py) : un MP3 ramènerait le poids d'avant.
@@ -143,19 +144,24 @@ struct MusiqueTests {
         }
     }
 
-    /// Ce que la version Play livre, et rien d'autre (29/10) : Yanuka, המלך בשדה, נעם שפייר et
-    /// יניר קילינסקי (Ianir), § 3.2. Liste écrite en entier : chaque morceau ajouté passe par ici. Retirés
-    /// le 16/11 sur Android, faute d'accord écrit complet : « Eshet 'Hayil », « Arba Bavot », « Zemer
-    /// bichva'hin » (passés dans la version GitHub seulement).
+    /// Ce que l'app iPhone livre, et rien d'autre : sur décision du propriétaire (01/12), Shneor Lerer (accord écrit
+    /// du 21/11) et נעם שפייר (accord écrit du 29/10), § 6.1 ; המלך בשדה, le Yanuka et Ianir restent sur Android et
+    /// le site. Liste écrite en entier : chaque morceau ajouté passe par ici. Retirés le 16/11 sur Android, faute
+    /// d'accord écrit complet : « Eshet 'Hayil », « Arba Bavot », « Zemer bichva'hin » (version GitHub seulement).
     @Test func lAppNeLivreQueLesMorceauxAutorises() throws {
         let autorises = [
-            "hamelech_basade",
-            "ianir_al_harega", "ianir_baal_shem_tov", "ianir_berditchev", "ianir_bessarabie",
-            "ianir_eden_el_salvador", "ianir_hakol_milfanekha", "ianir_haleluhu", "ianir_hello", "ianir_houppa",
-            "ianir_kabbalat_chabbat", "ianir_kol_bayaar", "ianir_mirage", "ianir_yohanan_hasandlar",
-            "shpayer_afilou", "shpayer_beyond", "shpayer_esh_kamanche",
+            "chabad_shabbos_shneor_lerer", "chabad_yamim_noraim_shneor_lerer", "lerer_acheinu", "lerer_ani_maamin",
+            "lerer_anim_zemirot", "lerer_berditchever_nigun", "lerer_chabad_jazz", "lerer_hanuka_songs",
+            "lerer_keli_ata", "lerer_ki_hinei_kachomer", "lerer_nigun_abaal_shem_tov_for_babies",
+            "lerer_nigun_shabbat_yom_tov", "lerer_nigunim_for_babies_4_1", "lerer_nigunim_for_babies_4_2",
+            "lerer_nigunim_for_babies_4_3", "lerer_nigunim_for_babies_4_4", "lerer_nigunim_for_babies_4_5",
+            "lerer_nigunim_rav_hillel_1", "lerer_nigunim_rav_hillel_2", "lerer_nigunim_rav_hillel_3",
+            "lerer_nigunim_rav_hillel_4", "lerer_oy_rebbe_piano", "lerer_oyfn_pripetchik", "lerer_passover_melodies",
+            "lerer_purim_songs", "lerer_relaxing_flowing_water_1", "lerer_relaxing_flowing_water_2",
+            "lerer_shamil_nigun", "lerer_yaale_tachanuneinu", "nigunim_for_neshama_shneor_lerer",
+            "relaxing_chabad_melodies_shneor_lerer", "shpayer_afilou", "shpayer_beyond", "shpayer_esh_kamanche",
             "shpayer_hithadshout", "shpayer_kenout", "shpayer_ki_hine_kahomer", "shpayer_pnima", "shpayer_tunnels_end",
-            "yanuka_nigoun_3",
+            "tzomo_lecho_s_lerer", "vehi_sheamda_piano_shneor_lerer", "vehi_sheamda_s_lerer",
         ]
         let declares = try morceaux().map(\.id).sorted(), livres = try embarques().map(nom).sorted()
         #expect(declares == autorises, "n'y mettre qu'un morceau dont la diffusion publique est établie")

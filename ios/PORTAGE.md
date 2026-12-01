@@ -650,7 +650,7 @@ Un Apple Design Award récompense, entre autres, l'inclusion, l'interaction, le 
 | Interaction | retours haptiques aux mêmes endroits qu'Android (anneau touché, anneau fermé, boussole de face, trophée) ; aucun geste caché sans équivalent visible |
 | Plaisir | la danse, les confettis, le trophée qui se retourne : portés image par image, pas approchés |
 | Visuel | les 36 palettes, contrastes tenus par le test porté de `PaletteTest` ; le verre d'iOS 26 pour les barres et la barre de lecture, jamais sur le texte saint |
-| Performance | premier écran en moins de 400 ms ; défilement du lecteur sans saccade sur le plus long livre ; installation sous 200 Mo |
+| Performance | premier écran en moins de 400 ms ; défilement du lecteur sans saccade sur le plus long livre ; installation sous 200 Mo (500 Mo depuis le 01/12, § 4.3) |
 | Honnêteté | chaque horaire avec sa méthode ; « estimation » dite ; sources affichées ; aucun reproche (« Pas encore de série ») |
 
 ## 3. Modèle de données Swift et format JSON
@@ -970,7 +970,7 @@ tools/export_contenu/
 | Images, polices, index de recherche | environ 5 Mo |
 | **Total des ressources** | **environ 120 Mo** |
 
-L'app installée resterait sous 200 Mo, le seuil au-delà duquel iOS demande confirmation hors Wi-Fi. Tout embarquer garde la promesse du hors ligne dès la première ouverture. Si la musique grossit, Apple héberge des lots de ressources téléchargeables (Background Assets) sans serveur du développeur ; ce n'est pas nécessaire en v1.
+L'app installée resterait sous 200 Mo, le seuil au-delà duquel iOS demande confirmation hors Wi-Fi. **Depuis le 01/12, ce n'est plus le cas** : le propriétaire a choisi pour l'iPhone toute la musique de Shneor Lerer et de Noam Shpayer (§ 6.1), soit 349,5 Mo de musique, 400,7 Mo de ressources et environ 450 Mo d'app ; le critère de la CI (ios-interface.yml) passe à 500 Mo. Tout embarquer garde la promesse du hors ligne dès la première ouverture. Si la musique grossit, Apple héberge des lots de ressources téléchargeables (Background Assets) sans serveur du développeur ; ce n'est pas nécessaire en v1.
 
 ## 5. Dépendances
 
@@ -1059,14 +1059,14 @@ Aucun de ces points n'est un avis juridique : ce sont des lectures, comme dans l
 
 ### 6.1 Musique
 
-iOS livre **la liste de la version Play**, et elle seule (`MusiquePlay.kt`), moins les dix-neuf morceaux entrés le 26/11 (PR 53) et les seize du 30/11 (PR 54, vingt-quatre fichiers), que `MusiquePlay.horsIOS` et `HORS_IOS` de l'export tiennent à l'écart : avec ceux de la PR 53 seuls, l'app passait de 156 à 241 Mo, au-delà des 200 Mo du § 4.3 ; le propriétaire décide (moins de morceaux, Background Assets, ou le seuil relevé). 23 morceaux livrés. Il n'existe pas d'équivalent de l'édition GitHub : TestFlight est aussi une distribution par Apple.
+iOS livre **une partie de la liste de la version Play** (`MusiquePlay.kt`) : sur décision du propriétaire (01/12), Shneor Lerer (34 fichiers, 328,9 Mo) et Noam Shpayer (8 morceaux, 20,6 Mo) seulement, 42 fichiers en tout. המלך בשדה, le Yanuka et Ianir restent sur Android et le site : `MusiquePlay.horsIOS` et `HORS_IOS` de l'export les tiennent à l'écart. Du 26/11 au 01/12, c'était l'inverse : les morceaux des PR 53 et 54 restaient hors de l'app pour son poids (241 Mo avec ceux de la PR 53, au-delà des 200 Mo du § 4.3) ; l'app pèse maintenant environ 450 Mo, l'iPhone demandera confirmation pour la télécharger hors Wi-Fi. Il n'existe pas d'équivalent de l'édition GitHub : TestFlight est aussi une distribution par Apple.
 
 | Morceaux | Base du droit (d'après le dépôt) | Avant l'App Store |
 | --- | --- | --- |
-| `yanuka_nigoun_3` ; neuf autres `yanuka_*` sur Android depuis le 26/11 (PR 53), pas encore sur iOS (poids) | accord du Yanuka, déclaré (oral) | l'avoir par écrit, toutes plateformes |
-| dix morceaux de Shneor Lerer sur Android depuis le 26/11 (PR 53), seize autres depuis le 30/11 (PR 54) : pas encore sur iOS (poids) | accord écrit du 21/11 : son nom à côté de la musique, application gratuite, pas de téléchargement des fichiers | vérifier qu'il vaut pour l'App Store |
-| `shpayer_*` (10), `ianir_*` (14) | accord écrit du 29/10 de נעם שפייר et יניר קילינסקי, « toutes leurs musiques » | vérifier qu'il n'est pas limité à Google Play |
-| `hamelech_basade` | « déclaré libre de droits » | la réserve du cahier des charges demeure : une mélodie peut être libre et son **enregistrement** ne pas l'être ; noter l'interprète, la source, la date |
+| `yanuka_*` (10) : sur Android et le site, **absents d'iOS** (01/12) | accord du Yanuka, déclaré (oral) | l'avoir par écrit, toutes plateformes |
+| Shneor Lerer : dix morceaux depuis le 26/11 (PR 53), seize autres depuis le 30/11 (PR 54), 34 fichiers, **livrés sur iOS** (01/12) | accord écrit du 21/11 : son nom à côté de la musique, application gratuite, pas de téléchargement des fichiers | vérifier qu'il vaut pour l'App Store |
+| `shpayer_*` (8 livrés sur iOS), `ianir_*` (13, **absents d'iOS** depuis le 01/12) | accord écrit du 29/10 de נעם שפייר et יניר קילינסקי, « toutes leurs musiques » | vérifier qu'il n'est pas limité à Google Play |
+| `hamelech_basade` (**absent d'iOS** depuis le 01/12) | « déclaré libre de droits » | la réserve du cahier des charges demeure : une mélodie peut être libre et son **enregistrement** ne pas l'être ; noter l'interprète, la source, la date |
 | 30 niggounim sans titre, Ishay Ribo, MBD, Motty Steinmetz, Shmuel | provenance inconnue ou autorisation non demandée | **absents d'iOS** ; l'utilisateur peut ajouter ses propres fichiers |
 
 Deux remarques propres à Apple : les titres portent le nom des artistes (c'est un usage de leur nom, couvert par leur accord) ; le mode d'arrière-plan audio ne se justifie que par cette lecture, ce qui est le cas.

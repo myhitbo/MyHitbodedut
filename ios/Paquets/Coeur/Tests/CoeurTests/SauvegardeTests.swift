@@ -151,9 +151,10 @@ struct SauvegardeTests {
         let v = try JSONDecoder().decode(Vecteurs.self, from: Depot.donnees("ios/Paquets/Coeur/Tests/Vecteurs/sauvegarde.json"))
         let aujourdhui = try #require(JourCivil(iso: v.meta.aujourdhui))
         let livres = Set(v.meta.morceauxLivres)
-        // Les morceaux que nomment les vecteurs sont livrés sur iOS.
+        // Les morceaux que nomment les vecteurs sont dans la liste Play : livrés sur iOS, ou écartés de l'iPhone par
+        // MusiquePlay.horsIOS (01/12, Lerer et Shpayer seulement). L'import reçoit l'ensemble en paramètre.
         let livresIos = try Set(Morceau.lire(Depot.contenu("musique.json")).map { $0.id })
-        let tousLivres = livres.isSubset(of: livresIos)
+        let tousLivres = livres.isSubset(of: livresIos.union(MusiquePlay.horsIOS))
         #expect(tousLivres, "\(livres)")
         let nombre = v.scenarios.count
         #expect(nombre >= 80)

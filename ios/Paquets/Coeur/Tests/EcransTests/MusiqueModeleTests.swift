@@ -62,7 +62,7 @@ struct MusiqueModeleTests {
     @Test func leResumeParDefautNommeLePremierMorceauEtLeVolume() async throws {
         let b = try await banc()
         #expect(b.modele.titre == Libelle("music_title"))
-        let attendu = Libelle("music_on_summary", .libelle(Libelle("track_hamelech_basade")), .entier(60))
+        let attendu = Libelle("music_on_summary", .libelle(Libelle("track_shpayer_beyond")), .entier(60))
         #expect(b.modele.resume == attendu)
         #expect(b.modele.musiqueActive)
         #expect(!b.modele.aleatoire)
@@ -84,10 +84,10 @@ struct MusiqueModeleTests {
 
         // Un nom donné s'écrit tel quel.
         var nomme = Reglages()
-        nomme.setMusicTrackId("yanuka_nigoun_3")
-        nomme.setMusicNames("{\"yanuka_nigoun_3\":\"Le Yanouka\"}")
+        nomme.setMusicTrackId("shpayer_afilou")
+        nomme.setMusicNames("{\"shpayer_afilou\":\"Afilou de Noam\"}")
         let b3 = try await banc(nomme)
-        #expect(b3.modele.resume == Libelle("music_on_summary", .texte("Le Yanouka"), .entier(60)))
+        #expect(b3.modele.resume == Libelle("music_on_summary", .texte("Afilou de Noam"), .entier(60)))
     }
 
     // MARK: Les interrupteurs et le volume
@@ -125,7 +125,7 @@ struct MusiqueModeleTests {
         #expect(b.modele.volume == 100)
         await b.modele.choisirVolume(-1)
         #expect(b.modele.volume == 0)
-        await b.modele.basculerApercu("yanuka_nigoun_3")
+        await b.modele.basculerApercu("shpayer_afilou")
         await b.modele.choisirVolume(40)
         let gain = await b.apercu.gain
         #expect(gain == MusiqueRegles.gainMusique(40))
@@ -204,17 +204,17 @@ struct MusiqueModeleTests {
 
     // MARK: La bibliothèque
 
-    @Test func lesVingtTroisMorceauxLivresLePremierChoisi() async throws {
+    @Test func lesQuaranteDeuxMorceauxLivresLePremierChoisi() async throws {
         let b = try await banc()
         let lignes = b.modele.lignes
-        #expect(lignes.count == 23)
+        #expect(lignes.count == 42)
         let ids = lignes.map { $0.id }
         let attendus = MusiquePlay.morceaux.map { $0.id }
         #expect(ids == attendus)
         let choisies = lignes.filter { $0.choisie }.map { $0.id }
-        #expect(choisies == ["hamelech_basade"])
+        #expect(choisies == ["shpayer_beyond"])
         let premiere = try #require(lignes.first)
-        #expect(premiere.titre == MusicLibrary.Titre.libelle(Libelle("track_hamelech_basade")))
+        #expect(premiere.titre == MusicLibrary.Titre.libelle(Libelle("track_shpayer_beyond")))
         #expect(premiere.origine == Libelle("music_origin_bundled"))
         #expect(premiere.livre)
         let enEssai = lignes.filter { $0.enApercu }.count
@@ -259,26 +259,26 @@ struct MusiqueModeleTests {
         await b.modele.choisir("shpayer_pnima")
         #expect(b.magasin.reglages.musicTrackId == "shpayer_pnima")
         let joues = await b.seance.joues
-        #expect(joues == [livre("hamelech_basade")])
-        #expect(b.magasin.reglages.musicNow == "hamelech_basade")
+        #expect(joues == [livre("shpayer_beyond")])
+        #expect(b.magasin.reglages.musicNow == "shpayer_beyond")
     }
 
     @Test func lEcouteDEssaiSeBasculeEtNeBouclePas() async throws {
         let b = try await banc()
-        await b.modele.basculerApercu("ianir_hello")
-        #expect(b.modele.apercuId == "ianir_hello")
+        await b.modele.basculerApercu("lerer_keli_ata")
+        #expect(b.modele.apercuId == "lerer_keli_ata")
         let enCours = await b.apercu.enCours
-        #expect(enCours == livre("ianir_hello"))
+        #expect(enCours == livre("lerer_keli_ata"))
         let enBoucle = await b.apercu.enBoucle
         #expect(!enBoucle)
         let marquees = b.modele.lignes.filter { $0.enApercu }.map { $0.id }
-        #expect(marquees == ["ianir_hello"])
+        #expect(marquees == ["lerer_keli_ata"])
         // Un autre morceau remplace le premier.
-        await b.modele.basculerApercu("ianir_mirage")
+        await b.modele.basculerApercu("lerer_acheinu")
         let suivant = await b.apercu.enCours
-        #expect(suivant == livre("ianir_mirage"))
+        #expect(suivant == livre("lerer_acheinu"))
         // Le même bouton l'arrête.
-        await b.modele.basculerApercu("ianir_mirage")
+        await b.modele.basculerApercu("lerer_acheinu")
         #expect(b.modele.apercuId == nil)
         let arrete = await b.apercu.enCours
         #expect(arrete == nil)
@@ -288,8 +288,8 @@ struct MusiqueModeleTests {
     }
 
     @Test func unMorceauIllisibleALEssaiLeDit() async throws {
-        let b = try await banc(illisibles: [.livre("Musique/ianir_hello.m4a")])
-        await b.modele.basculerApercu("ianir_hello")
+        let b = try await banc(illisibles: [.livre("Musique/lerer_keli_ata.m4a")])
+        await b.modele.basculerApercu("lerer_keli_ata")
         #expect(b.modele.apercuId == nil)
         #expect(b.modele.message == Libelle("music_play_failed"))
         b.modele.effacerMessage()
@@ -298,7 +298,7 @@ struct MusiqueModeleTests {
 
     @Test func quitterLEcranArreteLesApercus() async throws {
         let b = try await banc()
-        await b.modele.basculerApercu("ianir_hello")
+        await b.modele.basculerApercu("lerer_keli_ata")
         await b.modele.choisirAmbiance(.feu)
         await b.modele.quitter()
         #expect(b.modele.apercuId == nil)
@@ -341,19 +341,19 @@ struct MusiqueModeleTests {
 
     @Test func unNomBlancRendLeTitreDOrigine() async throws {
         var reglages = Reglages()
-        reglages.setMusicNames("{\"ianir_hello\":\"Shalom\"}")
+        reglages.setMusicNames("{\"lerer_keli_ata\":\"Shalom\"}")
         let b = try await banc(reglages)
-        b.modele.ouvrirRenommage("ianir_hello")
+        b.modele.ouvrirRenommage("lerer_keli_ata")
         b.modele.texteRenommage = "   "
         await b.modele.enregistrerRenommage()
-        let trouvee = b.modele.lignes.first { $0.id == "ianir_hello" }
+        let trouvee = b.modele.lignes.first { $0.id == "lerer_keli_ata" }
         let ligne = try #require(trouvee)
-        #expect(ligne.titre == MusicLibrary.Titre.libelle(Libelle("track_ianir_hello")))
+        #expect(ligne.titre == MusicLibrary.Titre.libelle(Libelle("track_lerer_keli_ata")))
     }
 
     @Test func annulerLeRenommageNeChangeRien() async throws {
         let b = try await banc()
-        b.modele.ouvrirRenommage("ianir_hello")
+        b.modele.ouvrirRenommage("lerer_keli_ata")
         b.modele.texteRenommage = "Autre"
         b.modele.annulerRenommage()
         #expect(b.modele.renommage == nil)
@@ -371,7 +371,7 @@ struct MusiqueModeleTests {
         let copiee = await stockage.existe(reference)
         #expect(copiee)
         let lignes = b.modele.lignes
-        #expect(lignes.count == 24)
+        #expect(lignes.count == 43)
         let derniere = try #require(lignes.last)
         #expect(derniere.id == reference)
         #expect(derniere.titre == MusicLibrary.Titre.nom("Nigoun du soir"))
@@ -383,7 +383,7 @@ struct MusiqueModeleTests {
         // Le relancement : un magasin relu du même disque, le même dossier de copies.
         let relance = try await banc(persistance: b.persistance, stockage: stockage)
         let relues = relance.modele.lignes
-        #expect(relues.count == 24)
+        #expect(relues.count == 43)
         let retrouvee = try #require(relues.last)
         #expect(retrouvee.id == reference)
         #expect(retrouvee.titre == MusicLibrary.Titre.nom("Nigoun du soir"))
@@ -405,7 +405,7 @@ struct MusiqueModeleTests {
         let source = URL(fileURLWithPath: "/Fichiers/Nigoun.mp3")
         await b.modele.ajouter(source)
         await b.modele.ajouter(source)
-        #expect(b.modele.lignes.count == 24)
+        #expect(b.modele.lignes.count == 43)
     }
 
     @Test func uneCopieRefuseeLeDitEtNAjouteRien() async throws {
@@ -414,7 +414,7 @@ struct MusiqueModeleTests {
         let b = try await banc(stockage: stockage)
         await b.modele.ajouter(URL(fileURLWithPath: "/Fichiers/Nigoun.m4a"))
         #expect(b.modele.message == Libelle("music_add_failed"))
-        #expect(b.modele.lignes.count == 23)
+        #expect(b.modele.lignes.count == 42)
         #expect(b.magasin.reglages.musicTrackId == nil)
         b.modele.effacerMessage()
         b.modele.ajoutImpossible()
@@ -436,7 +436,7 @@ struct MusiqueModeleTests {
         #expect(dialogue.libelleNeutre == Libelle("music_remove"))
         #expect(dialogue.indication == MusicLibrary.Titre.nom("Nigoun"))
         await b.modele.actionNeutreRenommage()
-        #expect(b.modele.lignes.count == 23)
+        #expect(b.modele.lignes.count == 42)
         let existe = await stockage.existe(reference)
         #expect(!existe)
         let supprimees = await stockage.supprimees
@@ -444,7 +444,7 @@ struct MusiqueModeleTests {
         // Il était le morceau choisi : le premier livré le redevient.
         #expect(b.magasin.reglages.musicTrackId == nil)
         let choisies = b.modele.lignes.filter { $0.choisie }.map { $0.id }
-        #expect(choisies == ["hamelech_basade"])
+        #expect(choisies == ["shpayer_beyond"])
         // Son écoute d'essai s'est arrêtée.
         #expect(b.modele.apercuId == nil)
         let arrete = await b.apercu.enCours

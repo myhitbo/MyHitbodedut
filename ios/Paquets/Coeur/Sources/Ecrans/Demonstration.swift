@@ -77,7 +77,7 @@ public enum Demonstration {
         reglages.setReminderTimes([6 * 60 + 45, 13 * 60 + 30, 22 * 60 + 15])
         reglages.setGuidedHitbodedut(true)
         reglages.setMusicEnabled(true)
-        reglages.setMusicTrackId("yanuka_nigoun_3")
+        reglages.setMusicTrackId("lerer_ani_maamin")
         // Le bilan de la semaine passée déjà lu : le Jour se montre sans lui (AccueilModele.bilanDeLaSemaine).
         reglages.setBilanVu(BilanSemaine.debutSemaine(aujourdhui).plus(jours: -7).iso)
         let id = ville(langue: langue)
