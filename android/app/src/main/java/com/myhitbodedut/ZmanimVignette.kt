@@ -125,13 +125,6 @@ object ZmanimVignette {
         }))
         v.setTextViewText(R.id.wv_limite, moment.debut?.let { context.getString(R.string.widget_des, it.format(HEURE)) }
             ?: limite?.let { context.getString(R.string.widget_jusqua, it.format(HEURE)) } ?: "")
-        v.setViewVisibility(R.id.wv_jauge, if (limite != null) View.VISIBLE else View.GONE)
-        v.setProgressBar(R.id.wv_jauge, 1000, ecoule(debut(priere, horaires), limite, maintenant), false)
-        v.setTextViewText(R.id.wv_reste, limite?.let {
-            val m = Duration.between(maintenant, it).toMinutes().coerceAtLeast(0)
-            context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60))
-        } ?: "")
-
         // La journée : aujourd'hui, ou demain une fois la nuit tombée.
         var journee = JOURNEE.mapNotNull { k -> horaires[k]?.let { k to it } }
         if (journee.none { it.second.isAfter(maintenant) }) {
@@ -139,6 +132,21 @@ object ZmanimVignette {
             journee = JOURNEE.mapNotNull { k -> demain[k]?.let { k to it } }
         }
         val prochain = journee.indexOfFirst { it.second.isAfter(maintenant) }
+
+        // Moyenne et grande : la jauge et « il reste » vont au prochain zman, en évidence dessous (01/12) :
+        // à 8:22, jusqu'au sof zman Chema de 8:54, plus jusqu'à la fin de Cha'harit à 9:45. La jauge part
+        // du zman d'avant (la nuit : la sortie des étoiles). La petite, sans liste, garde la prière.
+        val versZman = taille != Taille.PETITE
+        val cible = if (versZman) journee.getOrNull(prochain)?.second else limite
+        val depart = if (!versZman) debut(priere, horaires) else journee.getOrNull(prochain - 1)?.second
+            ?: JOURNEE.mapNotNull { horaires[it] }.filter { !it.isAfter(maintenant) }.maxOrNull()
+            ?: horaires["tset"]?.minusDays(1)
+        v.setViewVisibility(R.id.wv_jauge, if (cible != null) View.VISIBLE else View.GONE)
+        v.setProgressBar(R.id.wv_jauge, 1000, ecoule(depart, cible, maintenant), false)
+        v.setTextViewText(R.id.wv_reste, cible?.let {
+            val m = Duration.between(maintenant, it).toMinutes().coerceAtLeast(0)
+            context.getString(R.string.widget_reste, String.format(java.util.Locale.ROOT, "%d:%02d", m / 60, m % 60))
+        } ?: "")
         when (taille) {
             Taille.MOYENNE -> PROCHAINS.forEachIndexed { k, (l, t) ->
                 val z = journee.getOrNull(prochain + k)
