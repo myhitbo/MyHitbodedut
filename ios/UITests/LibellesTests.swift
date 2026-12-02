@@ -340,10 +340,12 @@ final class LibellesTests: XCTestCase {
                 return "référence d'une source, que l'espagnol et l'arabe gardent telle qu'écrite (Reference.localise, comme Android)"
             }
         }
-        // Le titre d'un morceau de Shneor Lerer ou de Noam Shpayer (la ligne de la musique de la séance) : tel que
-        // l'artiste le publie, qu'Android ne traduit pas (translatable="false" dans values) ; l'arabe d'Android garde
-        // aussi le nom de l'artiste en lettres latines (values-ar-rTN). Les seuls morceaux de l'iPhone depuis le 01/12.
-        if d.sorte == "non traduit" && (libelle.contains("Shneor Lerer") || libelle.contains("Noam Shpayer")) {
+        // Le titre d'un morceau de Shneor Lerer, de Noam Shpayer ou d'Ianir (la ligne de la musique de la séance) : tel
+        // que l'artiste le publie, qu'Android ne traduit pas (translatable="false" dans values) ; l'arabe d'Android
+        // garde aussi le nom de l'artiste en lettres latines (values-ar-rTN). Les morceaux de l'iPhone depuis le 01/12,
+        // Ianir remis le 02/12 (« Hello (Into the Moment) — Ianir »).
+        if d.sorte == "non traduit"
+            && (libelle.contains("Shneor Lerer") || libelle.contains("Noam Shpayer") || libelle.contains("— Ianir")) {
             return "titre d'un morceau, tel que l'artiste le publie (non traduit sur Android)"
         }
         // Un audit des descriptions qui n'a pas fini à temps n'est pas un défaut de l'app (AuditAccessibiliteTests).
