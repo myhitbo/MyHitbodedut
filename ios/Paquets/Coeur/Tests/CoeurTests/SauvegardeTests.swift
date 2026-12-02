@@ -152,7 +152,7 @@ struct SauvegardeTests {
         let aujourdhui = try #require(JourCivil(iso: v.meta.aujourdhui))
         let livres = Set(v.meta.morceauxLivres)
         // Les morceaux que nomment les vecteurs sont dans la liste Play : livrés sur iOS, ou écartés de l'iPhone par
-        // MusiquePlay.horsIOS (01/12, Lerer et Shpayer seulement). L'import reçoit l'ensemble en paramètre.
+        // MusiquePlay.horsIOS (01/12 : Lerer, Shpayer et, depuis le 02/12, Ianir). L'import reçoit l'ensemble en paramètre.
         let livresIos = try Set(Morceau.lire(Depot.contenu("musique.json")).map { $0.id })
         let tousLivres = livres.isSubset(of: livresIos.union(MusiquePlay.horsIOS))
         #expect(tousLivres, "\(livres)")

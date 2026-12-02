@@ -12484,8 +12484,8 @@
   {
    "chemin": "Ressources/Contenu/musique.json",
    "source": "android/app/src/main/java/com/myhitbodedut/MusiquePlay.kt",
-   "octets": 5818,
-   "sha256": "53caa50775ab160f8ee0bf4942b07eb492cecf5ee61321da160c05ea1514a450",
+   "octets": 7375,
+   "sha256": "6bc7d52b6c4137a04c045521c17b6efcc791bcae54a6545dbb9aad2d0238b4dd",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir chaque morceau"
   },
@@ -13326,6 +13326,110 @@
    "source": "android/app/src/main/res/raw/chabad_yamim_noraim_shneor_lerer.m4a",
    "octets": 9489842,
    "sha256": "23300a215162b69679991f28702e433e54de9498eedb57d7242f877fdda9d228",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_al_harega.m4a",
+   "source": "android/app/src/main/res/raw/ianir_al_harega.m4a",
+   "octets": 2682329,
+   "sha256": "75ca0ba10e98aa713755302bf9f36c3c38a363169ee9253158b68453d1e9e6e0",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_baal_shem_tov.m4a",
+   "source": "android/app/src/main/res/raw/ianir_baal_shem_tov.m4a",
+   "octets": 3873439,
+   "sha256": "c67322a06ac0b5fd670b274763c57ec0158a44c4e58aa9981b1688ebbfab2e74",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_berditchev.m4a",
+   "source": "android/app/src/main/res/raw/ianir_berditchev.m4a",
+   "octets": 2173015,
+   "sha256": "8d45a30b8e7e38a52948ad4b25ea38f5c38952590b8306f0d4d6fa23286f3e74",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_bessarabie.m4a",
+   "source": "android/app/src/main/res/raw/ianir_bessarabie.m4a",
+   "octets": 2958263,
+   "sha256": "9fd59ae1558c4f342b58055949ca90c5ad82078276542780b137a1c4e592eb5e",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_eden_el_salvador.m4a",
+   "source": "android/app/src/main/res/raw/ianir_eden_el_salvador.m4a",
+   "octets": 2259878,
+   "sha256": "3d63573d331d88e124a4bed289943a11316c7a4839e160e3e7376d5592e0561c",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_hakol_milfanekha.m4a",
+   "source": "android/app/src/main/res/raw/ianir_hakol_milfanekha.m4a",
+   "octets": 3806245,
+   "sha256": "15c49f9c799b025a7d26873d94b6c3d08befa79607d564a23de2af5eda6e4baf",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_haleluhu.m4a",
+   "source": "android/app/src/main/res/raw/ianir_haleluhu.m4a",
+   "octets": 3042527,
+   "sha256": "912c944f5b6e12af81456fcf0668a82d4112e5f94b13c41c36de418255e9821b",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_hello.m4a",
+   "source": "android/app/src/main/res/raw/ianir_hello.m4a",
+   "octets": 3038338,
+   "sha256": "b810bfd5c6331a45166b6999647469b8fda70aa9e8e98373477fb37eeb14a380",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_houppa.m4a",
+   "source": "android/app/src/main/res/raw/ianir_houppa.m4a",
+   "octets": 2552142,
+   "sha256": "8b9e323b2780b442f283c9fdda3f75fda273161dee951a21b12c8d3ab373f0c8",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_kabbalat_chabbat.m4a",
+   "source": "android/app/src/main/res/raw/ianir_kabbalat_chabbat.m4a",
+   "octets": 2153913,
+   "sha256": "e49ac29895419d1662ce8245223f69a3baf54a57a191c669a866908a98783b21",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_kol_bayaar.m4a",
+   "source": "android/app/src/main/res/raw/ianir_kol_bayaar.m4a",
+   "octets": 3703017,
+   "sha256": "6c88cb13c8d1822a80eddf22a63de1520da0ad327a1f88a03070d426fb35ead7",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_mirage.m4a",
+   "source": "android/app/src/main/res/raw/ianir_mirage.m4a",
+   "octets": 2423246,
+   "sha256": "7c1e0dc9c8a5a19862069476fc6eb542273d6368b8aeae05b24d8176590cafc8",
+   "licence": "accord écrit (PORTAGE.md § 6.1)",
+   "mention": "voir Contenu/musique.json"
+  },
+  {
+   "chemin": "Ressources/Musique/ianir_yohanan_hasandlar.m4a",
+   "source": "android/app/src/main/res/raw/ianir_yohanan_hasandlar.m4a",
+   "octets": 2742739,
+   "sha256": "de16e9d97b0f5b7167455acb1b1d1d9749e14d734d807bca764b1ed888888829",
    "licence": "accord écrit (PORTAGE.md § 6.1)",
    "mention": "voir Contenu/musique.json"
   },

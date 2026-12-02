@@ -15,12 +15,29 @@ final class DefilementDoigtTests: XCTestCase {
     }
 
     func testGlisserLeTexteNeLArretePasUnToucherLArrete() throws {
+        // Un lancement à blanc : le tout premier, juste après l'installation, ne recevait pas ses arguments
+        // (LibellesTests, AuditAccessibiliteTests). Sans lui, l'app s'ouvrait sur la présentation, en anglais, sans la
+        // démonstration, et le bouton du défilement ne venait jamais (CI du 02/12 après-midi, sur main comme ici).
+        let premier = XCUIApplication()
+        premier.launchArguments = ["-capture", "jour", "-captureDemo"]
+        premier.launch()
+        Thread.sleep(forTimeInterval: 3)
+        premier.terminate()
+
         let app = XCUIApplication()
         app.launchArguments = ["-capture", "lecteur-barre", "-captureDemo", "-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
         app.launch()
 
         let lancer = app.buttons["Défilement automatique"].firstMatch
-        XCTAssertTrue(lancer.waitForExistence(timeout: 60), "le bouton du défilement automatique n'est pas venu")
+        if !lancer.waitForExistence(timeout: 60) {
+            // Ce qui est à l'écran à la place, dans le journal de la CI (doigt.log) : les boutons, puis l'arbre.
+            for bouton in app.buttons.allElementsBoundByIndex {
+                print("BOUTON\t\(bouton.label)\t\(bouton.identifier)\t\(bouton.frame)")
+            }
+            print("ARBRE\n\(app.debugDescription)")
+            XCTFail("le bouton du défilement automatique n'est pas venu")
+            return
+        }
         lancer.tap()
         let arreter = app.buttons["Arrêter le défilement"].firstMatch
         XCTAssertTrue(arreter.waitForExistence(timeout: 10), "le défilement n'a pas démarré")

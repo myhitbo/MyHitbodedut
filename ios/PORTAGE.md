@@ -970,7 +970,7 @@ tools/export_contenu/
 | Images, polices, index de recherche | environ 5 Mo |
 | **Total des ressources** | **environ 120 Mo** |
 
-L'app installée resterait sous 200 Mo, le seuil au-delà duquel iOS demande confirmation hors Wi-Fi. **Depuis le 01/12, ce n'est plus le cas** : le propriétaire a choisi pour l'iPhone toute la musique de Shneor Lerer et de Noam Shpayer (§ 6.1), soit 349,5 Mo de musique, 400,7 Mo de ressources et environ 450 Mo d'app ; le critère de la CI (ios-interface.yml) passe à 500 Mo. Tout embarquer garde la promesse du hors ligne dès la première ouverture. Si la musique grossit, Apple héberge des lots de ressources téléchargeables (Background Assets) sans serveur du développeur ; ce n'est pas nécessaire en v1.
+L'app installée resterait sous 200 Mo, le seuil au-delà duquel iOS demande confirmation hors Wi-Fi. **Depuis le 01/12, ce n'est plus le cas** : le propriétaire a choisi pour l'iPhone toute la musique de Shneor Lerer et de Noam Shpayer (§ 6.1), soit 349,5 Mo de musique, 400,7 Mo de ressources et environ 450 Mo d'app ; le critère de la CI (ios-interface.yml) passe à 500 Mo. Le 02/12, Ianir revient sur iPhone (13 morceaux, 37,4 Mo) : 386,9 Mo de musique, 438,2 Mo de ressources, environ 482 Mo d'app, toujours sous les 500 Mo. Tout embarquer garde la promesse du hors ligne dès la première ouverture. Si la musique grossit, Apple héberge des lots de ressources téléchargeables (Background Assets) sans serveur du développeur ; ce n'est pas nécessaire en v1.
 
 ## 5. Dépendances
 
@@ -1059,13 +1059,13 @@ Aucun de ces points n'est un avis juridique : ce sont des lectures, comme dans l
 
 ### 6.1 Musique
 
-iOS livre **une partie de la liste de la version Play** (`MusiquePlay.kt`) : sur décision du propriétaire (01/12), Shneor Lerer (34 fichiers, 328,9 Mo) et Noam Shpayer (8 morceaux, 20,6 Mo) seulement, 42 fichiers en tout. המלך בשדה, le Yanuka et Ianir restent sur Android et le site : `MusiquePlay.horsIOS` et `HORS_IOS` de l'export les tiennent à l'écart. Du 26/11 au 01/12, c'était l'inverse : les morceaux des PR 53 et 54 restaient hors de l'app pour son poids (241 Mo avec ceux de la PR 53, au-delà des 200 Mo du § 4.3) ; l'app pèse maintenant environ 450 Mo, l'iPhone demandera confirmation pour la télécharger hors Wi-Fi. Il n'existe pas d'équivalent de l'édition GitHub : TestFlight est aussi une distribution par Apple.
+iOS livre **une partie de la liste de la version Play** (`MusiquePlay.kt`) : sur décision du propriétaire (01/12, Ianir remis le 02/12), Shneor Lerer (34 fichiers, 328,9 Mo), Noam Shpayer (8 morceaux, 20,6 Mo) et Ianir (13 morceaux, 37,4 Mo), 55 fichiers en tout. המלך בשדה et le Yanuka restent sur Android et le site : `MusiquePlay.horsIOS` et `HORS_IOS` de l'export les tiennent à l'écart. Du 26/11 au 01/12, c'était l'inverse : les morceaux des PR 53 et 54 restaient hors de l'app pour son poids (241 Mo avec ceux de la PR 53, au-delà des 200 Mo du § 4.3) ; l'app pèse maintenant environ 450 Mo, l'iPhone demandera confirmation pour la télécharger hors Wi-Fi. Il n'existe pas d'équivalent de l'édition GitHub : TestFlight est aussi une distribution par Apple.
 
 | Morceaux | Base du droit (d'après le dépôt) | Avant l'App Store |
 | --- | --- | --- |
 | `yanuka_*` (10) : sur Android et le site, **absents d'iOS** (01/12) | accord du Yanuka, déclaré (oral) | l'avoir par écrit, toutes plateformes |
 | Shneor Lerer : dix morceaux depuis le 26/11 (PR 53), seize autres depuis le 30/11 (PR 54), 34 fichiers, **livrés sur iOS** (01/12) | accord écrit du 21/11 : son nom à côté de la musique, application gratuite, pas de téléchargement des fichiers | vérifier qu'il vaut pour l'App Store |
-| `shpayer_*` (8 livrés sur iOS), `ianir_*` (13, **absents d'iOS** depuis le 01/12) | accord écrit du 29/10 de נעם שפייר et יניר קילינסקי, « toutes leurs musiques » | vérifier qu'il n'est pas limité à Google Play |
+| `shpayer_*` (8 livrés sur iOS), `ianir_*` (13, absents d'iOS le 01/12, **de nouveau livrés** depuis le 02/12) | accord écrit du 29/10 de נעם שפייר et יניר קילינסקי, « toutes leurs musiques » | vérifier qu'il n'est pas limité à Google Play |
 | `hamelech_basade` (**absent d'iOS** depuis le 01/12) | « déclaré libre de droits » | la réserve du cahier des charges demeure : une mélodie peut être libre et son **enregistrement** ne pas l'être ; noter l'interprète, la source, la date |
 | 30 niggounim sans titre, Ishay Ribo, MBD, Motty Steinmetz, Shmuel | provenance inconnue ou autorisation non demandée | **absents d'iOS** ; l'utilisateur peut ajouter ses propres fichiers |
 

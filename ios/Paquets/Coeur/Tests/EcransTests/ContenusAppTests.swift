@@ -134,7 +134,7 @@ struct ContenusAppTests {
         let premiere = villes.first?.nom.fr
         #expect(premiere == "Jérusalem")
         let morceaux = try await Self.contenus.musique()
-        #expect(morceaux.count == 42)  // Lerer et Shpayer seulement sur iPhone (01/12, MusiquePlay.horsIOS)
+        #expect(morceaux.count == 55)  // Lerer, Shpayer et Ianir sur iPhone (01/12 et 02/12, MusiquePlay.horsIOS)
         let premier = morceaux.first?.id
         #expect(premier == "shpayer_beyond")
         let palettes = try await Self.contenus.palettes()

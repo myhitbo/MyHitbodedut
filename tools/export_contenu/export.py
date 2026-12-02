@@ -41,27 +41,15 @@ EXCLUES = re.compile(r"^(divulgation_|permission_battery|permission_overlay)")
 COMPTES = {
     "textes par rite": 38, "psaumes": 150, "versets": 2527, "psaumes du Tikoun": 10,
     "textes de 'hizouk": 171, "livres": 12, "hilloulot": 3966, "villes": 51,
-    "aéroports": 3226, "morceaux": 42,
+    "aéroports": 3226, "morceaux": 55,
 }
 
-# Les morceaux de MusiquePlay.kt qu'iOS ne livre pas (décision du propriétaire, 01/12) : sur iPhone, Shneor Lerer
-# et Noam Shpayer seulement. Même liste que MusiquePlay.horsIOS (Swift), que les tests comparent à musique.json.
+# Les morceaux de MusiquePlay.kt qu'iOS ne livre pas (décision du propriétaire, 01/12 et 02/12) : sur iPhone, Shneor
+# Lerer, Noam Shpayer et Ianir (remis le 02/12). Même liste que MusiquePlay.horsIOS (Swift), que les tests comparent
+# à musique.json.
 HORS_IOS = {
     "hamelech_basade",
     "yanuka_nigoun_3",
-    "ianir_mirage",
-    "ianir_al_harega",
-    "ianir_hello",
-    "ianir_baal_shem_tov",
-    "ianir_berditchev",
-    "ianir_kol_bayaar",
-    "ianir_yohanan_hasandlar",
-    "ianir_haleluhu",
-    "ianir_houppa",
-    "ianir_eden_el_salvador",
-    "ianir_hakol_milfanekha",
-    "ianir_kabbalat_chabbat",
-    "ianir_bessarabie",
     "yanuka_a_part_of_me",
     "yanuka_anticipation",
     "yanuka_harping_his_praise",

@@ -22,16 +22,13 @@ public enum MusiquePlay {
         }
     }
 
-    /// Les morceaux de la liste Play qu'iOS ne livre pas (décision du propriétaire, 01/12) : sur iPhone, Shneor Lerer
-    /// et Noam Shpayer seulement ; המלך בשדה, le Yanuka et Ianir restent sur Android et le site. L'export les saute
-    /// (tools/export_contenu/export.py, HORS_IOS) ; `morceaux` est la liste d'Android sans eux, dans son ordre.
-    /// Avant, du 26/11 au 01/12, c'était l'inverse : les morceaux de Lerer et du Yanuka entrés par les PR 53 et 54
-    /// restaient hors de l'app, pour son poids (PORTAGE.md § 6.1).
+    /// Les morceaux de la liste Play qu'iOS ne livre pas (décision du propriétaire, 01/12 et 02/12) : sur iPhone,
+    /// Shneor Lerer, Noam Shpayer et Ianir (remis le 02/12) ; המלך בשדה et le Yanuka restent sur Android et le site.
+    /// L'export les saute (tools/export_contenu/export.py, HORS_IOS) ; `morceaux` est la liste d'Android sans eux, dans
+    /// son ordre. Avant, du 26/11 au 01/12, c'était l'inverse : les morceaux de Lerer et du Yanuka entrés par les PR 53
+    /// et 54 restaient hors de l'app, pour son poids (PORTAGE.md § 6.1).
     public static let horsIOS: [String] = [
-        "hamelech_basade", "yanuka_nigoun_3", "ianir_mirage", "ianir_al_harega", "ianir_hello", "ianir_baal_shem_tov",
-        "ianir_berditchev", "ianir_kol_bayaar", "ianir_yohanan_hasandlar", "ianir_haleluhu", "ianir_houppa",
-        "ianir_eden_el_salvador", "ianir_hakol_milfanekha", "ianir_kabbalat_chabbat", "ianir_bessarabie",
-        "yanuka_a_part_of_me", "yanuka_anticipation", "yanuka_harping_his_praise", "yanuka_listening_to_the_heart",
+        "hamelech_basade", "yanuka_nigoun_3", "yanuka_a_part_of_me", "yanuka_anticipation", "yanuka_harping_his_praise", "yanuka_listening_to_the_heart",
         "yanuka_shlomo_yehuda", "yanuka_shlomo_yehuda_2", "yanuka_the_king_will_return", "yanuka_the_truth_will_rise",
         "yanuka_yearning",
     ]
@@ -46,6 +43,19 @@ public enum MusiquePlay {
         Bundled(id: "shpayer_pnima", rawRes: "shpayer_pnima", titleRes: "track_shpayer_pnima"),
         Bundled(id: "shpayer_tunnels_end", rawRes: "shpayer_tunnels_end", titleRes: "track_shpayer_tunnels_end"),
         Bundled(id: "shpayer_ki_hine_kahomer", rawRes: "shpayer_ki_hine_kahomer", titleRes: "track_shpayer_ki_hine_kahomer"),
+        Bundled(id: "ianir_mirage", rawRes: "ianir_mirage", titleRes: "track_ianir_mirage"),
+        Bundled(id: "ianir_al_harega", rawRes: "ianir_al_harega", titleRes: "track_ianir_al_harega"),
+        Bundled(id: "ianir_hello", rawRes: "ianir_hello", titleRes: "track_ianir_hello"),
+        Bundled(id: "ianir_baal_shem_tov", rawRes: "ianir_baal_shem_tov", titleRes: "track_ianir_baal_shem_tov"),
+        Bundled(id: "ianir_berditchev", rawRes: "ianir_berditchev", titleRes: "track_ianir_berditchev"),
+        Bundled(id: "ianir_kol_bayaar", rawRes: "ianir_kol_bayaar", titleRes: "track_ianir_kol_bayaar"),
+        Bundled(id: "ianir_yohanan_hasandlar", rawRes: "ianir_yohanan_hasandlar", titleRes: "track_ianir_yohanan_hasandlar"),
+        Bundled(id: "ianir_haleluhu", rawRes: "ianir_haleluhu", titleRes: "track_ianir_haleluhu"),
+        Bundled(id: "ianir_houppa", rawRes: "ianir_houppa", titleRes: "track_ianir_houppa"),
+        Bundled(id: "ianir_eden_el_salvador", rawRes: "ianir_eden_el_salvador", titleRes: "track_ianir_eden_el_salvador"),
+        Bundled(id: "ianir_hakol_milfanekha", rawRes: "ianir_hakol_milfanekha", titleRes: "track_ianir_hakol_milfanekha"),
+        Bundled(id: "ianir_kabbalat_chabbat", rawRes: "ianir_kabbalat_chabbat", titleRes: "track_ianir_kabbalat_chabbat"),
+        Bundled(id: "ianir_bessarabie", rawRes: "ianir_bessarabie", titleRes: "track_ianir_bessarabie"),
         Bundled(id: "nigunim_for_neshama_shneor_lerer", rawRes: "nigunim_for_neshama_shneor_lerer", titleRes: "track_nigunim_for_neshama_shneor_lerer"),
         Bundled(id: "chabad_shabbos_shneor_lerer", rawRes: "chabad_shabbos_shneor_lerer", titleRes: "track_chabad_shabbos_shneor_lerer"),
         Bundled(id: "chabad_yamim_noraim_shneor_lerer", rawRes: "chabad_yamim_noraim_shneor_lerer", titleRes: "track_chabad_yamim_noraim_shneor_lerer"),
