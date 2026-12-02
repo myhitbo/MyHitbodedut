@@ -15,6 +15,15 @@ final class DefilementDoigtTests: XCTestCase {
     }
 
     func testGlisserLeTexteNeLArretePasUnToucherLArrete() throws {
+        // Un lancement à blanc : le tout premier, juste après l'installation, ne recevait pas ses arguments
+        // (LibellesTests, AuditAccessibiliteTests). Sans lui, l'app s'ouvrait sur la présentation, en anglais, sans la
+        // démonstration, et le bouton du défilement ne venait jamais (CI du 02/12 après-midi, sur main comme ici).
+        let premier = XCUIApplication()
+        premier.launchArguments = ["-capture", "jour", "-captureDemo"]
+        premier.launch()
+        Thread.sleep(forTimeInterval: 3)
+        premier.terminate()
+
         let app = XCUIApplication()
         app.launchArguments = ["-capture", "lecteur-barre", "-captureDemo", "-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
         app.launch()
