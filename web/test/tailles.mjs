@@ -1,7 +1,8 @@
 // Chaque écran du site construit, à chaque taille : petit téléphone,
 // téléphone debout et couché, tablette debout et couchée, ordinateur.
 // Échoue sur toute erreur de la page, sur tout débordement en largeur (de la
-// page ou d'une zone qui défile), et si les onglets ne sont pas à leur place :
+// page, d'une zone qui défile, ou de la barre de lecture à partir de 360 px),
+// et si les onglets ne sont pas à leur place :
 // en bas sur téléphone et tablette debout, sur le côté à partir de 900 px
 // et sur le téléphone couché. Le bouton principal de l'accueil et du bravo
 // doit se voir sans faire défiler (sauf sur le plus petit des téléphones),
@@ -89,10 +90,18 @@ const ECRANS = [
   { nom: 'bravo', ecran: 'seance', actions: finDeSeance, bouton: '.bravo .principal' },
   { nom: 'tehilim', ecran: 'tehilim' },
   { nom: 'tehilim-lecture', ecran: 'tehilim', actions: clic('.carte .ligne') },
-  { nom: 'tehilim-lecture-barre', ecran: 'tehilim', actions: async (p) => { await clic('.carte .ligne')(p); await clic('.lecture-pastille')(p); } },
+  { nom: 'tehilim-lecture-barre', ecran: 'tehilim', barre: true, actions: async (p) => { await clic('.carte .ligne')(p); await clic('.lecture-pastille')(p); } },
   { nom: 'siddur', ecran: 'siddur' },
   { nom: 'siddur-nusah', ecran: 'siddur', actions: clic('.puce-bandeau') },
   { nom: 'priere', ecran: 'siddur', actions: clic('.carte-sections .ligne') },
+  // La barre de Cha'harit, avec « תחנון » (26/11) : elle débordait de 53 px sur tous les téléphones (02/12). Le texte
+  // s'ouvre déjà défilé, la pastille cachée : elle est touchée par la page.
+  { nom: 'priere-barre', ecran: 'siddur', barre: true, actions: async (p) => {
+    await p.locator('.carte-sections .ligne').nth(1).click();
+    await p.waitForSelector('.lecture-pastille', { state: 'attached' });
+    await p.evaluate(() => document.querySelector('.lecture-pastille').click());
+    await p.waitForSelector('.lecture-barre .lecture-tahanoun');
+  } },
   { nom: 'tikkun', ecran: 'tikkun' },
   // Le Tikoun entier (04/11) : la fin, avec la kavana et la prière de Rabbi Natan.
   { nom: 'tikkun-fin', ecran: 'tikkun', actions: async (p) => { await p.evaluate(() => { const d = document.querySelector('.defile'); d.scrollTop = d.scrollHeight; }); await p.waitForTimeout(300); } },
@@ -175,16 +184,20 @@ async function verifie(langue, mode, [taille, largeur, hauteur], e) {
       const zones = [...document.querySelectorAll('.defile, .lecture, .feuille')]
         .filter((z) => z.scrollWidth > z.clientWidth + 1)
         .map((z) => `${z.className} ${z.clientWidth}/${z.scrollWidth}`);
+      const b = document.querySelector('.lecture-barre');
+      const barre = b && b.scrollWidth > b.clientWidth + 1 ? `${b.clientWidth}/${b.scrollWidth}` : null;
       const nav = document.querySelector('.onglets')?.getBoundingClientRect();
       const bouton = sel ? document.querySelector(sel)?.getBoundingClientRect() : null;
       return {
-        deborde: doc.scrollWidth > window.innerWidth, zones,
+        deborde: doc.scrollWidth > window.innerWidth, zones, barre,
         bouton: bouton ? bouton.bottom : null,
         nav: nav && { haut: nav.top, bas: nav.bottom, gauche: nav.left, droite: nav.right, largeur: nav.width, hauteur: nav.height },
       };
     }, e.bouton ?? null);
     if (mesure.deborde) erreurs.push(`${id} : la page déborde en largeur`);
     for (const z of mesure.zones) erreurs.push(`${id} : zone qui déborde en largeur (${z})`);
+    // La barre de lecture tient entière, sans défiler, à partir de 360 px (app.css) ; à 320, elle défile.
+    if (e.barre && largeur >= 360 && mesure.barre) erreurs.push(`${id} : la barre de lecture déborde (${mesure.barre})`);
     const n = mesure.nav;
     if (e.onglets) {
       if (!n) erreurs.push(`${id} : onglets absents`);

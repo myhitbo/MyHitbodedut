@@ -1457,8 +1457,9 @@ function reglagesLecture({ avecNusah, sansNuit = false, sansTahanoun = null }) {
         onclick: () => { store.setSiddurNusah(cle); choixNusahOuvert = false; rendreEtViser('.lecture-nusah-bouton'); },
       }, h('span', { class: 'coche' }, courant ? icone('coche') : null), tr.t(nom));
     })) : null,
-    // --n : les boutons de taille fixe, qui se serrent pour que la barre tienne entière (app.css, 24/11).
-    h('div', { class: 'lecture-barre', role: 'toolbar', 'aria-label': tl('lecture_reglages'), style: `--n: ${7 + (sansNuit ? 0 : 1) + (avecNusah ? 1 : 0)}` },
+    // --n : les boutons de taille fixe, qui se serrent pour que la barre tienne entière (app.css, 24/11) ;
+    // « avec-tahanoun » : le bouton « תחנון » de plus, à Cha'harit et à Min'ha, qu'elle fait tenir aussi (02/12).
+    h('div', { class: sansTahanoun ? 'lecture-barre avec-tahanoun' : 'lecture-barre', role: 'toolbar', 'aria-label': tl('lecture_reglages'), style: `--n: ${7 + (sansNuit ? 0 : 1) + (avecNusah ? 1 : 0)}` },
       bouton({ class: 'lettres', lang: 'en', dir: 'ltr', 'aria-label': tl('lecture_moins'), disabled: e <= 0.8, onclick: () => echelle(e - 0.1) }, 'A−'),
       bouton({ class: 'taille', 'aria-label': tl('lecture_taille', pourcent), onclick: () => echelle(1) },
         new Intl.NumberFormat(tr.locale, { style: 'percent' }).format(pourcent / 100)),

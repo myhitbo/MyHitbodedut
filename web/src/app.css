@@ -706,6 +706,16 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
 .lecture-barre:not(.lecture-defil) .lecture-langues, .lecture-barre:not(.lecture-defil) .lecture-police { width: var(--cote); min-width: 0; padding: 0; }
 .lecture-barre:not(.lecture-defil) .taille { min-width: 56px; padding: 0 4px; font-size: 14px; }
 .lecture-sep { flex: none; width: 1px; height: 22px; margin: 0 4px; background: var(--on-brand); opacity: 0.35; }
+/* « תחנון » à Cha'harit et à Min'ha (26/11) : un bouton de plus, plus large que les autres (son mot, 37 px), que le
+   calcul ci-dessus ne comptait pas. La barre débordait de 53 px à toutes les largeurs de téléphone, et « תחנון »,
+   le défilement, Masquer ou Replier ne s'atteignaient qu'en la faisant défiler (02/12, à 390 px). Avec lui, la
+   barre se serre : marges et filets à 2 px, la taille sur 46 px, « תחנון » sur 42, les autres boutons de 40 à
+   27 px (au-dessus des 24 px de WCAG 2.5.8). Elle tient entière dès 360 px. */
+.lecture-barre.avec-tahanoun { padding: 0 2px; }
+.lecture-barre.avec-tahanoun .lecture-sep { margin: 0 2px; }
+.lecture-barre.avec-tahanoun:not(.lecture-defil) { --cote: clamp(27px, calc((100vw - 8px - 4px - 10px - 46px - 42px) / var(--n, 9)), 40px); }
+.lecture-barre.avec-tahanoun:not(.lecture-defil) .taille { min-width: 46px; width: 46px; padding: 0; font-size: 13px; }
+.lecture-barre.avec-tahanoun .lecture-tahanoun { width: 42px; min-width: 0; padding: 0; }
 .lecture-barre button:focus-visible, .lecture-pastille:focus-visible { outline: 2px solid var(--on-brand); outline-offset: -4px; }
 /* Le défilement automatique (16/11) : la commande compacte, aux couleurs de la barre. */
 .lecture-defil .lettres { min-width: 40px; font-size: 20px; }
