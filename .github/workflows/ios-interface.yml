@@ -36,7 +36,8 @@ concurrency:
 jobs:
   interface:
     runs-on: macos-26-intel
-    timeout-minutes: 80
+    # 58 min sur un runner rapide, plus de 80 sur un lent (02/12 : compilation 35 min, libellés 22) : de la marge.
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - name: Xcode 26.6
