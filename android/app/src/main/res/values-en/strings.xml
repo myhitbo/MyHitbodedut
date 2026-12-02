@@ -1766,4 +1766,12 @@
         <item quantity="one">%d aliyah</item>
         <item quantity="other">%d aliyot</item>
     </plurals>
+
+    <!-- Dédicaces fixes (01/12) : une par écran, pour rester discrètes. Les noms ne se traduisent pas. -->
+    <string name="dedicace_accueil">To my very dear friend Alexandre\nMay Hashem grant you a good Zivug, Parnassa and Hatzlachah in all things. Thank you for always being by my side.</string>
+    <string name="dedicace_leilouy_nichmat">Le’iluy Nishmat\nPatricia bat Moshe ve Feigele\nת.נ.צ.ב.ה</string>
+    <string name="dedicace_philippe">In gratitude to Philippe, for his constant support.</string>
+    <string name="dedicace_diane">For the success of Diane bat Patricia, her husband Jonathan and their children Ruben, Raphaël and Elsa.</string>
+    <string name="dedicace_avraham_leah">For Hatzlachah and Zera shel kayama\nfor Avraham ben Avigail Suzanne Sultana\nand Leah Shayna bat Véronique Sarah</string>
+    <string name="dedicace_famille">For the health and success of all our family and friends.</string>
 </resources>

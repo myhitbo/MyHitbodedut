@@ -278,3 +278,29 @@ public struct LigneHoraire: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+/// Une dédicace fixe (01/12, style DedicaceBandeau d'Android) : une ligne sobre et centrée, une par écran.
+public struct BandeauDedicace: View {
+    @Environment(\.traducteur) private var traducteur
+    private let cle: String
+
+    public init(_ cle: String) {
+        self.cle = cle
+    }
+
+    public var body: some View {
+        Text(Libelle(cle), traducteur: traducteur)
+            .font(.footnote)
+            .foregroundStyle(Teinte(.muted))
+            .multilineTextAlignment(.center)
+            .lineSpacing(2)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 12)
+            .background(Teinte(.card), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Teinte(.line), lineWidth: 1)
+            }
+    }
+}
