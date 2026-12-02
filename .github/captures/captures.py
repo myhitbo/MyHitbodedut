@@ -1420,8 +1420,12 @@ def main():
     # le toucher pour elle) et au bout du texte ; glisser le texte a la main ne l'arrete pas, il repart
     # une fois le texte pose (02/12) ; la barre et la commande en hebreu.
     def s36():
+        # La barre couchee en bas, au milieu (02/12) : touches_commande trouve « − », « + » et l'arret d'apres
+        # elle. Debout a gauche (le defaut depuis le 01/12, PR 55), la commande se dresse et les touchers
+        # calcules tombaient sur le texte, ce qui arretait le defilement des la premiere mesure.
         regler({"lecture_sombre": ("boolean", "false"), "lecture_masquee": ("boolean", "false"),
                 "lecture_echelle": ("float", "1.0"), "lecture_defilement_vitesse": ("int", 3),
+                "lecture_barre_bord": ("string", "bas"), "lecture_barre_place": ("float", "0.5"),
                 "langue_app": ("string", "fr")})
         langue("fr")
         log("  densite :", densite_ecran())
@@ -1585,7 +1589,8 @@ def main():
                 faute("defilement hebreu : le bouton d'arret ne l'arrete pas")
             if trouver(desc="הגדרות קריאה") is None:
                 faute("defilement hebreu : la pastille n'est pas revenue a l'arret")
-        regler({"lecture_echelle": ("float", "1.0"), "lecture_defilement_vitesse": ("int", 3)})
+        regler({"lecture_echelle": ("float", "1.0"), "lecture_defilement_vitesse": ("int", 3),
+                "lecture_barre_bord": ("string", "gauche"), "lecture_barre_place": ("float", "0.5")})
         langue("fr")
     etape("36 defilement automatique", s36)
 
