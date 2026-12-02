@@ -732,7 +732,9 @@ class ReglagesLecture private constructor(
                 }
             }
             val reglages = ReglagesLecture(activite, avecNusah, avecNuit, avecLangues, auDessusDe, sansTahanoun, garderPlace)
-            reglages.defilementAuto = DefilementAuto(activite, defilement) { reglages.surDefilement(it) }
+            reglages.defilementAuto = DefilementAuto(activite, defilement,
+                position = { (defilement as? RecyclerView)?.computeVerticalScrollOffset() ?: defilement.scrollY },
+            ) { reglages.surDefilement(it) }
             reglages.indicateur = IndicateurDefilement.poser(activite.findViewById(android.R.id.content), defilement).apply {
                 surToucher = { reglages.doigtSurLeTexte(it) }
             }

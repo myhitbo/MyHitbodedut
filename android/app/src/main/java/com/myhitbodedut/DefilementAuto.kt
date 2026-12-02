@@ -4,7 +4,6 @@ import android.app.Activity
 import android.os.SystemClock
 import android.view.Choreographer
 import android.view.View
-import androidx.recyclerview.widget.RecyclerView
 import kotlin.math.hypot
 import kotlin.math.pow
 
@@ -31,6 +30,11 @@ import kotlin.math.pow
 class DefilementAuto(
     private val activite: Activity,
     private val defilement: View,
+    /**
+     * Où en est le texte, en pixels : ce qui change tant qu'il glisse (02/12). Une RecyclerView le donne par
+     * computeVerticalScrollOffset (ReglagesLecture.installer) ; une vue qui défile, par scrollY.
+     */
+    private val position: () -> Int = { defilement.scrollY },
     /** Appelé quand il démarre ou s'arrête, quelle qu'en soit la raison. */
     private val surEtat: (actif: Boolean) -> Unit,
 ) {
@@ -95,9 +99,6 @@ class DefilementAuto(
         main = false
         if (glisse) repos.attendre(position()) else arreter()
     }
-
-    /** Où en est le texte, en pixels : ce qui change tant qu'il glisse. */
-    private fun position(): Int = (defilement as? RecyclerView)?.computeVerticalScrollOffset() ?: defilement.scrollY
 
     private fun avancer() {
         if (!actif) return

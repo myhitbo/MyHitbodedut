@@ -61,7 +61,11 @@ class DefilementAutoTest {
     @Test
     fun `chaque ecran de lecture a le defilement par la barre de lecture`() {
         val barre = File("src/main/java/com/myhitbodedut/ReglagesLecture.kt").readText()
-        assertTrue(barre.contains("DefilementAuto(activite, defilement)"))
+        assertTrue(barre.contains("DefilementAuto(activite, defilement,"))
+        // Une liste donne sa position par computeVerticalScrollOffset (scrollY y reste à 0) ; DefilementAuto, lu par
+        // l'oracle d'iOS sans AndroidX, ne nomme pas RecyclerView.
+        assertTrue(barre.contains("position = { (defilement as? RecyclerView)?.computeVerticalScrollOffset() ?: defilement.scrollY }"))
+        assertTrue(!File("src/main/java/com/myhitbodedut/DefilementAuto.kt").readText().contains("androidx"))
         assertTrue(barre.contains("R.drawable.ic_lecture_defiler, R.string.lecture_defiler"))
         // Le doigt sur le texte, dans une liste comme dans une vue qui défile : l'appui est vu par l'indicateur,
         // posé par-dessus le texte, avant qu'une vue du texte le prenne (24/11) ; la suite du geste par la fenêtre,
