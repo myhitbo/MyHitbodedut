@@ -1477,7 +1477,9 @@ def main():
         taper(touches["plus"], 2)
         # Pas de mesure ici : le bandeau des Tehilim se replie a ce moment-la et fait monter le texte
         # de sa hauteur (68 px/s mesures au lieu de 31, run 45405775442) ; la vitesse 3 se mesure apres le volet.
-        pause(3.0)
+        # Le volet attend qu'il soit replie : trois secondes ne suffisaient pas, et le bandeau qui se repliait
+        # sous le volet comptait pour un defilement continue (334 px pour 201 sans attente, run 46828831555).
+        pause(8.0)
         # Le volet des notifications devant : rien ne bouge tant qu'il est la, puis le texte repart.
         avant = ecran_brut()
         sh("cmd statusbar expand-notifications")
@@ -1497,8 +1499,7 @@ def main():
         for sens, y1, y2 in (("vers le bas", 0.70, 0.45), ("vers le haut", 0.40, 0.55)):
             sh(f"input swipe {W // 2} {int(H * y1)} {W // 2} {int(H * y2)} 450")
             pause(1.5)
-            if trouver(desc="Arrêter le défilement") is None:
-                faute(f"defilement Tehilim : glisser le texte {sens} l'arrete")
+            # La vitesse seule le dit : uiautomator ne lit pas l'ecran d'un texte qui defile (pas de repos).
             comparer_vitesse(f"Tehilim, reprise apres un glisse {sens}", vitesse_mesuree(3.0), vitesse_attendue(3))
         photo("36g-tehilim-reprise-apres-glisse")
         sh(f"input tap {W // 2} {int(H * 0.40)}")
