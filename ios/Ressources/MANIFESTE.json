@@ -52,8 +52,8 @@
   {
    "chemin": "Ressources/Catalogue/Localizable.xcstrings",
    "source": "android/app/src/main/res/values*/strings.xml",
-   "octets": 1550101,
-   "sha256": "28374d1b5196657692b6f898a68b4d60f2589e744879c8e16f674ff0fa6e7935",
+   "octets": 1551451,
+   "sha256": "7e0ecce7f050df0853ce5425933f6de01cd3c0544bcdc93382d86246271dad77",
    "licence": "propre à l'app",
    "mention": ""
   },
@@ -68,8 +68,8 @@
   {
    "chemin": "Ressources/Chaines/Localizable.xcstrings",
    "source": "android/app/src/main/res/values*/strings.xml",
-   "octets": 1556092,
-   "sha256": "ec761c5685501c4b2ee698d14e87be447085e272512addc75363d1211b8a674d",
+   "octets": 1557439,
+   "sha256": "0257b1f15e8398b1736898a33e8218693666368b0b00a2a42b72bece491e9e19",
    "licence": "propre à l'app",
    "mention": ""
   },

@@ -65,10 +65,22 @@
         android:paddingHorizontal="@dimen/wide_gutter">
 
         <LinearLayout
-            android:id="@+id/parcours_contenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="24dp" />
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:id="@+id/parcours_contenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Dédicace (02/12) : après le parcours, hors du contenu que le code reconstruit. -->
+            <TextView
+                style="@style/DedicaceBandeau"
+                android:layout_marginHorizontal="0dp"
+                android:text="@string/dedicace_avraham_leah" />
+        </LinearLayout>
     </ScrollView>
 </LinearLayout>

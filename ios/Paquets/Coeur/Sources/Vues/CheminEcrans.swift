@@ -431,6 +431,7 @@ public struct ParcoursVue: View {
                             .multilineTextAlignment(.center)
                     }
                 }
+                BandeauDedicace("dedicace_avraham_leah")
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)

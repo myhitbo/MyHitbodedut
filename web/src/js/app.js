@@ -997,7 +997,8 @@ function ecranParcours() {
       humeur ? h('div', { class: 'carte parcours-humeur' },
         h('p', { class: 'parcours-humeur-emojis', role: 'img', 'aria-label': `${humeur.avant}/5 ${tr.rtl ? '←' : '→'} ${humeur.apres}/5` },
           `${JournalPlus.HUMEURS[humeur.avant - 1]}  ${tr.rtl ? '←' : '→'}  ${JournalPlus.HUMEURS[humeur.apres - 1]}`),
-        h('p', { class: 'parcours-humeur-legende' }, `${tr.t('parcours_humeur_legende')} · ${tr.p('parcours_humeur_jours', humeur.jours)}`)) : null)));
+        h('p', { class: 'parcours-humeur-legende' }, `${tr.t('parcours_humeur_legende')} · ${tr.p('parcours_humeur_jours', humeur.jours)}`)) : null,
+      dedicace('dedicace_avraham_leah'))));
 }
 
 /** L'accueil selon l'heure (AccueilMoment.kt) : la prière du moment, et Birkat haLevana les soirs où elle se dit. */
