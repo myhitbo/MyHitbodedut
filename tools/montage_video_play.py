@@ -3,6 +3,9 @@
 
   montage.py <dossier des films> <sortie.mp4>
 
+Image verticale 1080 x 1920 : chapitre et legende en haut, l'ecran filme tel quel dans un cadre de
+telephone, cartons avec l'icone, fondus entre les sequences. Demande Pillow et les polices Inter.
+
 Lit journal.txt (les reperes « film <nom> t=… : … » poses par recette.py), pose chaque sequence
 sous un bandeau de legendes en anglais, intercale trois cartons, et assemble le tout.
 """
@@ -14,8 +17,21 @@ import textwrap
 
 POLICE = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 POLICE_TITRE = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-L, H_FILM, BANDEAU = 720, 1600, 232
+POLICE_LEGERE = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+ICONE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "play", "icone-512.png")
+# Une image verticale 1080 x 1920 (9:16) : le chapitre et la legende en haut, le telephone dessous,
+# l'ecran filme tel quel (rien n'est retouche dans l'image de l'application).
+L, H = 1080, 1920
+ECRAN_H = 1420
+ECRAN_L = round(ECRAN_H * 720 / 1600 / 2) * 2
+ECRAN_X, ECRAN_Y = (L - ECRAN_L) // 2, 440
+RAYON = 46
 FOND = "0x143d31"
+FOND_HAUT, FOND_BAS = (24, 74, 58), (9, 31, 25)
+ACCENT = "0x9fd8b8"
+FONDU = 0.45
+CARTON_ICONE = 220
+CHAPITRES = {"video-seance": "1 · SESSION TIMER", "video-barriere": "2 · MORNING GATE"}
 
 # Par film : (debut du repere, legende, avance). Le repere est note apres l'attente qui suit le
 # geste ; l'avance (en secondes) ramene la legende au moment du geste.
@@ -96,7 +112,13 @@ def echappe(chemin):
 COMPTEUR = [0]
 
 
-def lignes_centrees(lignes, y0, taille, pas, police, couleur, travail, quand=None):
+def fondu_alpha(a, b, f=0.3):
+    """Opacite d'un texte visible de a a b, avec un fondu de f secondes a chaque bout."""
+    return (f"'if(lt(t,{a:.2f}),0,if(lt(t,{a + f:.2f}),(t-{a:.2f})/{f},"
+            f"if(lt(t,{b - f:.2f}),1,if(lt(t,{b:.2f}),({b:.2f}-t)/{f},0))))'")
+
+
+def lignes_centrees(lignes, y0, taille, pas, police, couleur, travail, quand=None, ombre=True):
     """Un filtre drawtext par ligne, chacune centree (drawtext aligne a gauche un bloc de lignes)."""
     filtres = []
     for i, ligne in enumerate(lignes):
@@ -108,17 +130,71 @@ def lignes_centrees(lignes, y0, taille, pas, police, couleur, travail, quand=Non
             f.write(ligne)
         filtre = (f"drawtext=fontfile={echappe(police)}:textfile={echappe(fichier)}:fontcolor={couleur}:"
                   f"fontsize={taille}:x=(w-text_w)/2:y={y0 + i * pas}")
+        if ombre:
+            filtre += ":shadowcolor=black@0.35:shadowx=0:shadowy=3"
         if quand:
-            filtre += f":enable='between(t,{quand[0]:.2f},{quand[1]:.2f})'"
+            filtre += f":alpha={fondu_alpha(*quand)}"
         filtres.append(filtre)
     return filtres
+
+
+def decor(travail):
+    """Le fond (degrade, halo, cadre du telephone et son ombre) et le masque aux coins arrondis de l'ecran."""
+    from PIL import Image, ImageDraw, ImageFilter
+    fond_png, masque_png = os.path.join(travail, "fond.png"), os.path.join(travail, "masque.png")
+    if os.path.exists(fond_png) and os.path.exists(masque_png):
+        return fond_png, masque_png
+    fond = Image.new("RGB", (L, H))
+    d = ImageDraw.Draw(fond)
+    for y in range(H):
+        k = y / (H - 1)
+        d.line([(0, y), (L, y)], fill=tuple(round(a + (b - a) * k) for a, b in zip(FOND_HAUT, FOND_BAS)))
+    halo = Image.new("L", (L, H), 0)
+    ImageDraw.Draw(halo).ellipse((L // 2 - 520, ECRAN_Y + 200, L // 2 + 520, ECRAN_Y + 1200), fill=70)
+    fond.paste(Image.new("RGB", (L, H), (120, 200, 160)), (0, 0), halo.filter(ImageFilter.GaussianBlur(160)))
+    fond.save(os.path.join(travail, "fond-carton.png"))
+    icone = Image.open(ICONE).convert("RGBA").resize((CARTON_ICONE * 4, CARTON_ICONE * 4), Image.LANCZOS)
+    coins = Image.new("L", icone.size, 0)
+    ImageDraw.Draw(coins).rounded_rectangle((0, 0, icone.width - 1, icone.height - 1), icone.width * 22 // 100, fill=255)
+    icone.putalpha(coins)
+    icone.resize((CARTON_ICONE, CARTON_ICONE), Image.LANCZOS).save(os.path.join(travail, "icone.png"))
+    bord = 16
+    cadre = (ECRAN_X - bord, ECRAN_Y - bord, ECRAN_X + ECRAN_L + bord, ECRAN_Y + ECRAN_H + bord)
+    ombre = Image.new("L", (L, H), 0)
+    ImageDraw.Draw(ombre).rounded_rectangle((cadre[0] + 6, cadre[1] + 28, cadre[2] - 6, cadre[3] + 28), RAYON + bord, fill=150)
+    fond.paste(Image.new("RGB", (L, H), (0, 0, 0)), (0, 0), ombre.filter(ImageFilter.GaussianBlur(34)))
+    d = ImageDraw.Draw(fond)
+    d.rounded_rectangle(cadre, RAYON + bord, fill=(14, 16, 18), outline=(70, 86, 80), width=3)
+    fond.save(fond_png)
+    masque = Image.new("L", (ECRAN_L * 4, ECRAN_H * 4), 0)
+    ImageDraw.Draw(masque).rounded_rectangle((0, 0, ECRAN_L * 4 - 1, ECRAN_H * 4 - 1), RAYON * 4, fill=255)
+    masque.resize((ECRAN_L, ECRAN_H), Image.LANCZOS).save(masque_png)
+    return fond_png, masque_png
+
+
+def pastille(texte, x, y, taille, travail, couleur_fond, couleur_texte, quand=None, droite=False):
+    """Un texte dans une pastille (drawtext avec boite)."""
+    COMPTEUR[0] += 1
+    fichier = os.path.join(travail, f"texte-{COMPTEUR[0]:04d}.txt")
+    open(fichier, "w", encoding="utf-8").write(texte)
+    px = f"{x}-text_w" if droite else ("(w-text_w)/2" if x is None else str(x))
+    filtre = (f"drawtext=fontfile={echappe(POLICE_TITRE)}:textfile={echappe(fichier)}:fontcolor={couleur_texte}:"
+              f"fontsize={taille}:x={px}:y={y}:box=1:boxcolor={couleur_fond}:boxborderw={taille // 2}|{taille}")
+    if quand:
+        filtre += f":alpha={fondu_alpha(*quand)}"
+    return filtre
 
 
 VITE = 4.0
 
 
+def encode(commande_debut, sortie, crf=18):
+    return commande_debut + ["-r", "30", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
+                             "-profile:v", "high", "-pix_fmt", "yuv420p", sortie]
+
+
 def sequence(dossier, nom, travail, decalage=-0.8):
-    """Une sequence sous son bandeau. decalage : screenrecord demarre un peu apres le repere « debut ».
+    """Une sequence dans son decor. decalage : screenrecord demarre un peu apres le repere « debut ».
     Les recherches dans la page (reperes « cherche » … « trouve ») passent en accelere."""
     source = os.path.join(dossier, nom + ".mp4")
     if not os.path.exists(source) or os.path.getsize(source) < 20000:
@@ -155,38 +231,52 @@ def sequence(dossier, nom, travail, decalage=-0.8):
                 sortie += (t - a) / v
         return sortie
 
+    longueur = monte(fin_film) + 1.0
     chaines = []
     for i, (a, b, v) in enumerate(morceaux):
         chaines.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=(PTS-STARTPTS)/{v:.1f},fps=30[m{i}]")
-    chaines.append("".join(f"[m{i}]" for i in range(len(morceaux))) + f"concat=n={len(morceaux)}:v=1:a=0[film]")
+    # Une seconde de plus sur la derniere image, pour lire la derniere legende.
+    chaines.append("".join(f"[m{i}]" for i in range(len(morceaux))) + f"concat=n={len(morceaux)}:v=1:a=0,"
+                   f"tpad=stop_mode=clone:stop_duration=1[film]")
+    chaines.append(f"[film]scale={ECRAN_L}:{ECRAN_H}:flags=lanczos,format=rgba[f]")
+    chaines.append("[2:v]format=gray[masque]")
+    chaines.append("[f][masque]alphamerge[ecran]")
+    chaines.append(f"[1:v][ecran]overlay={ECRAN_X}:{ECRAN_Y}:shortest=1,format=yuv420p[scene]")
 
+    chapitre = next((v for k, v in CHAPITRES.items() if nom.startswith(k)), "")
     plages = []
     for cle, legende, avance in LEGENDES.get(nom, []):
         t = next((t for t, texte in marques if texte.startswith(cle)), None)
         if t is not None:
             plages.append([max(0.0, t - avance), legende])
     plages.sort()
-    filtres = [f"scale={L}:{H_FILM}:flags=lanczos", f"pad={L}:{H_FILM + BANDEAU}:0:{BANDEAU}:color={FOND}"]
+    filtres = []
+    if chapitre:
+        filtres.append(pastille(chapitre, None, 92, 30, travail, "0x0b2a21@0.9", ACCENT))
     for i, (debut, legende) in enumerate(plages):
-        fin = monte(plages[i + 1][0]) if i + 1 < len(plages) else monte(fin_film) + 1
+        fin = monte(plages[i + 1][0]) if i + 1 < len(plages) else longueur
         debut = 0.0 if i == 0 else monte(debut)
         lignes = []
         for bloc in legende.split("\n"):
-            lignes += textwrap.wrap(bloc, 40) or [""]
-        y = (BANDEAU - len(lignes) * 44) // 2 + 2
-        filtres += lignes_centrees(lignes, y, 31, 44, POLICE, "white", travail, quand=(debut, fin))
+            if chapitre and bloc.strip().upper() == chapitre:
+                continue
+            lignes += textwrap.wrap(bloc, 34) or [""]
+        y = 190 + (210 - len(lignes) * 62) // 2
+        filtres += lignes_centrees(lignes, y, 46, 62, POLICE, "white", travail,
+                                   quand=(debut, fin))
     for a, b in rapides:
-        COMPTEUR[0] += 1
-        fichier = os.path.join(travail, f"texte-{COMPTEUR[0]:04d}.txt")
-        open(fichier, "w", encoding="utf-8").write(f"fast forward ×{VITE:.0f}")
-        filtres.append(f"drawtext=fontfile={echappe(POLICE)}:textfile={echappe(fichier)}:fontcolor=0x9fd8b8:fontsize=22:"
-                       f"x=w-text_w-18:y={BANDEAU - 34}:enable='between(t,{monte(a):.2f},{monte(b):.2f})'")
-    chaines.append("[film]" + ",".join(filtres) + "[sortie]")
+        filtres.append(pastille(f"▶▶  ×{VITE:.0f}", ECRAN_X + ECRAN_L - 28, ECRAN_Y + 30, 30, travail,
+                                "black@0.6", "white", quand=(monte(a), monte(b)), droite=True))
+    filtres.append(f"fade=t=in:st=0:d={FONDU}:color={FOND}")
+    filtres.append(f"fade=t=out:st={longueur - FONDU:.2f}:d={FONDU}:color={FOND}")
+    chaines.append("[scene]" + ",".join(filtres) + "[sortie]")
     sortie = os.path.join(travail, nom + ".mp4")
     script = os.path.join(travail, nom + "-filtres.txt")
     open(script, "w", encoding="utf-8").write(";\n".join(chaines))
-    commande = ["ffmpeg", "-y", "-v", "error", "-i", source, "-filter_complex_script", script, "-map", "[sortie]",
-                "-r", "30", "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", sortie]
+    fond_png, masque_png = decor(travail)
+    commande = encode(["ffmpeg", "-y", "-v", "error", "-i", source, "-loop", "1", "-framerate", "30", "-i", fond_png,
+                       "-loop", "1", "-framerate", "30", "-i", masque_png,
+                       "-filter_complex_script", script, "-map", "[sortie]", "-t", f"{longueur:.2f}"], sortie)
     r = subprocess.run(commande, capture_output=True, text=True)
     if r.returncode != 0:
         print("  ffmpeg :", r.stderr[-900:])
@@ -199,12 +289,19 @@ def carton(cle, travail, secondes=5.0):
     titre, corps = CARTONS[cle]
     sortie = os.path.join(travail, f"carton-{cle}.mp4")
     lignes = corps.split("\n")
-    haut = (H_FILM + BANDEAU - (150 + len(lignes) * 52)) // 2
-    vf = ",".join(lignes_centrees([titre], haut, 60, 0, POLICE_TITRE, "white", travail)
-                  + lignes_centrees(lignes, haut + 150, 33, 52, POLICE, "0xdff3e6", travail))
-    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c={FOND}:s={L}x{H_FILM + BANDEAU}:r=30:d={secondes}",
-                        "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", sortie],
-                       capture_output=True, text=True)
+    icone = CARTON_ICONE
+    haut = (H - (icone + 60 + 110 + len(lignes) * 60)) // 2
+    filtres = lignes_centrees([titre], haut + icone + 60, 76, 0, POLICE_TITRE, "white", travail)
+    filtres += lignes_centrees(lignes, haut + icone + 60 + 130, 42, 60, POLICE_LEGERE, "0xdff3e6", travail)
+    decor(travail)
+    fond_png, icone_png = os.path.join(travail, "fond-carton.png"), os.path.join(travail, "icone.png")
+    graphe = (f"[0:v]format=rgba[f];[2:v]format=rgba[i];"
+              f"[f][i]overlay=(W-w)/2:{haut}:shortest=1,format=yuv420p," + ",".join(filtres) +
+              f",fade=t=in:st=0:d={FONDU}:color={FOND},fade=t=out:st={secondes - FONDU:.2f}:d={FONDU}:color={FOND}[sortie]")
+    commande = encode(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30", "-i", fond_png,
+                       "-f", "lavfi", "-i", "anullsrc", "-loop", "1", "-framerate", "30", "-i", icone_png,
+                       "-filter_complex", graphe, "-map", "[sortie]", "-t", f"{secondes:.2f}"], sortie)
+    r = subprocess.run(commande, capture_output=True, text=True)
     if r.returncode != 0:
         print("  ffmpeg carton :", r.stderr[-600:])
         return None
@@ -216,9 +313,8 @@ def assembler(morceaux, sortie, travail):
     with open(liste, "w", encoding="utf-8") as f:
         for m in morceaux:
             f.write(f"file '{m}'\n")
-    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c:v", "libx264",
-                        "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", sortie],
-                       capture_output=True, text=True)
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy",
+                        "-movflags", "+faststart", sortie], capture_output=True, text=True)
     if r.returncode != 0:
         print("  ffmpeg assemblage :", r.stderr[-800:])
         return False
