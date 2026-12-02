@@ -59,6 +59,7 @@ public struct ZmanimVue: View {
                         .font(.caption2)
                         .foregroundStyle(Teinte(.muted))
                 }
+                BandeauDedicace("dedicace_diane")
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)

@@ -42,6 +42,9 @@ public struct BibliothequeVue: View {
                 BibliothequeBandeau(titre: Text(modele.titre, traducteur: traducteur),
                                     sousTitre: Text(modele.sousTitre, traducteur: traducteur),
                                     image: modele.image, mesure: .liste)
+                BandeauDedicace("dedicace_leilouy_nichmat")
+                    .padding(.horizontal, 16)
+                    .padding(.top, 14)
                 ligneSignets
                 liste
             }
