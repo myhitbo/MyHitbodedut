@@ -9,8 +9,11 @@ import Coeur
 /// bibliothèque, la halakha et les hilloulot (ces deux-là sans lune ni langues, comme Android) ; l'écran allumé
 /// tant qu'un écran le demande (`EcranAllumeDemandes`).
 ///
+/// La main sur le texte (02/12) : glisser le texte le met en attente et il repart quand le texte se pose ; un toucher
+/// l'arrête.
+///
 /// Restent au test d'interface et à l'iPhone : le texte qui défile vraiment (TimelineView, ScrollPosition), le doigt
-/// sur le texte qui l'arrête (`ToucherDuTexte`, la phase du ScrollView), `isIdleTimerDisabled` lui-même.
+/// sur le texte (`ToucherDuTexte`, la phase du ScrollView ; DefilementDoigtTests), `isIdleTimerDisabled` lui-même.
 @Suite("Le défilement automatique")
 @MainActor
 struct DefilementAutoTests {
@@ -338,5 +341,75 @@ struct DefilementAutoTests {
         for veille in [lecteur.veille, tehilim.veille, entree.veille] {
             #expect(veille.toucher(0) == VeilleLecture.delai)
         }
+    }
+
+    // MARK: La main sur le texte (02/12)
+
+    /// Le propriétaire : « en cas de scroll down le défilement automatique s'arrête ». Le doigt qui fait glisser le
+    /// texte, vers le bas puis vers le haut, le met en attente ; le texte posé, il repart de là.
+    @Test func glisserLeTexteNeLArretePas() {
+        let (d, _) = Self.defilement()
+        d.lancer()
+        d.doigtPose()
+        #expect(d.main)
+        // Sous le doigt que la liste suit, rien n'avance, même longtemps.
+        d.doigtSuivi()
+        for _ in 0..<120 { #expect(d.avancer(position: 500, ecoule: 1.0 / 60, fin: 10_000).position == 500) }
+        #expect(d.actif)
+        d.texteGlisse()
+        // Le texte file sur son élan, plus bas : toujours rien.
+        #expect(d.avancer(position: 900, ecoule: 0.1, fin: 10_000).position == 900)
+        d.auRepos()
+        #expect(d.actif && !d.main)
+        // Il repart de là où le texte s'est posé, du pas d'une image, sans rattraper l'attente.
+        #expect(d.avancer(position: 900, ecoule: 1, fin: 10_000).position == 900 + d.pointsParSeconde.rounded(.down))
+        // Vers le haut, pareil.
+        d.texteGlisse()
+        #expect(d.avancer(position: 300, ecoule: 0.1, fin: 10_000).position == 300)
+        d.auRepos()
+        #expect(d.actif)
+        let reprise = d.avancer(position: 300, ecoule: 1, fin: 10_000).position
+        #expect(reprise > 300 && reprise <= 300 + d.pointsParSeconde + 1)
+    }
+
+    /// Un toucher sans glisser l'arrête : que la liste suive le doigt (tracking puis idle) ou non (un bouton du texte).
+    @Test func unToucherLArrete() {
+        let (d, _) = Self.defilement()
+        d.lancer()
+        d.doigtPose()
+        d.doigtSuivi()
+        d.auRepos()
+        #expect(!d.actif)
+
+        d.lancer()
+        d.doigtPose()
+        // Une demi-seconde sans que la liste suive ni glisse : un toucher.
+        for _ in 0..<29 { _ = d.avancer(position: 0, ecoule: 1.0 / 60, fin: 10_000) }
+        #expect(d.actif)
+        for _ in 0..<2 { _ = d.avancer(position: 0, ecoule: 1.0 / 60, fin: 10_000) }
+        #expect(!d.actif)
+        #expect(!d.main)
+    }
+
+    /// Un doigt que la liste suit peut attendre longtemps avant de glisser ; un glissé vu sans l'appui (le geste
+    /// n'a rien vu) met aussi en attente ; à l'arrêt, la main ne compte pas.
+    @Test func laMainSansDefilementNeFaitRien() {
+        let (d, _) = Self.defilement()
+        d.doigtPose()
+        d.texteGlisse()
+        d.auRepos()
+        #expect(!d.actif && !d.main)
+        d.lancer()
+        d.doigtPose()
+        d.doigtSuivi()
+        for _ in 0..<300 { _ = d.avancer(position: 0, ecoule: 1.0 / 60, fin: 10_000) }
+        #expect(d.actif && d.main)
+        d.texteGlisse()
+        d.auRepos()
+        #expect(d.actif && !d.main)
+        d.texteGlisse()
+        #expect(d.main)
+        d.arreter()
+        #expect(!d.main)
     }
 }

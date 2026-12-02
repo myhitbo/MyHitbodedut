@@ -469,12 +469,33 @@ class ReglagesLecture private constructor(
         }
     }
 
+    /** Le doigt posé sur le texte pendant le défilement : glissé ou simple toucher (02/12). */
+    private val geste = GesteSurLeTexte(android.view.ViewConfiguration.get(activite).scaledTouchSlop.toFloat())
+
     /**
-     * Un toucher posé sur le texte arrête le défilement : on reprend la main. Vu par l'indicateur,
-     * par-dessus le texte, avant toute vue du texte qui le prendrait pour elle ([installer]).
+     * Un doigt se pose sur le texte : le défilement attend sous lui. Vu par l'indicateur, par-dessus
+     * le texte, avant toute vue du texte qui le prendrait pour elle ([installer]). La suite du geste
+     * vient de la fenêtre ([suivreLeDoigt]) : l'indicateur ne voit que l'appui.
      */
-    private fun arreterAuToucher(e: MotionEvent) {
-        if (e.actionMasked == MotionEvent.ACTION_DOWN) defilementAuto?.arreter()
+    private fun doigtSurLeTexte(e: MotionEvent) {
+        if (e.actionMasked != MotionEvent.ACTION_DOWN || defilementAuto?.actif != true) return
+        geste.pose(e.rawX, e.rawY)
+        defilementAuto?.doigtPose()
+    }
+
+    /**
+     * Chaque toucher de la fenêtre, avant toute vue. Le doigt levé après avoir fait glisser le texte
+     * (vers le bas comme vers le haut), le défilement reprend de là ; levé sans avoir glissé, c'était un
+     * toucher sur le texte : il s'arrête, on reprend la main (02/12).
+     */
+    private fun suivreLeDoigt(e: MotionEvent) {
+        when (e.actionMasked) {
+            // L'indicateur dira, juste après, si l'appui est sur le texte.
+            MotionEvent.ACTION_DOWN -> geste.oublier()
+            MotionEvent.ACTION_MOVE -> geste.bouge(e.rawX, e.rawY)
+            MotionEvent.ACTION_POINTER_DOWN -> geste.autreDoigt()
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> geste.leve()?.let { defilementAuto?.doigtLeve(it) }
+        }
     }
 
     private fun changerTaille(voulue: Float) {
@@ -713,7 +734,16 @@ class ReglagesLecture private constructor(
             val reglages = ReglagesLecture(activite, avecNusah, avecNuit, avecLangues, auDessusDe, sansTahanoun, garderPlace)
             reglages.defilementAuto = DefilementAuto(activite, defilement) { reglages.surDefilement(it) }
             reglages.indicateur = IndicateurDefilement.poser(activite.findViewById(android.R.id.content), defilement).apply {
-                surToucher = { reglages.arreterAuToucher(it) }
+                surToucher = { reglages.doigtSurLeTexte(it) }
+            }
+            // Toute la suite du geste, que l'indicateur ne voit pas (il rend l'appui sans le prendre).
+            val fenetre = activite.window
+            val suivant = fenetre.callback
+            if (suivant != null) fenetre.callback = object : android.view.Window.Callback by suivant {
+                override fun dispatchTouchEvent(e: MotionEvent): Boolean {
+                    reglages.suivreLeDoigt(e)
+                    return suivant.dispatchTouchEvent(e)
+                }
             }
             if (defilement is RecyclerView) reglages.suivreListe(defilement) else reglages.suivreDefilement(defilement)
             // De quoi lire la fin du texte au-dessus de la barre ouverte.

@@ -447,6 +447,51 @@ await capture('accueil-apres-seance-fr', {
   await page.close();
 }
 
+// Le défilement automatique sous le doigt (02/12, « en cas de scroll down le défilement automatique
+// s'arrête ») : glisser le texte, vers le bas puis vers le haut, le met seulement en attente, il repart
+// ensuite ; un toucher sans glisser l'arrête. De vrais touchers (Chrome DevTools Protocol) : Chromium seul.
+if (moteur === 'chromium' && (!process.env.SEUL || process.env.SEUL === 'defilement-doigt')) {
+  const contexte = await navigateur.newContext({ viewport: { width: LARGEUR, height: HAUTEUR }, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
+  const page = await contexte.newPage();
+  page.on('pageerror', (e) => erreurs.push(`défilement au doigt : ${e.message}`));
+  await page.addInitScript(() => {
+    try { sessionStorage.setItem('ouverture-vue', '1'); } catch { /* rien */ }
+    localStorage.setItem('myhitbodedut', JSON.stringify({ onboarded_version: 2, langue_app: 'fr', lecture_defilement_vitesse: 6 }));
+  });
+  await page.goto(`${base}#tehilim`);
+  await page.waitForSelector('.ligne');
+  await page.locator('.ligne').first().click();
+  await page.waitForSelector('.lu-zone > .defile');
+  // La barre de lecture repliée en pastille : on la déplie.
+  if (await page.locator('.lecture-pastille').count()) await page.click('.lecture-pastille');
+  await page.click('.lecture-defiler');
+  const position = () => page.evaluate(() => document.querySelector('.lu-zone > .defile').scrollTop);
+  const defile = () => page.evaluate(() => document.querySelector('.defil-pause') !== null);
+  const avance = async () => { const a = await position(); await page.waitForTimeout(1200); return (await position()) - a; };
+  const cdp = await contexte.newCDPSession(page);
+  const glisser = async (dy) => {
+    const y = Math.round(HAUTEUR / 2);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: LARGEUR / 2, y }] });
+    for (let i = 1; i <= 15; i++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: LARGEUR / 2, y: y + (dy * i) / 15 }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(700);
+  };
+  if (await avance() <= 0) erreurs.push('défilement au doigt : le texte ne défile pas au départ');
+  for (const [sens, dy] of [['vers le bas', -250], ['vers le haut', 150]]) {
+    const avant = await position();
+    await glisser(dy);
+    if (Math.abs((await position()) - avant) < 50) erreurs.push(`défilement au doigt : le glissé ${sens} n'a pas fait bouger le texte`);
+    else if (!(await defile()) || await avance() <= 0) erreurs.push(`défilement au doigt : glisser le texte ${sens} l'arrête`);
+  }
+  await page.touchscreen.tap(LARGEUR / 2, Math.round(HAUTEUR / 2));
+  await page.waitForTimeout(300);
+  if (await defile() || await avance() !== 0) erreurs.push('défilement au doigt : un toucher sur le texte ne l\'arrête pas');
+  await contexte.close();
+}
+
 await navigateur.close();
 serveur.close();
 if (erreurs.length) {

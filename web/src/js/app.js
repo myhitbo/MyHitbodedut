@@ -34,7 +34,7 @@ import * as Coffre from './coffre.js';
 import { chemin as cheminPersonnage } from './personnage.js';
 // La hitbodedout guidée (02/11, Hitbodedut.kt, GuideSujets.kt).
 import { Hitbodedut, MOUVEMENTS, invitationSujet } from './hitbodedut.js';
-import { pas as pasDefilement, vitesse as vitesseDefilement, NIVEAU_MAX, NIVEAU_MIN } from './defilement.js';
+import { pas as pasDefilement, vitesse as vitesseDefilement, aGlisse, enAttente, NIVEAU_MAX, NIVEAU_MIN } from './defilement.js';
 
 // --- Stockage ---------------------------------------------------------------
 // Ce que le navigateur fait de ce qu'on lui confie ne reste plus muet (13/11, audit du 12/11,
@@ -1494,9 +1494,10 @@ function reglagesLecture({ avecNusah, sansNuit = false, sansTahanoun = null }) {
 // --- Le défilement automatique des textes (16/11) -------------------------------------
 // Commun à tous les écrans de lecture, comme sur Android, Nokia et iOS : dix vitesses
 // (defilement.js), le niveau gardé dans le store. Il survit à un nouveau rendu du même écran ;
-// quitter l'écran, toucher le texte, ou arriver au bout l'arrête. (À ne pas confondre avec
-// dataset.defilementAuto, le défilement posé par un écran, plus bas.)
-let defilAuto = null; // { ecran, reste, dernier, image, vitesse, verrou }
+// quitter l'écran, toucher le texte, ou arriver au bout l'arrête ; le faire glisser à la main le met
+// seulement en attente (02/12). (À ne pas confondre avec dataset.defilementAuto, le défilement posé par
+// un écran, plus bas.)
+let defilAuto = null; // { ecran, reste, dernier, image, vitesse, verrou, doigt, main }
 let optionsLecture = { avecNusah: false, sansNuit: false, sansTahanoun: null };
 
 /** Le texte qui défile : celui de l'écran de lecture affiché. */
@@ -1521,7 +1522,7 @@ function vitesseCourante() {
 function demarreDefilement() {
   const d = defileLu();
   if (!d || defilAuto) return;
-  defilAuto = { ecran: ecranCourant(), reste: 0, dernier: null, image: 0, vitesse: vitesseCourante(), verrou: null };
+  defilAuto = { ecran: ecranCourant(), reste: 0, dernier: null, image: 0, vitesse: vitesseCourante(), verrou: null, doigt: null, main: -Infinity };
   garderEcranAllume();
   defilAuto.image = requestAnimationFrame(avanceDefilement);
   remplaceCommandeLecture('.lecture-defil .defil-pause');
@@ -1533,6 +1534,12 @@ function avanceDefilement(t) {
   if (!etat) return;
   const d = defileLu();
   if (!d) { arreteDefilement(false); return; }
+  // La main sur le texte, ou le texte encore lancé par elle : rien n'avance, le temps ne compte pas.
+  if (enAttente(etat.doigt, etat.main, t)) {
+    etat.dernier = null;
+    etat.image = requestAnimationFrame(avanceDefilement);
+    return;
+  }
   if (etat.dernier !== null) {
     const p = pasDefilement(etat.reste, t - etat.dernier, etat.vitesse);
     etat.reste = p.reste;
@@ -1593,16 +1600,67 @@ function commandeDefilement() {
       bouton({ class: 'icone-bouton defil-pause', 'aria-label': tl('lecture_defiler_pause'), onclick: () => arreteDefilement(true, '.lecture-defiler') }, icone('pause'))));
 }
 
-// La main sur le texte (toucher, molette, glisser, clavier) arrête le défilement ; le bouton le relance.
+// La main sur le texte (02/12) : le faire glisser (doigt, molette, flèches du clavier), vers le bas comme
+// vers le haut, met le défilement en attente ; il repart de là, à la même vitesse, une fois le texte posé
+// (defilement.js, REPOS_MS). Un toucher ou un clic sans glisser l'arrête ; le bouton le relance. Le doigt
+// passe par les événements touch* (le navigateur annule le pointeur dès qu'il fait défiler) ; la souris et
+// le stylet, par pointer*.
 function mainSurLeTexte(e) {
-  if (!defilAuto || !(e.target instanceof Element)) return;
-  if (e.type === 'keydown') {
-    if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) return;
-    if (e.target.closest('button, input, textarea, select, [contenteditable="true"]')) return;
-  } else if (!e.target.closest('.lu-zone > .defile')) return;
-  arreteDefilement();
+  const etat = defilAuto;
+  if (!etat || !(e.target instanceof Element)) return;
+  const surLeTexte = () => e.target.closest('.lu-zone > .defile');
+  const maintenant = performance.now();
+  switch (e.type) {
+    case 'touchstart':
+      if (etat.doigt) etat.doigt.glisse = true; // un deuxième doigt (pincer) n'est jamais un toucher
+      else if (surLeTexte()) etat.doigt = { x: e.touches[0].clientX, y: e.touches[0].clientY, glisse: false, souris: false };
+      return;
+    case 'touchmove':
+      if (etat.doigt && !etat.doigt.souris && e.touches[0] && aGlisse(etat.doigt, { x: e.touches[0].clientX, y: e.touches[0].clientY })) etat.doigt.glisse = true;
+      return;
+    case 'touchend':
+    case 'touchcancel':
+      if (etat.doigt && !etat.doigt.souris && e.touches.length === 0) leveLaMain(etat);
+      return;
+    case 'pointerdown':
+      if (e.pointerType !== 'touch' && !etat.doigt && surLeTexte()) etat.doigt = { x: e.clientX, y: e.clientY, glisse: false, souris: true };
+      return;
+    case 'pointermove':
+      if (etat.doigt?.souris && aGlisse(etat.doigt, { x: e.clientX, y: e.clientY })) etat.doigt.glisse = true;
+      return;
+    case 'pointerup':
+    case 'pointercancel':
+      if (etat.doigt?.souris && e.pointerType !== 'touch') leveLaMain(etat);
+      return;
+    case 'wheel':
+      if (surLeTexte()) etat.main = maintenant;
+      return;
+    case 'keydown':
+      if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) return;
+      if (e.target.closest('button, input, textarea, select, [contenteditable="true"]')) return;
+      etat.main = maintenant;
+      return;
+    case 'scroll':
+      // Le texte bouge sous la main (le doigt, la barre de défilement) ou sur son élan : l'attente continue.
+      if (e.target instanceof Element && e.target.matches('.lu-zone > .defile') && enAttente(etat.doigt, etat.main, maintenant)) {
+        if (etat.doigt) etat.doigt.glisse = true;
+        etat.main = maintenant;
+      }
+      return;
+    default:
+  }
 }
-for (const evt of ['touchstart', 'wheel', 'pointerdown', 'keydown']) document.addEventListener(evt, mainSurLeTexte, { capture: true, passive: true });
+
+/** La main se lève du texte : après un glissé, le défilement repart une fois le texte posé ; sinon il s'arrête. */
+function leveLaMain(etat) {
+  const doigt = etat.doigt;
+  etat.doigt = null;
+  if (doigt.glisse) etat.main = performance.now();
+  else arreteDefilement();
+}
+for (const evt of ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'wheel', 'keydown', 'scroll']) {
+  document.addEventListener(evt, mainSurLeTexte, { capture: true, passive: true });
+}
 
 
 /**

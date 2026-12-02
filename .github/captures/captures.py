@@ -1417,7 +1417,8 @@ def main():
     # monte a la vitesse choisie (mesuree sur deux captures), change de vitesse en marche, garde la
     # vitesse d'un ecran et d'un lancement a l'autre, attend quand une autre fenetre passe devant,
     # garde l'ecran allume, et s'arrete au bouton, au toucher du texte (meme sur une carte qui prend
-    # le toucher pour elle) et au bout du texte ; la barre et la commande en hebreu.
+    # le toucher pour elle) et au bout du texte ; glisser le texte a la main ne l'arrete pas, il repart
+    # une fois le texte pose (02/12) ; la barre et la commande en hebreu.
     def s36():
         regler({"lecture_sombre": ("boolean", "false"), "lecture_masquee": ("boolean", "false"),
                 "lecture_echelle": ("float", "1.0"), "lecture_defilement_vitesse": ("int", 3),
@@ -1487,11 +1488,20 @@ def main():
             if d is None or d > attendu * 0.5:
                 faute(f"defilement Tehilim : il a continue derriere le volet ({d} px)")
         comparer_vitesse("Tehilim, reprise apres le volet", vitesse_mesuree(3.0), vitesse_attendue(3))
+        # Le doigt fait glisser le texte vers le bas, puis vers le haut (02/12, « en cas de scroll down le
+        # defilement automatique s'arrete ») : il ne s'arrete plus, il repart de la, a la meme vitesse.
+        for sens, y1, y2 in (("vers le bas", 0.70, 0.45), ("vers le haut", 0.40, 0.55)):
+            sh(f"input swipe {W // 2} {int(H * y1)} {W // 2} {int(H * y2)} 450")
+            pause(1.5)
+            if trouver(desc="Arrêter le défilement") is None:
+                faute(f"defilement Tehilim : glisser le texte {sens} l'arrete")
+            comparer_vitesse(f"Tehilim, reprise apres un glisse {sens}", vitesse_mesuree(3.0), vitesse_attendue(3))
+        photo("36g-tehilim-reprise-apres-glisse")
         sh(f"input tap {W // 2} {int(H * 0.40)}")
         pause(1.0)
         if not immobile():
             faute("defilement Tehilim : un doigt sur un verset ne l'arrete pas")
-        capture("36g-tehilim-arrete-au-toucher")
+        capture("36g2-tehilim-arrete-au-toucher")
         if trouver(desc="Arrêter le défilement") is not None:
             faute("defilement Tehilim : la commande reste apres le toucher")
 

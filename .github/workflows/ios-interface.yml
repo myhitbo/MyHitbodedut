@@ -1,8 +1,9 @@
 name: iOS (interface, macOS)
 
 # Les tests d'interface de la tâche 29 qui tournent à chaque envoi (ROADMAP.md) : les libellés d'accessibilité de
-# l'accueil, de la séance et d'un texte du siddour dans les cinq langues (ios/UITests/LibellesTests.swift), les
-# mesures (premier écran, défilement du plus long livre : MesuresTests.swift) et le poids de l'app. L'app est
+# l'accueil, de la séance et d'un texte du siddour dans les cinq langues (ios/UITests/LibellesTests.swift), le
+# défilement automatique sous le doigt (DefilementDoigtTests.swift), les mesures (premier écran, défilement du plus
+# long livre : MesuresTests.swift) et le poids de l'app. L'app est
 # compilée une seule fois, en Release pour le simulateur (build-for-testing), comme on la livre : ses mesures et son
 # poids sont ceux du code optimisé, pas de Debug ; les tests tournent ensuite sur l'iPhone simulé sans recompiler
 # (test-without-building). Même runner et même Xcode qu'ios-app.yml.
@@ -166,6 +167,24 @@ jobs:
           grep -q "TEST EXECUTE SUCCEEDED" libelles.log
           # Les trois écrans dans les cinq langues ont bien été lus.
           test "$(grep -c "^ELEMENTS" libelles.log)" -eq 15
+      # Le défilement automatique sous le doigt (02/12) : glisser le texte ne l'arrête pas, il repart ; un toucher
+      # l'arrête (ios/UITests/DefilementDoigtTests.swift).
+      - name: Défilement automatique sous le doigt
+        id: doigt
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$SIMULATEUR" \
+            -only-testing:MyHitbodedutUITests/DefilementDoigtTests 2>&1 | tee doigt.log \
+            | grep -E "^(GLISSE|TOUCHER)|error:|TEST EXECUTE (SUCCEEDED|FAILED)" || true
+          {
+            echo "## Défilement automatique sous le doigt"
+            echo '```'
+            { grep -E "^(GLISSE|TOUCHER)|error:" doigt.log || true; } | tr '\t' ' '
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -q "TEST EXECUTE SUCCEEDED" doigt.log
       # Les mesures de l'app (lignes MESURE), puis celles d'XCTest (measure), lues dans le paquet de résultats. Les
       # défilements au doigt d'XCTest (testDefilementSignposts, testDefilementAccrocs) sont pour un iPhone : au
       # simulateur, XCTest n'en rapporte que la durée, et chaque geste fait photographier tout l'arbre
@@ -233,6 +252,7 @@ jobs:
             build.log
             poids.txt
             libelles.log
+            doigt.log
             mesures.log
             metriques.json
             ${{ runner.temp }}/mesures
@@ -243,4 +263,5 @@ jobs:
         run: |
           test "${{ steps.poids.outcome }}" = success
           test "${{ steps.libelles.outcome }}" = success
+          test "${{ steps.doigt.outcome }}" = success
           test "${{ steps.mesures.outcome }}" = success

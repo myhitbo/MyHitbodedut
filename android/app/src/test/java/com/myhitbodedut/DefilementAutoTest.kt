@@ -1,6 +1,8 @@
 package com.myhitbodedut
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -61,9 +63,11 @@ class DefilementAutoTest {
         val barre = File("src/main/java/com/myhitbodedut/ReglagesLecture.kt").readText()
         assertTrue(barre.contains("DefilementAuto(activite, defilement)"))
         assertTrue(barre.contains("R.drawable.ic_lecture_defiler, R.string.lecture_defiler"))
-        // Toucher le texte arrête le défilement, dans une liste comme dans une vue qui défile : l'appui est
-        // vu par l'indicateur, posé par-dessus le texte, avant qu'une vue du texte le prenne (24/11).
-        assertTrue(barre.contains("surToucher = { reglages.arreterAuToucher(it) }"))
+        // Le doigt sur le texte, dans une liste comme dans une vue qui défile : l'appui est vu par l'indicateur,
+        // posé par-dessus le texte, avant qu'une vue du texte le prenne (24/11) ; la suite du geste par la fenêtre,
+        // pour savoir s'il a glissé (02/12).
+        assertTrue(barre.contains("surToucher = { reglages.doigtSurLeTexte(it) }"))
+        assertTrue(barre.contains("reglages.suivreLeDoigt(e)\n                    return suivant.dispatchTouchEvent(e)"))
         val indicateur = File("src/main/java/com/myhitbodedut/IndicateurDefilement.kt").readText()
         val voit = indicateur.substringAfter("override fun dispatchTouchEvent(").substringBefore("\n    }")
         assertTrue(voit, voit.contains("surToucher?.invoke(event)") && voit.trimEnd().endsWith("return false"))
@@ -88,5 +92,66 @@ class DefilementAutoTest {
         val arreter = source.substringAfter("fun arreter()").substringBefore("\n    }")
         assertTrue(demarrer, demarrer.contains("defilement.keepScreenOn = true"))
         assertTrue(arreter, arreter.contains("defilement.keepScreenOn = false"))
+    }
+
+    @Test
+    fun `glisser le texte ne l arrete pas, le toucher l arrete`() {
+        // Le propriétaire (02/12) : en faisant défiler vers le bas, le défilement automatique s'arrêtait.
+        val g = GesteSurLeTexte(seuil = 8f)
+        // Un toucher : le doigt se lève sans avoir bougé (ou à peine).
+        g.oublier(); g.pose(100f, 400f); g.bouge(103f, 404f)
+        assertEquals(false, g.leve())
+        // Un glissé vers le bas du texte (le doigt monte), puis vers le haut (le doigt descend).
+        g.oublier(); g.pose(100f, 400f); g.bouge(100f, 380f); g.bouge(100f, 120f)
+        assertEquals(true, g.leve())
+        g.oublier(); g.pose(100f, 200f); g.bouge(101f, 260f)
+        assertEquals(true, g.leve())
+        // Revenu au point de départ : il a glissé quand même.
+        g.oublier(); g.pose(100f, 400f); g.bouge(100f, 300f); g.bouge(100f, 400f)
+        assertEquals(true, g.leve())
+        // Deux doigts : jamais un toucher.
+        g.oublier(); g.pose(100f, 400f); g.autreDoigt()
+        assertEquals(true, g.leve())
+        // Un appui hors du texte (la commande, la barre) ne compte pas.
+        g.oublier(); g.bouge(100f, 100f)
+        assertNull(g.leve())
+        // Un seul lever par appui.
+        g.oublier(); g.pose(1f, 1f)
+        assertEquals(false, g.leve())
+        assertNull(g.leve())
+    }
+
+    @Test
+    fun `apres un glisse, il reprend quand le texte s est pose`() {
+        val r = Repos()
+        assertTrue(r.pose(0))
+        r.attendre(1000)
+        assertTrue(r.enCours)
+        // L'élan : le texte file encore, de moins en moins.
+        listOf(1060, 1100, 1120, 1130, 1131).forEach { assertFalse("$it", r.pose(it)) }
+        // Posé : il faut six images sans bouger.
+        repeat(DefilementAuto.IMAGES_AU_REPOS - 1) { assertFalse(r.pose(1131)) }
+        assertTrue(r.pose(1131))
+        assertFalse(r.enCours)
+        // Un dernier pixel au milieu de l'attente la recommence.
+        r.attendre(50)
+        repeat(3) { r.pose(50) }
+        assertFalse(r.pose(51))
+        repeat(DefilementAuto.IMAGES_AU_REPOS - 1) { assertFalse(r.pose(51)) }
+        assertTrue(r.pose(51))
+        // Arrêté entre-temps : plus rien n'attend.
+        r.attendre(0); r.finir()
+        assertTrue(r.pose(7))
+    }
+
+    @Test
+    fun `le doigt pose fait attendre le defilement, sans avancer ni rattraper le temps`() {
+        val source = File("src/main/java/com/myhitbodedut/DefilementAuto.kt").readText()
+        val avancer = source.substringAfter("private fun avancer()").substringBefore("\n    }")
+        val attente = avancer.substringAfter("if (main || repos.enCours && !repos.pose(position())) {").substringBefore("}")
+        assertTrue(attente, attente.contains("dernier = 0L") && attente.contains("return"))
+        // Le toucher seul arrête ; un glissé fait attendre que le texte se pose.
+        val leve = source.substringAfter("fun doigtLeve(glisse: Boolean)").substringBefore("\n    }")
+        assertTrue(leve, leve.contains("if (glisse) repos.attendre(position()) else arreter()"))
     }
 }

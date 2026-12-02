@@ -122,8 +122,9 @@ final class Lecture extends Ecran {
         }
         int pas = MOYENNE.getHeight() * 3;
         if (a == UP || a == DOWN) {
-            // La main reprend : le défilement automatique s'arrête, la flèche fait son pas.
-            arreteAuto();
+            // La flèche fait son pas, vers le bas ou vers le haut ; le défilement automatique, s'il tourne,
+            // continue de là (02/12 : faire défiler soi-même ne l'arrête plus, comme sur Android, le site et
+            // l'iPhone). Au bout du texte, le minuteur l'arrête de lui-même.
             synchronized (this) {
                 int max = maximum();
                 if (a == DOWN) decalage = Math.min(max, decalage + pas);
