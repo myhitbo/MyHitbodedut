@@ -9,8 +9,10 @@ import Coeur
 //
 // La vue donne l'horloge (chaque image d'un TimelineView(.animation)) : à chaque image, elle demande à `avancer` où mettre
 // le texte. Les fractions de point s'accumulent d'une image à l'autre, comme le `scrollBy(0, Int)` d'Android :
-// mille petites images font le même chemin qu'une grande. Un doigt sur le texte l'arrête, comme sur Android, le
-// site et le Nokia (la vue, DefilementAutoVue.swift) ; le bout du texte, le bouton ❚❚ et « Masquer » aussi.
+// mille petites images font le même chemin qu'une grande. Un toucher sur le texte l'arrête, comme sur Android, le
+// site et le Nokia (la vue, DefilementAutoVue.swift) ; le bout du texte, le bouton ❚❚ et « Masquer » aussi. Faire
+// glisser le texte soi-même, vers le bas ou vers le haut, ne l'arrête pas (02/12) : il attend sous le doigt, puis
+// repart de là, à la même vitesse, quand le texte s'est posé.
 
 /// Le défilement automatique d'un écran de lecture.
 @MainActor
@@ -22,6 +24,19 @@ public final class DefilementAuto {
     public private(set) var actif = false
     /// Les fractions de point pas encore parcourues, gardées pour l'image suivante.
     @ObservationIgnored private var reste: Double = 0
+
+    /// Le doigt sur le texte (02/12) : le défilement attend, sans avancer, de savoir s'il glisse ou s'il touche.
+    @ObservationIgnored public private(set) var main = false
+    /// Ce doigt a fait glisser le texte : quand le texte se pose, le défilement reprend.
+    @ObservationIgnored private var glisse = false
+    /// La liste suit ce doigt (sa phase n'est plus au repos) : on attend qu'elle se pose pour savoir.
+    @ObservationIgnored private var suivi = false
+    /// Le temps passé, doigt posé, sans que la liste ne suive ni ne glisse.
+    @ObservationIgnored private var sansSuite: TimeInterval = 0
+
+    /// Un doigt posé sur une partie du texte que la liste ne suit pas (un bouton, la tête d'un tsadik) et qui n'a pas
+    /// glissé au bout de ce temps : c'est un toucher, le défilement s'arrête.
+    public nonisolated static let attenteSansSuite: TimeInterval = 0.5
 
     public init(magasin: Magasin) {
         self.magasin = magasin
@@ -79,6 +94,7 @@ public final class DefilementAuto {
     public func lancer() {
         actif = true
         reste = 0
+        oublierLaMain()
     }
 
     /// [pause] de la commande, le bout du texte, un doigt sur le texte, « Masquer » ou l'écran quitté : le
@@ -86,6 +102,48 @@ public final class DefilementAuto {
     public func arreter() {
         actif = false
         reste = 0
+        oublierLaMain()
+    }
+
+    // MARK: La main sur le texte (02/12)
+
+    /// Un doigt se pose sur le texte (`ToucherDuTexte`) : le défilement attend.
+    public func doigtPose() {
+        guard actif else { return }
+        main = true
+        glisse = false
+        suivi = false
+        sansSuite = 0
+    }
+
+    /// La liste suit le doigt (phase `tracking`) : il peut encore glisser ou se lever.
+    public func doigtSuivi() {
+        guard actif else { return }
+        if !main { doigtPose() }
+        suivi = true
+    }
+
+    /// Le texte glisse sous le doigt ou sur son élan (phases `interacting`, `decelerating`), vers le bas comme vers le
+    /// haut : le défilement attend qu'il se pose.
+    public func texteGlisse() {
+        guard actif else { return }
+        if !main { doigtPose() }
+        suivi = true
+        glisse = true
+    }
+
+    /// La liste est revenue au repos (phase `idle`) : après un glissé, le défilement reprend d'où est le texte ;
+    /// sans glissé, le doigt n'a fait que toucher le texte, et il s'arrête.
+    public func auRepos() {
+        guard actif, main else { return }
+        if glisse { oublierLaMain() } else { arreter() }
+    }
+
+    private func oublierLaMain() {
+        main = false
+        glisse = false
+        suivi = false
+        sansSuite = 0
     }
 
     /// [+] : un niveau de plus, jusqu'à 10.
@@ -109,6 +167,15 @@ public final class DefilementAuto {
     /// l'image suivante. Au bout, le défilement s'arrête et `finAtteinte` le dit. Rien ne bouge à l'arrêt.
     public func avancer(position: Double, ecoule: TimeInterval, fin: Double) -> (position: Double, finAtteinte: Bool) {
         guard actif else { return (position, false) }
+        // La main sur le texte : rien n'avance, et le temps passé là ne se rattrape pas. Un doigt que la liste ne suit
+        // pas et qui ne glisse pas est un toucher : au bout d'`attenteSansSuite`, le défilement s'arrête.
+        if main {
+            if !suivi {
+                sansSuite += max(ecoule, 0)
+                if sansSuite >= DefilementAuto.attenteSansSuite { arreter() }
+            }
+            return (position, false)
+        }
         if position >= fin {
             arreter()
             return (max(position, fin), true)

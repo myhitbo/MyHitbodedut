@@ -16,10 +16,12 @@ import Ecrans
 //
 // Le moteur : un TimelineView(.animation), présent seulement pendant le défilement, donne l'intervalle entre deux
 // images ; `avancer` dit où mettre le texte, `ScrollPosition.scrollTo(y:)` l'y met. Un doigt posé n'importe où sur
-// le texte l'arrête, sur une partie qui se touche aussi (la tête d'un tsadik, une flèche de la halakha, le bouton de
-// Sefaria) : `ToucherDuTexte` voit l'appui avant tout autre geste et le laisse passer, comme l'indicateur de
-// défilement d'Android (vérification du 24/11) ; le glissé (phase `tracking` ou `interacting`) aussi. Le bouton le
-// relance. L'écran reste allumé tant qu'il défile, puis revient à ce qu'il était (`EcranAllume`).
+// le texte le met en attente, sur une partie qui se touche aussi (la tête d'un tsadik, une flèche de la halakha, le
+// bouton de Sefaria) : `ToucherDuTexte` voit l'appui avant tout autre geste et le laisse passer, comme l'indicateur
+// de défilement d'Android (vérification du 24/11). La phase de la liste dit la suite (02/12) : le texte a glissé
+// (`interacting`, `decelerating`), vers le bas ou vers le haut, et le défilement repart quand il se pose (`idle`) ;
+// il n'a pas glissé, c'était un toucher, et le défilement s'arrête. Le bouton le relance. L'écran reste allumé tant
+// qu'il défile, puis revient à ce qu'il était (`EcranAllume`).
 
 /// Ce que le moteur lit de la liste : où est le texte et jusqu'où il peut descendre, en points depuis le haut du
 /// contenu (les marges du conteneur comprises, pour parler comme `scrollTo(y:)`).
@@ -51,15 +53,20 @@ struct DefilementMoteur: ViewModifier {
                 haut = mesure.haut
                 fin = mesure.fin
             })
-            // Le doigt posé sur le texte arrête le défilement, comme sur Android, le site et le Nokia :
-            // on reprend la main, et le bouton le relance.
+            // La main sur le texte (02/12), comme sur Android, le site et le Nokia : glisser le texte le met en
+            // attente, puis il repart d'où le texte s'est posé ; un toucher sans glisser l'arrête (le bouton le
+            // relance).
             .onScrollPhaseChange { _, phase in
-                if phase == .tracking || phase == .interacting {
-                    arreter()
+                guard defilement.actif else { return }
+                switch phase {
+                case .tracking: defilement.doigtSuivi()
+                case .interacting, .decelerating: defilement.texteGlisse()
+                case .idle: defilement.auRepos()
+                default: break
                 }
             }
             #if canImport(UIKit)
-            .gesture(ToucherDuTexte { arreter() })
+            .gesture(ToucherDuTexte { if defilement.actif { defilement.doigtPose() } })
             #endif
             .background {
                 if defilement.actif {

@@ -1417,10 +1417,15 @@ def main():
     # monte a la vitesse choisie (mesuree sur deux captures), change de vitesse en marche, garde la
     # vitesse d'un ecran et d'un lancement a l'autre, attend quand une autre fenetre passe devant,
     # garde l'ecran allume, et s'arrete au bouton, au toucher du texte (meme sur une carte qui prend
-    # le toucher pour elle) et au bout du texte ; la barre et la commande en hebreu.
+    # le toucher pour elle) et au bout du texte ; glisser le texte a la main ne l'arrete pas, il repart
+    # une fois le texte pose (02/12) ; la barre et la commande en hebreu.
     def s36():
+        # La barre couchee en bas, au milieu (02/12) : touches_commande trouve « − », « + » et l'arret d'apres
+        # elle. Debout a gauche (le defaut depuis le 01/12, PR 55), la commande se dresse et les touchers
+        # calcules tombaient sur le texte, ce qui arretait le defilement des la premiere mesure.
         regler({"lecture_sombre": ("boolean", "false"), "lecture_masquee": ("boolean", "false"),
                 "lecture_echelle": ("float", "1.0"), "lecture_defilement_vitesse": ("int", 3),
+                "lecture_barre_bord": ("string", "bas"), "lecture_barre_place": ("float", "0.5"),
                 "langue_app": ("string", "fr")})
         langue("fr")
         log("  densite :", densite_ecran())
@@ -1472,7 +1477,9 @@ def main():
         taper(touches["plus"], 2)
         # Pas de mesure ici : le bandeau des Tehilim se replie a ce moment-la et fait monter le texte
         # de sa hauteur (68 px/s mesures au lieu de 31, run 45405775442) ; la vitesse 3 se mesure apres le volet.
-        pause(3.0)
+        # Le volet attend qu'il soit replie : trois secondes ne suffisaient pas, et le bandeau qui se repliait
+        # sous le volet comptait pour un defilement continue (334 px pour 201 sans attente, run 46828831555).
+        pause(8.0)
         # Le volet des notifications devant : rien ne bouge tant qu'il est la, puis le texte repart.
         avant = ecran_brut()
         sh("cmd statusbar expand-notifications")
@@ -1484,14 +1491,25 @@ def main():
             d = montee(avant, apres, int(H * 0.35))
             attendu = vitesse_attendue(3) * (apres[0] - avant[0])
             log(f"  volet ouvert {apres[0] - avant[0]:.1f} s : le texte a monte de {d} px ({attendu:.0f} sans attente)")
-            if d is None or d > attendu * 0.5:
+            # Le volet n'est devant que quatre secondes ; le reste (captures brutes, commandes) defile
+            # normalement, et prenait jusqu'a 3,4 s (run 46830747394 : 121 px en 7,7 s, 236 sans attente).
+            # Le texte doit avoir attendu au moins la moitie du temps du volet.
+            if d is None or d > attendu - 0.5 * vitesse_attendue(3) * 4.0:
                 faute(f"defilement Tehilim : il a continue derriere le volet ({d} px)")
         comparer_vitesse("Tehilim, reprise apres le volet", vitesse_mesuree(3.0), vitesse_attendue(3))
+        # Le doigt fait glisser le texte vers le bas, puis vers le haut (02/12, « en cas de scroll down le
+        # defilement automatique s'arrete ») : il ne s'arrete plus, il repart de la, a la meme vitesse.
+        for sens, y1, y2 in (("vers le bas", 0.70, 0.45), ("vers le haut", 0.40, 0.55)):
+            sh(f"input swipe {W // 2} {int(H * y1)} {W // 2} {int(H * y2)} 450")
+            pause(1.5)
+            # La vitesse seule le dit : uiautomator ne lit pas l'ecran d'un texte qui defile (pas de repos).
+            comparer_vitesse(f"Tehilim, reprise apres un glisse {sens}", vitesse_mesuree(3.0), vitesse_attendue(3))
+        photo("36g-tehilim-reprise-apres-glisse")
         sh(f"input tap {W // 2} {int(H * 0.40)}")
         pause(1.0)
         if not immobile():
             faute("defilement Tehilim : un doigt sur un verset ne l'arrete pas")
-        capture("36g-tehilim-arrete-au-toucher")
+        capture("36g2-tehilim-arrete-au-toucher")
         if trouver(desc="Arrêter le défilement") is not None:
             faute("defilement Tehilim : la commande reste apres le toucher")
 
@@ -1575,7 +1593,8 @@ def main():
                 faute("defilement hebreu : le bouton d'arret ne l'arrete pas")
             if trouver(desc="הגדרות קריאה") is None:
                 faute("defilement hebreu : la pastille n'est pas revenue a l'arret")
-        regler({"lecture_echelle": ("float", "1.0"), "lecture_defilement_vitesse": ("int", 3)})
+        regler({"lecture_echelle": ("float", "1.0"), "lecture_defilement_vitesse": ("int", 3),
+                "lecture_barre_bord": ("string", "gauche"), "lecture_barre_place": ("float", "0.5")})
         langue("fr")
     etape("36 defilement automatique", s36)
 

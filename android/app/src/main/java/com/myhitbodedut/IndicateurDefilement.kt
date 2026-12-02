@@ -21,9 +21,10 @@ import androidx.recyclerview.widget.RecyclerView
  * (suivie à chaque mise en page). Une RecyclerView donne sa propre estimation de
  * position ; une ScrollView, sa position et la hauteur de son contenu.
  *
- * Par-dessus le texte, il voit passer chaque toucher avant lui ([surToucher]), sans le
- * prendre : le défilement automatique s'arrête ainsi au doigt posé n'importe où sur le
- * texte, même sur une vue qui prend le toucher pour elle (vérification du 24/11).
+ * Par-dessus le texte, il voit passer chaque appui avant lui ([surToucher]), sans le
+ * prendre : le défilement automatique attend ainsi sous le doigt posé n'importe où sur le
+ * texte, même sur une vue qui prend le toucher pour elle (vérification du 24/11). Il
+ * s'arrête si le doigt se lève sans avoir glissé, et reprend après un glissé (02/12).
  */
 class IndicateurDefilement(context: Context, private val defilement: View) : View(context) {
 
@@ -49,6 +50,8 @@ class IndicateurDefilement(context: Context, private val defilement: View) : Vie
      * si l'indicateur n'était pas là. La vue qui défile, elle, ne voit pas l'appui qu'une vue
      * touchable du texte a pris (une carte dépliable des hilloulot, un bouton de la halakha, un
      * lien) : le défilement automatique continuait sous le doigt, même pendant qu'il glissait.
+     * Rendre l'appui prive aussi l'indicateur de la suite du geste : ReglagesLecture la suit par
+     * la fenêtre.
      */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         surToucher?.invoke(event)

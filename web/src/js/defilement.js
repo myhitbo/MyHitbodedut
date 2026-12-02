@@ -32,3 +32,23 @@ export function pas(reste, ms, pxParSeconde) {
   const pixels = Math.floor(total);
   return { pixels, reste: total - pixels };
 }
+
+// La main sur le texte pendant le défilement (02/12, « en cas de scroll down le défilement automatique
+// s'arrête ») : faire glisser le texte soi-même, vers le bas ou vers le haut, ne l'arrête plus. Il attend
+// sous le doigt, puis repart de là, à la même vitesse, quand le texte s'est posé. Seul un toucher (ou un clic)
+// sans glisser l'arrête.
+
+/** Au-delà de ce chemin, en pixels CSS, le doigt a fait glisser le texte au lieu de le toucher. */
+export const SEUIL_GLISSE = 10;
+/** Le texte n'a plus bougé depuis ce temps, en millisecondes : l'élan du glissé est fini. */
+export const REPOS_MS = 250;
+
+/** Le doigt (ou le pointeur) a-t-il glissé, de son point de départ { x, y } à ce point ? */
+export function aGlisse(depart, point, seuil = SEUIL_GLISSE) {
+  return Math.hypot(point.x - depart.x, point.y - depart.y) > seuil;
+}
+
+/** Le défilement attend à l'instant t : un doigt est sur le texte, ou le texte a bougé sous la main il y a peu. */
+export function enAttente(doigt, derniereMain, t) {
+  return Boolean(doigt) || t - derniereMain < REPOS_MS;
+}
