@@ -51,6 +51,8 @@ class LibraryActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.library_title).setText(if (livresSeuls) R.string.livres_title else R.string.library_title)
         findViewById<TextView>(R.id.library_subtitle).setText(if (livresSeuls) R.string.livres_hint else R.string.library_hint)
         findViewById<ImageView>(R.id.library_art).setImageResource(Character.STUDY)
+        // Le Léïlouy Nichmat (01/12) : sur la page de la bibliothèque seulement, le gabarit sert aussi aux sous-pages.
+        findViewById<View>(R.id.dedicace_bibliotheque).visibility = View.VISIBLE
         findViewById<RecyclerView>(R.id.library_list).apply {
             layoutManager = LinearLayoutManager(this@LibraryActivity)
             adapter = Adapter()

@@ -292,6 +292,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical" />
+
+                <!-- Dédicace (01/12). -->
+                <TextView
+                    android:id="@+id/dedicace_accueil"
+                    style="@style/DedicaceBandeau"
+                    android:layout_marginHorizontal="0dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/dedicace_accueil" />
             </LinearLayout>
         </ScrollView>
 

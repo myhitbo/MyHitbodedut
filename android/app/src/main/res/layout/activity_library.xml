@@ -55,6 +55,14 @@
         </FrameLayout>
     </LinearLayout>
 
+    <!-- Léïlouy Nichmat (01/12) : montré par LibraryActivity seulement, pas par les sous-pages. -->
+    <TextView
+        android:id="@+id/dedicace_bibliotheque"
+        style="@style/DedicaceBandeau"
+        android:layout_marginBottom="4dp"
+        android:text="@string/dedicace_leilouy_nichmat"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/library_list"
         android:layout_width="match_parent"

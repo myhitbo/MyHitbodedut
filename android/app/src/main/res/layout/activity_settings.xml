@@ -639,6 +639,12 @@
                 android:text="@string/reset_action" />
         </LinearLayout>
 
+        <!-- Dédicace (01/12). -->
+        <TextView
+            style="@style/DedicaceBandeau"
+            android:layout_marginTop="20dp"
+            android:text="@string/dedicace_philippe" />
+
         <TextView
             android:id="@+id/app_version"
             android:layout_width="match_parent"

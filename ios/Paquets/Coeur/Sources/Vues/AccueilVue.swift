@@ -115,6 +115,7 @@ public struct AccueilVue: View {
                         VStack(alignment: .leading, spacing: 0) {
                             tete
                             suite
+                            BandeauDedicace("dedicace_accueil").padding(.top, 14)
                         }
                         .accessibilityElement(children: .contain)
                     }
@@ -123,6 +124,7 @@ public struct AccueilVue: View {
                         tete
                         anneaux
                         suite
+                        BandeauDedicace("dedicace_accueil").padding(.top, 14)
                     }
                 }
             }

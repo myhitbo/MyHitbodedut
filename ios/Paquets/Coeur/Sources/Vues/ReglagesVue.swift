@@ -57,6 +57,7 @@ public struct ReglagesVue: View {
                         carteDonnees
                         carteReinitialisation
                     }
+                    BandeauDedicace("dedicace_philippe")
                     Text(modele.texteVersion, traducteur: traducteur)
                         .font(.caption)
                         .foregroundStyle(Teinte(.muted))
