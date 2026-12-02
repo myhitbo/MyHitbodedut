@@ -1,0 +1,63 @@
+paquets installes : ['com.myhitbodedut.debug']
+paquet : com.myhitbodedut.debug
+ecran : 1080 2400
+adb root : 
+root : True
+debogable : True
+  preferences : <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <int name="onboarded_version" value="2" />     <string name="langue_app">fr</string>     <string name="version_app">classique</string> </map> 
+  langue : Locales for com.myhitbodedut.debug for user 0 are [fr]
+
+=== 36 defilement automatique ===
+  preferences : <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <int name="onboarded_version" value="2" />     <boolean name="in_israel" value="false" />     <set name="paliers_vus" />     <set name="trophees_vus" />     <string name="levana_rappel_soir">PREMIER</string>     <string name="bilan_vu">2026-11-22</string>     <string name="version_app">classique</string>     <boolean name="lecture_sombre" value="false" />     <boolean name="lecture_masquee" value="false" />     <float name="lecture_echelle" value="1.0" />     <int name="lecture_defilement_vitesse" value="3" />     <string name=
+  langue : Locales for com.myhitbodedut.debug for user 0 are [fr]
+  densite : 2.625
+  toucher desc='Réglages de lecture' -> (540,2247)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36a-siddour-barre.png (378198 octets)
+  commande : {'moins': (372, 2226), 'plus': (603, 2226), 'arret': (730, 2226)}
+  defilement lance (800,2226)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36b-siddour-commande-vitesse-3.png (382322 octets)
+  vitesse siddour, vitesse 3 : 30.9 px/s mesures, 30.9 attendus (0% d'ecart)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36c-siddour-vitesse-10.png (436890 octets)
+  vitesse siddour, vitesse 10 : 310.8 px/s mesures, 325.4 attendus (4% d'ecart)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36d-siddour-vitesse-1.png (443493 octets)
+  vitesse siddour, vitesse 1 (douze fois moins) : 15.7 px/s mesures, 15.8 attendus (0% d'ecart)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36e-siddour-arrete.png (359311 octets)
+  vitesse gardee : 1
+  toucher desc='Réglages de lecture' -> (540,2089)
+  defilement lance (753,2068)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36f-tehilim-vitesse-1-gardee.png (352243 octets)
+  vitesse Tehilim, vitesse 1 gardee : 15.8 px/s mesures, 15.8 attendus (0% d'ecart)
+  volet ouvert 8.9 s : le texte a monte de 162 px (275 sans attente)
+  vitesse Tehilim, reprise apres le volet : 31.3 px/s mesures, 30.9 attendus (2% d'ecart)
+  vitesse Tehilim, reprise apres un glisse vers le bas : 30.8 px/s mesures, 30.9 attendus (0% d'ecart)
+  vitesse Tehilim, reprise apres un glisse vers le haut : 31.3 px/s mesures, 30.9 attendus (2% d'ecart)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36g-tehilim-reprise-apres-glisse.png (375160 octets)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36g2-tehilim-arrete-au-toucher.png (308023 octets)
+  toucher desc='Réglages de lecture' -> (540,2089)
+  defilement lance (753,2068)
+  ecart incertain : 0/468 lignes pour None px
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36h-tehilim-fin-du-texte.png (295913 octets)
+  preferences : <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="in_israel" value="false" />     <string name="version_app">classique</string>     <string name="langue_app">fr</string>     <string name="lecture_barre_bord">bas</string>     <int name="onboarded_version" value="2" />     <set name="paliers_vus" />     <set name="trophees_vus" />     <boolean name="lecture_sombre" value="false" />     <string name="levana_rappel_soir">PREMIER</string>     <float name="lecture_echelle" value="1.0" />     <string name="bilan_vu">2026-11-22</string>     <float name="lecture_barre_pl
+  toucher desc='Lire la suite' -> (540,940)
+  toucher desc='Lire la suite' -> (540,2187)
+  fenetre Window{d2869db u0 com.myhitbodedut.debug/com.myhitbodedut.HilloulotActivity}: | fl= LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+  toucher desc='Réglages de lecture' -> (540,2247)
+  carte a toucher : (84, 858, 996, 1023) | ecran allume avant : False
+  defilement lance (666,2226)
+  fenetre Window{d2869db u0 com.myhitbodedut.debug/com.myhitbodedut.HilloulotActivity}: | fl= KEEP_SCREEN_ON LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36i-hilloulot-defile.png (305913 octets)
+  toucher de la carte a y=866
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36j-hilloulot-arrete-sur-une-carte.png (218034 octets)
+  fenetre Window{d2869db u0 com.myhitbodedut.debug/com.myhitbodedut.HilloulotActivity}: | fl= LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+  ecran allume apres l'arret : False
+  preferences : <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="in_israel" value="false" />     <string name="version_app">classique</string>     <string name="langue_app">fr</string>     <string name="lecture_barre_bord">bas</string>     <int name="onboarded_version" value="2" />     <set name="paliers_vus" />     <set name="trophees_vus" />     <boolean name="lecture_sombre" value="false" />     <string name="levana_rappel_soir">PREMIER</string>     <string name="bilan_vu">2026-11-22</string>     <float name="lecture_barre_place" value="0.5" />     <boolean name="lecture_ma
+  langue : Locales for com.myhitbodedut.debug for user 0 are [he]
+  toucher desc='הגדרות קריאה' -> (540,2247)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36k-he-barre.png (283700 octets)
+  defilement lance (800,2226)
+  capture /home/runner/work/MyHitbodedut/MyHitbodedut/out/36l-he-commande.png (276494 octets)
+  vitesse hebreu, vitesse 3 a 150 % : 47.5 px/s mesures, 46.3 attendus (3% d'ecart)
+  preferences : <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="in_israel" value="false" />     <string name="version_app">classique</string>     <string name="langue_app">fr</string>     <int name="onboarded_version" value="2" />     <set name="paliers_vus" />     <set name="trophees_vus" />     <boolean name="lecture_sombre" value="false" />     <string name="levana_rappel_soir">PREMIER</string>     <string name="bilan_vu">2026-11-22</string>     <boolean name="lecture_masquee" value="false" />     <float name="lecture_echelle" value="1.0" />     <int name="lecture_defileme
+  langue : Locales for com.myhitbodedut.debug for user 0 are [fr]
+
+captures : ['36a-siddour-barre.png', '36b-siddour-commande-vitesse-3.png', '36c-siddour-vitesse-10.png', '36d-siddour-vitesse-1.png', '36e-siddour-arrete.png', '36f-tehilim-vitesse-1-gardee.png', '36g-tehilim-reprise-apres-glisse.png', '36g2-tehilim-arrete-au-toucher.png', '36h-tehilim-fin-du-texte.png', '36i-hilloulot-defile.png', '36j-hilloulot-arrete-sur-une-carte.png', '36k-he-barre.png', '36l-he-commande.png', 'accessibilite.txt', 'journal.txt']

@@ -1,0 +1,38 @@
+== 36a-siddour-barre
+PETIT 26x48dp TextView  «תפילת שחרית»
+PETIT 411x43dp TextView  «פתיחת אליהו»
+PETIT 411x43dp TextView  «אחר המזמורים של תיקון לאה המנה»
+PETIT 30x48dp TextView  «A−»
+PETIT 30x48dp TextView  «A+»
+PETIT 30x48dp ImageView  «Lecture sur fond noir»
+PETIT 30x48dp TextView  «אב»
+PETIT 30x48dp TextView  «אA»
+PETIT 30x48dp ImageView  «Noussa’h»
+PETIT 30x48dp TextView  «תחנון»
+PETIT 30x48dp ImageView  «Défilement automatique»
+PETIT 30x48dp ImageView  «Masquer le bouton»
+PETIT 30x48dp ImageView  «Replier»
+== 36e-siddour-arrete
+PETIT 26x48dp TextView  «תפילת שחרית»
+PETIT 56x36dp TextView  «Aa»
+== 36g2-tehilim-arrete-au-toucher
+PETIT 379x42dp LinearLayout  «ט״ז בְּחֻקֹּתֶיךָ אֶשְׁתַּעֲשָ»
+PETIT 56x36dp TextView  «Aa»
+== 36h-tehilim-fin-du-texte
+PETIT 56x36dp TextView  «Aa»
+== 36j-hilloulot-arrete-sur-une-carte
+PETIT 326x39dp EditText  «Rechercher un tsadik»
+PETIT 347x5dp LinearLayout  «הרב שלום מרדכי הכהן שבדרון, Li»
+PETIT 56x36dp TextView  «Aa»
+== 36k-he-barre
+PETIT 26x48dp TextView  «תפילת שחרית»
+PETIT 30x48dp TextView  «A−»
+PETIT 30x48dp TextView  «A+»
+PETIT 30x48dp ImageView  «קריאה על רקע שחור»
+PETIT 30x48dp TextView  «אב»
+PETIT 30x48dp TextView  «אA»
+PETIT 30x48dp ImageView  «נוסח»
+PETIT 30x48dp TextView  «תחנון»
+PETIT 30x48dp ImageView  «גלילה אוטומטית»
+PETIT 30x48dp ImageView  «הסתרת הכפתור»
+PETIT 30x48dp ImageView  «קיפול»
