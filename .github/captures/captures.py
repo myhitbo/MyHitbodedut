@@ -1491,7 +1491,10 @@ def main():
             d = montee(avant, apres, int(H * 0.35))
             attendu = vitesse_attendue(3) * (apres[0] - avant[0])
             log(f"  volet ouvert {apres[0] - avant[0]:.1f} s : le texte a monte de {d} px ({attendu:.0f} sans attente)")
-            if d is None or d > attendu * 0.5:
+            # Le volet n'est devant que quatre secondes ; le reste (captures brutes, commandes) defile
+            # normalement, et prenait jusqu'a 3,4 s (run 46830747394 : 121 px en 7,7 s, 236 sans attente).
+            # Le texte doit avoir attendu au moins la moitie du temps du volet.
+            if d is None or d > attendu - 0.5 * vitesse_attendue(3) * 4.0:
                 faute(f"defilement Tehilim : il a continue derriere le volet ({d} px)")
         comparer_vitesse("Tehilim, reprise apres le volet", vitesse_mesuree(3.0), vitesse_attendue(3))
         # Le doigt fait glisser le texte vers le bas, puis vers le haut (02/12, « en cas de scroll down le
