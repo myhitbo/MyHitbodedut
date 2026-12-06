@@ -65,6 +65,15 @@ jobs:
           xcodebuild -project ios/MyHitbodedut.xcodeproj -scheme MyHitbodedut -configuration Debug \
             -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee app.log | grep -E "error:|warning:|BUILD" || true
           grep -q "BUILD SUCCEEDED" app.log
+      - name: Manifestes de confidentialité (l'app et chaque extension)
+        run: |
+          set -e
+          app=$(find ~/Library/Developer/Xcode/DerivedData -maxdepth 5 -type d -path '*Debug-iphonesimulator/MyHitbodedut.app' | head -1)
+          test -n "$app"
+          for b in "$app" "$app"/PlugIns/*.appex; do
+            test -f "$b/PrivacyInfo.xcprivacy" || { echo "manquant : $b"; exit 1; }
+            plutil -lint "$b/PrivacyInfo.xcprivacy"
+          done
       # La recherche globale se mesure seule (critère : 300 ms, l'index prêt) : au milieu des 1800 autres tests,
       # qui tournent en même temps dans le même processus, chaque retour sur le fil principal attendait son tour
       # (312 à 720 ms au simulateur pour 2,4 ms de recherche sous Linux).

@@ -36,6 +36,8 @@ targets:
     sources:
       - Surveillance
       - App/Services/TempsEcranCommun.swift
+      - path: Confidentialite/Surveillance/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: Coeur
         product: Barriere
@@ -59,7 +61,10 @@ targets:
   Bouclier:
     type: app-extension
     platform: iOS
-    sources: [Bouclier]
+    sources:
+      - Bouclier
+      - path: Confidentialite/Bouclier/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: Coeur
         product: Barriere
@@ -86,6 +91,8 @@ targets:
     sources:
       - BouclierAction
       - App/Services/TempsEcranCommun.swift
+      - path: Confidentialite/BouclierAction/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: Coeur
         product: Barriere

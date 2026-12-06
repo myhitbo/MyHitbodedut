@@ -34,6 +34,9 @@ targetTemplates:
       # Ce que l'app partage avec l'extension des widgets : le dossier du groupe, les attributs de la Live Activity
       # et l'action « Terminer maintenant » (Widgets/Commun, compilé dans les deux cibles).
       - Widgets/Commun
+      # Le manifeste de confidentialité (tâche 30, PORTAGE.md § 7) : un par cible, à la racine du paquet.
+      - path: Confidentialite/App/PrivacyInfo.xcprivacy
+        buildPhase: resources
       # Les ressources exportées par tools/export_contenu (PORTAGE.md § 4.2), en dossiers : le paquet de l'app
       # garde leur arborescence (Contenu/livres/<id>/…, Images/<nom>.webp, Polices/licences/…).
       - path: Ressources/Contenu
@@ -156,6 +159,8 @@ targets:
       - path: Ressources/Images/char_standing_back.webp
         buildPhase: resources
       - path: Ressources/Images/char_f_standing_back.webp
+        buildPhase: resources
+      - path: Confidentialite/Widgets/PrivacyInfo.xcprivacy
         buildPhase: resources
     dependencies:
       - package: Coeur

@@ -428,6 +428,7 @@ Les critères se vérifient par des tests d'interface sur simulateur et par les 
 - **Livrable** : la fiche (textes, captures engendrées), `PrivacyInfo.xcprivacy` pour l'app et chaque extension, l'écran « Sources et licences » rempli depuis le manifeste, la note à l'examinateur, la voie `release`.
 - **Critère de fin** : la construction complète est acceptée en TestFlight externe ; le dossier des écrits du § 6 est complet ; la soumission est prête, et ne part que sur votre accord.
 - **Où** : macOS.
+- **Fait (06/12, sans compte ni Mac)** : `PrivacyInfo.xcprivacy` pour l'app et chacune des quatre extensions (`ios/Confidentialite/`, ce qui est déclaré et pourquoi dans son LISEZMOI), vérifié dans chaque paquet par `ios-app.yml`. Reste le rapport de confidentialité d'Xcode sur une archive signée.
 
 ---
 
