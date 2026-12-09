@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+  Page de téléchargement (09/12) : l'adresse à partager sur WhatsApp et ailleurs.
+  Google Play ne donne à WhatsApp que son nom de domaine, sans titre ni icône ;
+  cette page porte les balises d'aperçu (og:*) avec l'icône de l'application,
+  puis renvoie vers la fiche Play. Page statique, sans script ni ressource
+  extérieure, copiée telle quelle dans le site par build.mjs.
+  Sortie sur iPhone : décommenter le bouton App Store et retirer « Bientôt sur iPhone ».
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MyHitbodedut – Télécharger l'application</title>
+  <meta name="description" content="Un moment seul avec Hachem, chaque jour. Application gratuite, sans pub, sans compte. התבודדות יומית.">
+
+  <!-- Aperçu des liens (WhatsApp, Telegram, Facebook…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyHitbodedut">
+  <meta property="og:title" content="MyHitbodedut – Ta hitbodedout chaque jour">
+  <meta property="og:description" content="Minuteur, siddour, zmanim, Tikoun HaKlali… Gratuite, sans pub, sans compte. התבודדות יומית.">
+  <meta property="og:url" content="https://myhitbodedut.pages.dev/telecharger/">
+  <meta property="og:image" content="https://myhitbodedut.pages.dev/icones/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Logo de MyHitbodedut">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#F4F7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101A16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/icones/apple-touch-icon-m-vert.png">
+  <link rel="apple-touch-icon" href="/icones/apple-touch-icon-m-vert.png">
+
+  <style>
+    :root {
+      --fond: #F4F7F2;
+      --carte: #FFFFFF;
+      --texte: #14231C;
+      --doux: #4B5E54;
+      --vert: #2F6B4F;
+      --vert-fonce: #24543E;
+      --sur-vert: #FFFFFF;
+      --bord: #DCE5DE;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fond: #101A16;
+        --carte: #18251F;
+        --texte: #E8EFEA;
+        --doux: #A9B8AF;
+        --vert: #5FA883;
+        --vert-fonce: #74BB96;
+        --sur-vert: #0C1511;
+        --bord: #26362E;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
+      background: var(--fond);
+      color: var(--texte);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Hebrew", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.14);
+      display: block;
+      margin: 0 auto 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .accroche {
+      margin: 0;
+      font-size: 18px;
+      color: var(--doux);
+    }
+    .he {
+      margin: 4px 0 0;
+      font-size: 18px;
+      color: var(--doux);
+      font-family: "Noto Serif Hebrew", "Times New Roman", serif;
+    }
+    ul {
+      list-style: none;
+      margin: 28px 0;
+      padding: 18px 20px;
+      background: var(--carte);
+      border: 1px solid var(--bord);
+      border-radius: 18px;
+      text-align: start;
+    }
+    li {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      padding: 7px 0;
+      font-size: 16px;
+    }
+    li + li { border-top: 1px solid var(--bord); }
+    li span[aria-hidden] { flex: none; width: 22px; text-align: center; }
+    .bouton {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--vert);
+      color: var(--sur-vert);
+      font-size: 18px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .bouton:hover { background: var(--vert-fonce); }
+    .bouton:active { transform: scale(0.98); }
+    .bouton:focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
+    .bouton small {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+    .bientot {
+      margin: 12px 0 0;
+      padding: 13px 20px;
+      border: 1px dashed var(--bord);
+      border-radius: 14px;
+      color: var(--doux);
+      font-size: 16px;
+    }
+    .promesse {
+      margin: 24px 0 0;
+      font-size: 14px;
+      color: var(--doux);
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--doux);
+    }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/icones/icon-512.png" alt="Logo de MyHitbodedut" width="112" height="112">
+
+    <h1>MyHitbodedut</h1>
+    <p class="accroche">Un moment seul avec Hachem, chaque jour.</p>
+    <p class="he" lang="he" dir="rtl">רגע לבד עם ה׳, כל יום.</p>
+
+    <ul>
+      <li><span aria-hidden="true">⏱</span>Un minuteur de 5 min à 1 h 30, avec un niggoun</li>
+      <li><span aria-hidden="true">📖</span>Le siddour en Edot HaMizrah, Sefarad et Ashkenaz</li>
+      <li><span aria-hidden="true">🕰</span>Les zmanim de ta ville et une boussole vers Jérusalem</li>
+      <li><span aria-hidden="true">📚</span>Tikoun HaKlali, Tehilim, Likouté Tefilot, Likouté Moharan</li>
+      <li><span aria-hidden="true">✍️</span>Un journal personnel, rien que pour toi</li>
+    </ul>
+
+    <a class="bouton" href="https://play.google.com/store/apps/details?id=com.myhitbodedut">
+      Télécharger sur Google Play
+      <small>Android · Gratuit</small>
+    </a>
+
+    <!-- Le jour de la sortie sur iPhone, remplacer ce bloc par un second bouton :
+    <a class="bouton" style="margin-top:12px" href="LIEN_APP_STORE">
+      Télécharger sur l'App Store
+      <small>iPhone · Gratuit</small>
+    </a>
+    -->
+    <p class="bientot">📱 Bientôt sur iPhone</p>
+
+    <p class="promesse">Sans compte · Sans publicité · Tes notes restent sur ton téléphone</p>
+
+    <footer>
+      Hachiveinou Letoratekha ·
+      <a href="/confidentialite.html">Confidentialité</a>
+    </footer>
+  </main>
+</body>
+</html>
