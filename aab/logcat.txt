@@ -1,0 +1,136 @@
+--------- beginning of main
+12-13 13:27:36.463 I/DialerTaskExecutor( 1602): com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@d8cf8f6 [CONTEXT enable_persistent_logger=true ]
+12-13 13:27:36.466 I/DialerLogcatLoggingBindings( 1602): com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-13 13:27:36.468 I/DialerPreOMigrationHandler( 1602): com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-13 13:27:36.474 I/DialerOmtpVvmCarrierConfigHelper( 1602): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-13 13:27:36.474 I/DialerVoicemailStatus( 1602): com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-13 13:27:36.477 I/DialerVoicemailStatusDataServiceImpl( 1602): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-13 13:27:36.487 I/DialerRestVoicemailEnabledFn( 1602): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-13 13:27:36.487 I/DialerCvvmEnabledFn( 1602): com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-13 13:27:36.495 W/Settings( 1602): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-13 13:27:36.496 I/DialerVoicemailStatusDataServiceImpl( 1602): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-13 13:27:36.496 I/DialerActivationTask( 1602): com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-13 13:27:36.497 I/DialerActivationTask( 1602): com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-13 13:27:36.497 I/DialerOmtpVvmCarrierConfigHelper( 1602): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-13 13:27:36.498 I/DialerVoicemailStatus( 1602): com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-13 13:27:36.498 I/DialerVoicemailStatusDataServiceImpl( 1602): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-13 13:27:36.507 W/Settings( 1602): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-13 13:27:36.507 I/DialerVoicemailStatusDataServiceImpl( 1602): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-13 13:27:36.511 I/DialerActivationTask( 1602): com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-13 13:27:36.514 D/SmsNumberUtils( 1128): enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-13 13:27:36.514 D/SmsNumberUtils( 1128): destAddr is not formatted.
+12-13 13:27:36.514 D/SmsNumberUtils( 1128): leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+--------- beginning of system
+12-13 13:27:36.521 D/OomAdjuster(  516): Not killing cached processes
+12-13 13:27:36.523 I/DialerLogcatLoggingBindings( 1602): com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-13 13:27:36.530 I/DialerStatusSmsFetcher( 1602): com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-13 13:27:36.542 D/AndroidRuntime( 7988): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 13:27:36.545 I/AndroidRuntime( 7988): Using default boot image
+12-13 13:27:36.545 I/AndroidRuntime( 7988): Leaving lock profiling enabled
+12-13 13:27:36.547 I/app_process( 7988): Core platform API reporting enabled, enforcing=false
+12-13 13:27:36.547 I/app_process( 7988): Using CollectorTypeCC GC.
+12-13 13:27:36.630 D/app_process( 7988): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 13:27:36.630 D/app_process( 7988): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-13 13:27:36.634 W/app_process( 7988): Unexpected CPU variant for x86: x86_64.
+12-13 13:27:36.634 W/app_process( 7988): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-13 13:27:36.636 W/app_process( 7988): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-13 13:27:36.646 D/AndroidRuntime( 7988): Calling main entry com.android.commands.uiautomator.Launcher
+12-13 13:27:36.654 V/UiAutomation( 7988): Init UiAutomation@7cd539f[id=23, flags=0]
+12-13 13:27:36.655 I/AiAiEcho( 1816): Settings cha with uri: content://settings/secure/accessibility_enabled
+12-13 13:27:36.657 I/AiAiEcho( 1816): Predicting[0]: 
+12-13 13:27:36.657 I/AiAiEcho( 1816): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 13:27:36.658 I/AiAiEcho( 1816): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-13 13:27:36.695 D/BatterySaverPolicy(  516): accessibility changed to true, updating policy.
+12-13 13:27:36.698 I/AiAiEcho( 1816): Settings cha with uri: content://settings/secure/accessibility_enabled
+12-13 13:27:36.699 V/SafetyCenterAccessibilityListener( 5216): accessibility event occurred, safety center feature not enabled.
+12-13 13:27:36.701 I/AiAiEcho( 1816): Predicting[0]: 
+12-13 13:27:36.701 I/AiAiEcho( 1816): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 13:27:36.702 I/AiAiEcho( 1816): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-13 13:27:36.703 I/A       ( 1979): NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-13 13:27:36.703 I/A       ( 1979): Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-13 13:27:36.712 I/A       ( 1842): Unsubscribed to apa or classic variant change.
+12-13 13:27:36.713 I/A       ( 1842): APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 13:27:36.713 I/A       ( 1842): [Memory] eligibility: StashEligibility{4}
+12-13 13:27:36.840 D/FallbackHome( 1317): User unlocked but no home; let's hope someone enables one soon?
+12-13 13:27:37.342 D/FallbackHome( 1317): User unlocked but no home; let's hope someone enables one soon?
+12-13 13:27:37.702 W/AccessibilityNodeInfoDumper( 7988): Fetch time: 2ms
+12-13 13:27:37.709 I/AiAiEcho( 1816): Settings cha with uri: content://settings/secure/accessibility_enabled
+12-13 13:27:37.709 D/AndroidRuntime( 7988): Shutting down VM
+12-13 13:27:37.713 D/BatterySaverPolicy(  516): accessibility changed to false, updating policy.
+12-13 13:27:37.713 I/AiAiEcho( 1816): Predicting[0]: 
+12-13 13:27:37.713 I/AiAiEcho( 1816): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 13:27:37.713 I/AiAiEcho( 1816): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-13 13:27:37.716 I/A       ( 1979): NGA enabled in interactor.
+12-13 13:27:37.716 I/A       ( 1979): Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-13 13:27:37.719 I/A       ( 1842): Initializing all components
+12-13 13:27:37.719 I/A       ( 1842): APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-13 13:27:37.719 I/A       ( 1842): [Memory] eligibility: StashEligibility{6}
+12-13 13:27:37.719 I/A       ( 1842): onIsEnabledChanged, isEnabled: false
+12-13 13:27:37.719 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.719 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 I/A       ( 1842): onOpaVisibilityChanged: false
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 I/A       ( 1842): Setting session to type: NO_SESSION
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 I/A       ( 1842): setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.720 W/A       ( 1842): Disposing empty manager. Did you forgot to subscribe observables?
+12-13 13:27:37.721 I/A       ( 1842): onDisabled. Registered: false
+12-13 13:27:37.724 I/A       ( 1842): State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-13 13:27:37.724 V/NgaMessageHandler(  876): Contents of NGA Bundle:
+12-13 13:27:37.724 V/NgaMessageHandler(  876):    action: gesture_nav_bar_visible
+12-13 13:27:37.724 V/NgaMessageHandler(  876):    visible: true
+12-13 13:27:37.725 I/A       ( 1842): Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-13 13:27:37.731 W/TransactionTracing(  391): Could not find layer handle 0x71d9471e2510
+12-13 13:27:37.734 I/A       ( 1842): onActiveStateChangeEvent: IDLE => IDLE
+12-13 13:27:37.734 I/A       ( 1842): #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-13 13:27:37.739 I/NgaEntryPointEventSendr( 1842): setupConnection
+12-13 13:27:37.743 I/NgaEntryPointEventSendr( 1842): State changed: Disconnected => Connecting
+12-13 13:27:37.744 I/A       ( 1842): stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-13 13:27:37.744 I/A       ( 1842): on opa visibility changed false
+12-13 13:27:37.744 I/A       ( 1842): on opa visibility changed false
+12-13 13:27:37.746 I/A       ( 1842): Initialize
+12-13 13:27:37.747 I/A       ( 1979): Creating pss binder().
+12-13 13:27:37.748 I/NgaEntryPointEventSendr( 1842): onServiceConnected
+12-13 13:27:37.749 I/A       ( 1979): Calling beginBinderSession().
+12-13 13:27:37.749 I/A       ( 1979): beginBinderSession(): calling binder
+12-13 13:27:37.750 I/NgaEntryPointEventSendr( 1842): State changed: Connecting => Ready
+12-13 13:27:37.752 I/A       ( 1842): Successfully initialized all components
+12-13 13:27:37.758 W/ActivityManager(  516): Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-13 13:27:37.790 W/A       ( 1979): UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-13 13:27:37.790 I/NgaEntryPointEventSendr( 1842): State changed: Ready => Disconnected (onOpaDisconnected)
+12-13 13:27:37.791 W/A       ( 1979): UiCallbackStub-onGenericEvent[ServiceEvent = 241] task was not run. Callback from Service received after client was disposed.
+12-13 13:27:37.793 W/A       ( 1979): UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-13 13:27:37.794 I/PBSessionCacheImpl( 1979): Deleted sessionId[8705531213783795] from persistence.
+12-13 13:27:37.795 W/SearchServiceCore( 1979): Abort, client detached.
+12-13 13:27:37.795 W/SearchServiceCore( 1979): Abort, client detached.
+12-13 13:27:37.795 W/SearchServiceCore( 1979): Abort, client detached.
+12-13 13:27:37.795 W/SearchServiceCore( 1979): Abort, client detached.
+12-13 13:27:37.795 W/SearchServiceCore( 1979): Abort, client detached.
+12-13 13:27:37.842 D/FallbackHome( 1317): User unlocked but no home; let's hope someone enables one soon?
+12-13 13:27:38.189 D/EGL_emulation( 6499): app_time_stats: avg=652.88ms min=28.59ms max=968.95ms count=3
+12-13 13:27:38.343 D/FallbackHome( 1317): User unlocked but no home; let's hope someone enables one soon?
