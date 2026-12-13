@@ -1,0 +1,49 @@
+== apk-musique
+MUET Switch music_switch (854, 477, 991, 603)
+MUET Switch music_shuffle (854, 890, 991, 1016)
+PETIT 344x40dp LinearLayout music_ambiance «Ambiance Silence»
+MUET RadioButton track_radio (74, 1465, 200, 1591)
+MUET RadioButton track_radio (74, 1654, 200, 1780)
+MUET RadioButton track_radio (74, 1843, 200, 1969)
+PETIT 379x44dp LinearLayout  «Afilou (Even) — Noam Shpayer L»
+PETIT 48x36dp RadioButton track_radio «»
+MUET RadioButton track_radio (74, 2032, 200, 2127)
+PETIT 48x36dp ImageButton track_rename «Renommer»
+PETIT 48x36dp ImageButton track_play «Écouter»
+== apk-essai-0
+MUET Switch music_switch (854, 477, 991, 603)
+MUET Switch music_shuffle (854, 890, 991, 1016)
+PETIT 344x40dp LinearLayout music_ambiance «Ambiance Silence»
+MUET RadioButton track_radio (74, 1465, 200, 1591)
+MUET RadioButton track_radio (74, 1654, 200, 1780)
+MUET RadioButton track_radio (74, 1843, 200, 1969)
+PETIT 379x44dp LinearLayout  «Afilou (Even) — Noam Shpayer L»
+PETIT 48x36dp RadioButton track_radio «»
+MUET RadioButton track_radio (74, 2032, 200, 2127)
+PETIT 48x36dp ImageButton track_rename «Renommer»
+PETIT 48x36dp ImageButton track_play «Écouter»
+== apk-essai-1
+MUET Switch music_switch (854, 477, 991, 603)
+MUET Switch music_shuffle (854, 890, 991, 1016)
+PETIT 344x40dp LinearLayout music_ambiance «Ambiance Silence»
+MUET RadioButton track_radio (74, 1465, 200, 1591)
+MUET RadioButton track_radio (74, 1654, 200, 1780)
+MUET RadioButton track_radio (74, 1843, 200, 1969)
+PETIT 379x44dp LinearLayout  «Afilou (Even) — Noam Shpayer L»
+PETIT 48x36dp RadioButton track_radio «»
+MUET RadioButton track_radio (74, 2032, 200, 2127)
+PETIT 48x36dp ImageButton track_rename «Renommer»
+PETIT 48x36dp ImageButton track_play «Écouter»
+== apk-essai-2
+MUET Switch music_switch (854, 477, 991, 603)
+MUET Switch music_shuffle (854, 890, 991, 1016)
+PETIT 344x40dp LinearLayout music_ambiance «Ambiance Silence»
+MUET RadioButton track_radio (74, 1465, 200, 1591)
+MUET RadioButton track_radio (74, 1654, 200, 1780)
+MUET RadioButton track_radio (74, 1843, 200, 1969)
+PETIT 379x44dp LinearLayout  «Afilou (Even) — Noam Shpayer L»
+PETIT 48x36dp RadioButton track_radio «»
+MUET RadioButton track_radio (74, 2032, 200, 2127)
+PETIT 48x36dp ImageButton track_rename «Renommer»
+PETIT 48x36dp ImageButton track_play «Écouter»
+== apk-seance

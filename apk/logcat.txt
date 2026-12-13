@@ -1,0 +1,83 @@
+--------- beginning of main
+12-13 11:56:17.835 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:17.836 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:17.920 D/AndroidRuntime( 9081): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-13 11:56:17.924 I/AndroidRuntime( 9081): Using default boot image
+12-13 11:56:17.924 I/AndroidRuntime( 9081): Leaving lock profiling enabled
+12-13 11:56:17.926 I/app_process( 9081): Core platform API reporting enabled, enforcing=false
+12-13 11:56:17.926 I/app_process( 9081): Using CollectorTypeCC GC.
+12-13 11:56:18.003 D/nativeloader( 9081): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 11:56:18.011 D/app_process( 9081): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 11:56:18.011 D/app_process( 9081): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 11:56:18.016 W/app_process( 9081): Unexpected CPU variant for x86: x86_64.
+12-13 11:56:18.016 W/app_process( 9081): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-13 11:56:18.017 W/app_process( 9081): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-13 11:56:18.018 W/app_process( 9081): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-13 11:56:18.032 D/AndroidRuntime( 9081): Calling main entry com.android.commands.uiautomator.Launcher
+12-13 11:56:18.034 D/UiAutomationConnection( 9081): Created on user UserHandle{0}
+12-13 11:56:18.034 I/UiAutomation( 9081): Initialized for user 0 on display 0
+12-13 11:56:18.034 W/UiAutomation( 9081): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+--------- beginning of system
+12-13 11:56:18.036 D/AccessibilityManagerService(  548): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 11:56:18.036 I/UiAutomationManager(  548): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 11:56:18.038 W/WindowMagnificationMgr(  548): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 11:56:18.039 I/AiAiEcho( 1765): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 11:56:18.039 I/AiAiEcho( 1765): Predicting[0]: 
+12-13 11:56:18.039 I/AiAiEcho( 1765): EchoTargets: 
+12-13 11:56:18.039 I/AiAiEcho( 1765): Filtered by AiAi flag check: 
+12-13 11:56:18.039 I/AiAiEcho( 1765): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 11:56:18.040 I/AiAiEcho( 1765): Predicting[0]: 
+12-13 11:56:18.040 I/AiAiEcho( 1765): EchoTargets: 
+12-13 11:56:18.040 I/AiAiEcho( 1765): Filtered by AiAi flag check: 
+12-13 11:56:18.040 I/AiAiEcho( 1765): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 11:56:18.040 I/AiAiEcho( 1765): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-13 11:56:18.040 I/AiAiEcho( 1765): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 11:56:18.041 D/BatterySaverPolicy(  548): accessibility changed to true, updating policy.
+12-13 11:56:18.042 V/UiAutomation( 9081): Init UiAutomation@1b69660[id=46, displayId=0, flags=0]
+12-13 11:56:18.043 W/WindowMagnificationMgr(  548): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 11:56:18.043 I/AiAiEcho( 1765): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 11:56:18.043 I/AiAiEcho( 1765): Predicting[0]: 
+12-13 11:56:18.043 I/AiAiEcho( 1765): EchoTargets: 
+12-13 11:56:18.043 I/AiAiEcho( 1765): Filtered by AiAi flag check: 
+12-13 11:56:18.043 I/AiAiEcho( 1765): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 11:56:18.044 I/AiAiEcho( 1765): Predicting[0]: 
+12-13 11:56:18.044 I/AiAiEcho( 1765): EchoTargets: 
+12-13 11:56:18.044 I/AiAiEcho( 1765): Filtered by AiAi flag check: 
+12-13 11:56:18.044 I/AiAiEcho( 1765): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 11:56:18.044 I/AiAiEcho( 1765): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-13 11:56:18.044 I/AiAiEcho( 1765): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 11:56:18.049 W/PageIndicator( 3897): Total number of pages invalid: 0. Assuming 1 page.
+12-13 11:56:18.050 D/SsMediaDataProvider( 3897): Forwarding Smartspace updates []
+12-13 11:56:18.051 D/SsMediaDataProvider( 3897): Forwarding Smartspace updates []
+12-13 11:56:18.051 W/PageIndicator( 3897): Total number of pages invalid: 0. Assuming 1 page.
+12-13 11:56:18.320 D/OomAdjuster(  548): Not killing cached processes
+12-13 11:56:18.336 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:18.337 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:18.352 D/ActivityManager(  548): sync unfroze 6209 com.google.android.gms for 6
+12-13 11:56:18.640 D/EGL_emulation( 8257): app_time_stats: avg=646.21ms min=34.83ms max=962.70ms count=3
+12-13 11:56:18.732 D/AudioFlinger(  423): mixer(0x76a7a7b92930) throttle end: throttle time(5)
+12-13 11:56:18.837 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:18.838 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:19.049 W/AccessibilityNodeInfoDumper( 9081): Fetch time: 2ms
+12-13 11:56:19.050 W/WindowMagnificationMgr(  548): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-13 11:56:19.050 D/AccessibilityManagerService(  548): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 11:56:19.050 I/AiAiEcho( 1765): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-13 11:56:19.050 I/AiAiEcho( 1765): Predicting[0]: 
+12-13 11:56:19.051 D/AndroidRuntime( 9081): Shutting down VM
+12-13 11:56:19.052 I/AiAiEcho( 1765): EchoTargets: 
+12-13 11:56:19.052 I/AiAiEcho( 1765): Filtered by AiAi flag check: 
+12-13 11:56:19.052 I/AiAiEcho( 1765): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 11:56:19.053 I/AiAiEcho( 1765): Predicting[0]: 
+12-13 11:56:19.053 I/AiAiEcho( 1765): EchoTargets: 
+12-13 11:56:19.053 I/AiAiEcho( 1765): Filtered by AiAi flag check: 
+12-13 11:56:19.053 D/BatterySaverPolicy(  548): accessibility changed to false, updating policy.
+12-13 11:56:19.053 I/AiAiEcho( 1765): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-13 11:56:19.053 I/AiAiEcho( 1765): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-13 11:56:19.055 I/AiAiEcho( 1765): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-13 11:56:19.065 D/SsMediaDataProvider( 3897): Forwarding Smartspace updates []
+12-13 11:56:19.066 W/PageIndicator( 3897): Total number of pages invalid: 0. Assuming 1 page.
+12-13 11:56:19.339 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:19.339 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:19.642 D/EGL_emulation( 8257): app_time_stats: avg=497.57ms min=34.24ms max=960.90ms count=2
+12-13 11:56:19.840 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
+12-13 11:56:19.840 D/FallbackHome( 1136): User unlocked but no home; let's hope someone enables one soon?
