@@ -1,0 +1,85 @@
+# Diagnostic de la musique dans la version Play (13/12) : le proprietaire n'entend aucun morceau
+# dans l'application installee depuis Google Play. La recette (qa-android.yml) installe un APK ;
+# ici, l'AAB passe par bundletool, comme Play le fait, puis l'APK, pour comparer.
+# Part quand une poussee sur une branche claude/** modifie ce fichier ou musique.py.
+name: Musique version Play (diagnostic)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/musique-play.yml', '.github/captures/musique.py']
+
+permissions:
+  contents: read
+
+jobs:
+  musique:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 36]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift /usr/local/share/powershell
+          df -h /
+
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5
+
+      - name: Ensure Android platform 36
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" || true
+
+      # La construction Play, signée par la clé de développement. Aucun secret n'est lu ici.
+      - name: Build the Play bundle and APK
+        working-directory: android
+        run: |
+          ./gradlew --no-daemon -Pplay=true :app:bundleFullRelease :app:assembleFullRelease
+          ls -la app/build/outputs/bundle/fullRelease/ app/build/outputs/apk/full/release/
+          curl -sSLo "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Music on API ${{ matrix.api }}
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6144M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none -camera-front none
+          script: bash .github/captures/musique.sh
+
+      - name: Publish the results to a branch
+        if: always()
+        env:
+          JETON: ${{ secrets.GITHUB_TOKEN }}
+          API: ${{ matrix.api }}
+        run: |
+          ls out/* >/dev/null 2>&1 || exit 0
+          rm -rf /tmp/pub && mkdir -p /tmp/pub && cp -r out/* /tmp/pub/
+          cd /tmp/pub
+          git init -q && git checkout -q -b pub
+          git add .
+          git -c user.name="captures" -c user.email="actions@github.com" commit -q -m "Musique API $API ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${JETON}@github.com/${GITHUB_REPOSITORY}.git" "pub:claude/qa-musique-api$API"
