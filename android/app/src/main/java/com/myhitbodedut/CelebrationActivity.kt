@@ -430,7 +430,7 @@ class CelebrationActivity : AppCompatActivity() {
         val texte = listOfNotNull(
             getString(R.string.partage_texte, resources.getQuantityString(R.plurals.partage_minutes, minutes, minutes)),
             if (serie >= 2) getString(R.string.partage_serie, serie) else null,
-            getString(R.string.partage_lien, PartageApp.lien(this)),
+            getString(R.string.partage_lien, PartageApp.LIEN_PLAY),
         ).joinToString("\n")
         val envoi = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texte)
         runCatching { startActivity(Intent.createChooser(envoi, getString(R.string.partage_choix))) }
