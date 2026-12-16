@@ -197,6 +197,7 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Button>(R.id.privacy_policy).setOnClickListener { ouvrirConfidentialite() }
         findViewById<Button>(R.id.licences_button).setOnClickListener { montrerLicences() }
         findViewById<Button>(R.id.dedicace_button).setOnClickListener { Dedicace.ouvrir(this) }
+        findViewById<Button>(R.id.partage_app_button).setOnClickListener { PartageApp.partager(this) }
         findViewById<Button>(R.id.reset_app).setOnClickListener { confirmerReinitialisation() }
     }
 
