@@ -465,7 +465,13 @@ sans lui la copie est sautée, le site reste en ligne). Secrets du dépôt
 `myhitbo/MyHitbodedut` : `CLOUDFLARE_API_TOKEN` (jeton d'API, permission
 *Account → Cloudflare Pages → Edit*) et `CLOUDFLARE_ACCOUNT_ID`. L'adresse est
 la même dans `CelebrationActivity.LIEN_WEB`, `web/src/js/app.js` et
-`ConfidentialiteTest`, qui échoue si l'une dérive. *Si le nom `myhitbodedut`
+`CelebrationModele.lienWeb` côté iOS (ajouté le 17/12 : iOS n'était pas dans
+cette liste, avait gardé l'adresse morte dans ses deux partages et dans le
+lien des règles de confidentialité, et ses propres tests l'épinglaient, donc
+rien ne sonnait). Le `'hizouk` et la confidentialité la reprennent de là, sur
+les deux éditions, au lieu de la recopier. `ConfidentialiteTest` échoue si
+l'une dérive, ou si `hil123.github.io` revient dans un fichier Swift.
+*Si le nom `myhitbodedut`
 est déjà pris sur pages.dev, changer `CLOUDFLARE_PROJET` dans `web.yml` et partout
 ci-dessus.* Les morceaux non autorisés (§ 3.2) ne sont plus dans ce site public
 depuis le 13/11 : il ne livre que ceux de la version Play.
