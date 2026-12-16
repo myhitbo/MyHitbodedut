@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partager l'application (17/12). -->
+<resources>
+    <string name="section_partage_app">שיתוף האפליקציה</string>
+    <string name="section_partage_app_hint">התבודדות עוברת מחבר לחבר. אם האפליקציה עוזרת לכם, העבירו אותה הלאה: הקישור נשלח דרך האפליקציה שתבחרו, ושום דבר לא נשלח בלעדיכם.</string>
+    <string name="partage_app_bouton">שיתוף האפליקציה</string>
+    <string name="partage_app_texte">אני מתבודד עם האפליקציה הזאת. היא חינמית, והיא עוזרת לי להתמיד כל יום.</string>
+</resources>
