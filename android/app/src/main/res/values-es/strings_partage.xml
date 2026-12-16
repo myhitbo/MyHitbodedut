@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partager l'application (17/12). -->
+<resources>
+    <string name="section_partage_app">Compartir la app</string>
+    <string name="section_partage_app_hint">El hitbodedut pasa de amigo a amigo. Si la app te ayuda, pásala: el enlace sale por la app que elijas, y nada se envía sin ti.</string>
+    <string name="partage_app_bouton">Compartir la app</string>
+    <string name="partage_app_texte">Hago mi hitbodedut con esta app. Es gratuita, y me ayuda a mantenerlo cada día.</string>
+</resources>
