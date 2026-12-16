@@ -538,6 +538,20 @@
                 android:orientation="vertical" />
         </LinearLayout>
 
+        <!-- Partager l'application (17/12) : le lien du Play Store, par le choix du telephone. -->
+        <LinearLayout android:id="@+id/card_partage_app" style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="@string/section_partage_app" />
+
+            <TextView style="@style/CardHint" android:text="@string/section_partage_app_hint" />
+
+            <Button
+                android:id="@+id/partage_app_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/partage_app_bouton" />
+        </LinearLayout>
         <!-- Dédicace (04/11) : la demande part à l'équipe, par la messagerie de l'utilisateur. -->
         <LinearLayout android:id="@+id/card_dedicace" style="@style/Card">
 
