@@ -65,10 +65,11 @@ class OnboardingTest {
             assertTrue("$it : la phrase de l'édition légère manque", File("src/light/res/$it/strings.xml").readText().contains("onboarding_private_body"))
         }
         assertTrue("l'accueil doit dire que le numéro de vol part vers adsbdb", completeFr.contains("adsbdb.com"))
-        // Le seul code qui ouvre une connexion est le suivi de vol et la route d'un numéro de vol, en HTTPS.
+        assertTrue("l'accueil doit dire que la météo part vers Open-Meteo", completeFr.contains("Open-Meteo"))
+        // Le seul code qui ouvre une connexion : le suivi de vol, la route d'un numéro de vol et la météo du lieu (18/12), en HTTPS.
         val connexions = File("src/main/java/com/myhitbodedut").listFiles().orEmpty()
             .filter { it.readText().contains("openConnection(") }.map { it.name }.sorted()
-        assertEquals(listOf("RouteVol.kt", "SuiviVol.kt"), connexions)
+        assertEquals(listOf("Meteo.kt", "RouteVol.kt", "SuiviVol.kt"), connexions)
     }
 
     /** Sans son entree au manifeste, l'ecran ne s'ouvrirait pas. */

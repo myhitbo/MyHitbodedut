@@ -64,7 +64,7 @@ class ConfidentialiteTest {
     /** TWEBCONF-10/18 : la date des règles est la même dans les trois langues ; à changer avec le texte. */
     @Test
     fun `la date des regles est la meme dans les trois langues`() {
-        val dateRegles = mapOf("fr" to "Mise à jour : 16 novembre 2026", "en" to "Last updated: 16 November 2026", "he" to "עודכן: 16 בנובמבר 2026")
+        val dateRegles = mapOf("fr" to "Mise à jour : 18 décembre 2026", "en" to "Last updated: 18 December 2026", "he" to "עודכן: 18 בדצמבר 2026")
         dateRegles.forEach { (langue, date) ->
             val datee = Regex("""<p class="date">([^.]*)\.""").find(section(langue))?.groupValues?.get(1)
             assertTrue("$langue : date « $date » attendue, trouvé « $datee »", datee == date)

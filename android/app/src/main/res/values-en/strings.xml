@@ -215,7 +215,7 @@
     <string name="onboarding_practice">Just talk</string>
     <string name="onboarding_practice_body">Hitbodedut means withdrawing alone for a while each day and speaking to Hashem in your own language, as you would to someone. No formula to recite, no level to reach.</string>
     <string name="onboarding_private">Your writing stays here</string>
-    <string name="onboarding_private_body">The app only connects to the Internet when you ask it to: live flight tracking asks OpenSky Network for the aircraft in an approximate area, without sending the flight’s callsign; looking up a flight number sends only that number to adsbdb.com. What you write stays on this phone, and only you can take it out, through the export.</string>
+    <string name="onboarding_private_body">The app only connects to the Internet when you ask it to: live flight tracking asks OpenSky Network for the aircraft in an approximate area, without sending the flight’s callsign; looking up a flight number sends only that number to adsbdb.com; local weather, if you turn it on in the settings, sends the rounded position of your place to Open-Meteo. What you write stays on this phone, and only you can take it out, through the export.</string>
     <string name="onboarding_private_body_route">The app only connects to the Internet when you ask it to: looking up a flight number sends only that number to adsbdb.com. What you write stays on this phone, and only you can take it out, through the export.</string>
     <string name="blocker_session_open_subtitle">Hitbodedut with no set length, %1$s so far. The phone can wait.</string>
     <string name="session_done_title">You spoke with Hashem today</string>
