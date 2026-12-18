@@ -593,10 +593,14 @@ function poserCiel() {
   const cle = JSON.stringify([quart, matin, papier, encres, gris]);
   if (cielCalcule?.cle !== cle) cielCalcule = { cle, t: Ciel.teintesCiel(quart, matin, sombre, encres, Ciel.hex(papier), gris) };
   const t = cielCalcule.t;
+  // Le ciel vif (18/12) : ses vraies couleurs, les textes sur un verre dépoli (Ciel.cielVif).
+  if (cielCalcule.vif === undefined) cielCalcule.vif = Ciel.cielVif(quart, matin, sombre, gris, encres, papier);
+  const v = cielCalcule.vif;
   const css = (c, a = 1) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${Math.round(a * 1000) / 1000})`;
   const vue = defile.clientHeight, largeur = defile.clientWidth;
-  ecranJour.classList.add('avec-ciel-page');
-  for (const [k, v] of [['--ciel-haut', css(t.haut)], ['--ciel-milieu', css(t.milieu)], ['--ciel-bas', css(t.bas)], ['--ciel-sol', css(t.collinePres)], ['--ciel-vue', `${vue}px`]]) ecranJour.style.setProperty(k, v);
+  ecranJour.classList.add('avec-ciel-page', 'ciel-vif');
+  for (const [k, x] of [['--ciel-haut', css(v.haut)], ['--ciel-milieu', css(v.milieu)], ['--ciel-bas', css(v.bas)], ['--ciel-sol', css(v.collinePres)], ['--ciel-vue', `${vue}px`],
+    ['--verre', css(v.papier, v.verre)]]) ecranJour.style.setProperty(k, x);
 
   // Le plan : les anneaux et tout ce qui porte du texte, en px dans le contenu qui défile.
   const base = defile.getBoundingClientRect();
@@ -650,7 +654,7 @@ function poserCiel() {
     const couronne = estSoleil ? t.couronne : t.lune, fort = estSoleil ? 0.55 : 0.31;
     astres.append(h('div', { class: 'ciel-halo', style: `left:${x}px;top:${y}px;width:${cote}px;height:${cote}px;opacity:${Math.round(lueur * 1000) / 1000};`
       + `--couronne:${css(couronne, fort)};--couronne-bas:${css(couronne, fort / 3)};`
-      + `--lueur:${css(t.lueur, t.lueurAlpha)};--lueur-mi:${css(t.lueur, t.lueurAlpha * 0.55)};--lueur-bas:${css(t.lueur, t.lueurAlpha * 0.18)}` }));
+      + `--lueur:${css(t.lueur, 0.75)};--lueur-mi:${css(t.lueur, 0.38)};--lueur-bas:${css(t.lueur, 0.12)}` }));
     const doux = estSoleil ? Ciel.rayonsDores(e) * visible : 0;
     if (doux > 0) {
       const c = r * Ciel.COURONNE;
@@ -672,13 +676,10 @@ function poserCiel() {
   const presence = Math.max(Ciel.presenceNuages(e), 0.9 * meteo.gris);
   Ciel.NUAGES.slice(0, Ciel.nuagesVisibles(meteo.nuages)).forEach(([x0, , echelle, forme], i) => {
     const [l0, h0] = forme ? Ciel.TAILLE_VOILE : Ciel.TAILLE_NUAGE;
-    const l = l0 * echelle, haut = h0 * echelle, x = x0 * largeur, vitesse = Ciel.VIVANT.nuageVitesse * (forme ? 0.7 : 1), duree = (largeur + l) / vitesse;
+    const l = l0 * echelle * 1.6, haut = h0 * echelle * 1.6, x = x0 * largeur, vitesse = Ciel.VIVANT.nuageVitesse * (forme ? 0.7 : 1), duree = (largeur + l) / vitesse;
     const y = Ciel.nuageY(i, j, vue, haut);
-    const vif = j !== null && Ciel.bandeLibre(y, y + haut + Ciel.BORD, zones);
-    const op = (a) => Math.round(a * presence * 1000) / 1000;
-    astres.append(h('div', { class: 'ciel-route', style: `left:${x}px;top:${y}px;width:${l}px;height:${haut + Ciel.BORD}px;--depart:${-(x + l)}px;--arrivee:${largeur - x}px;animation-duration:${duree}s;animation-delay:${-((x + l) / vitesse)}s` },
-      h('div', { class: `ciel-nuage${forme ? ' voile' : ''}`, style: `top:${Ciel.BORD}px;height:${haut}px;--nuage:${css(vif ? t.bordVif : t.bord)};opacity:${op(vif ? Ciel.NUAGE_VIF : t.bordAlpha)}` }),
-      h('div', { class: `ciel-nuage${forme ? ' voile' : ''}`, style: `top:0;height:${haut}px;--nuage:${css(vif ? t.corpsVif : t.corps)};opacity:${op(vif ? Ciel.NUAGE_VIF : t.corpsAlpha)}` })));
+    astres.append(h('div', { class: 'ciel-route', style: `left:${x}px;top:${y}px;width:${l}px;height:${haut + 4}px;opacity:${Math.round(Math.min(1, presence) * 1000) / 1000};--depart:${-(x + l)}px;--arrivee:${largeur - x}px;animation-duration:${duree}s;animation-delay:${-((x + l) / vitesse)}s` },
+      nuageSvg(forme, i, css(v.lumiere), css(v.ombre), css(v.bord, 0.9))));
   });
   // La brume : de longs voiles pâles sur le bas de l'écran, à l'opacité bornée des nuages.
   if (meteo.brume > 0) {
@@ -686,16 +687,16 @@ function poserCiel() {
       const haut = Ciel.TAILLE_VOILE[1] * 1.5;
       astres.append(h('div', { class: 'ciel-brume', style: `top:${vue * (0.42 + 0.15 * k)}px;height:${haut}px;width:${largeur * 1.6}px;left:${-0.6 * largeur + k * 0.15 * largeur}px;`
         + `--decale:${0.6 * largeur}px;animation-duration:${(0.6 * largeur) / (Ciel.VIVANT.voileVitesse * (1 + 0.3 * k))}s;animation-delay:${-k * 7}s` },
-        h('div', { class: 'ciel-nuage voile', style: `top:0;bottom:0;--nuage:${css(t.corps)};opacity:${Math.round(t.corpsAlpha * meteo.brume * 0.6 * 1000) / 1000}` })));
+        h('div', { class: 'ciel-nuage voile', style: `top:0;bottom:0;--nuage:${css(v.lumiere)};opacity:${Math.round(meteo.brume * 0.55 * 1000) / 1000}` })));
     }
   }
   // La pluie et la neige tombent sur l'écran ; sous un texte, à l'opacité bornée.
   if (meteo.pluie > 0 || meteo.neige > 0) astres.append(precipitations(t, meteo, largeur, vue, zones, j));
   decor.append(astres);
   // Les deux collines du bas du premier écran, en aplats.
-  const collines = s('svg', { class: 'ciel-collines', viewBox: '0 0 100 100', preserveAspectRatio: 'none', style: `top:${vue - Ciel.COLLINES}px;height:${Ciel.COLLINES}px` });
-  collines.append(s('path', { d: 'M0 55C22 18 42 42 60 30C78 16 90 34 100 30L100 100L0 100Z', fill: css(t.collineLoin) }),
-    s('path', { d: 'M0 78C30 50 55 72 76 60C88 54 95 62 100 60L100 100L0 100Z', fill: css(t.collinePres) }));
+  const collines = s('svg', { class: 'ciel-collines', viewBox: '0 0 100 100', preserveAspectRatio: 'none', style: `top:${vue - Ciel.COLLINES * 1.4}px;height:${Ciel.COLLINES * 1.4}px` });
+  collines.append(s('path', { d: 'M0 55C22 18 42 42 60 30C78 16 90 34 100 30L100 100L0 100Z', fill: css(v.collineLoin) }),
+    s('path', { d: 'M0 78C30 50 55 72 76 60C88 54 95 62 100 60L100 100L0 100Z', fill: css(v.collinePres) }));
   decor.append(collines);
   defile.prepend(decor);
 }
@@ -715,11 +716,12 @@ function precipitations(t, meteo, largeur, vue, zones, j) {
   const ctx = toile.getContext('2d');
   if (!ctx) return toile;
   const neige = meteo.neige > meteo.pluie;
-  const n = Math.floor(Ciel.GOUTTES * (neige ? meteo.neige : meteo.pluie));
-  const gouttes = Ciel.gouttes(Ciel.GOUTTES, 30);
-  const css = (c, a) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${a})`;
+  const n = Math.floor(Ciel.GOUTTES * 1.5 * (neige ? meteo.neige : meteo.pluie));
+  const gouttes = Ciel.gouttes(Math.ceil(Ciel.GOUTTES * 1.5), 30);
   const fixe = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const debut = performance.now();
+  // Deux profondeurs : au loin, fines, lentes et pâles ; devant, plus longues et plus vives.
+  const teinte = neige ? '255 255 255' : '214 228 255';
   const dessiner = (maintenant) => {
     const sec = fixe ? 0 : (maintenant - debut) / 1000;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -734,23 +736,31 @@ function precipitations(t, meteo, largeur, vue, zones, j) {
       ctx.clip('evenodd');
     }
     ctx.lineCap = 'round';
-    ctx.lineWidth = neige ? 1 : 1.2;
     for (let i = 0; i < n; i++) {
       const [gx, gy, v, taille] = gouttes[i];
-      const longueur = neige ? 0 : 10 + 8 * taille;
-      const vitesse = (neige ? Ciel.NEIGE_VITESSE : Ciel.PLUIE_VITESSE) * v;
+      const pres = i % 5 < 2;
+      const prof = pres ? 1 : 0.6;
+      const longueur = neige ? 0 : (pres ? 18 + 12 * taille : 9 + 5 * taille);
+      const vitesse = (neige ? Ciel.NEIGE_VITESSE : Ciel.PLUIE_VITESSE) * v * prof;
       const cycle = vue + longueur + 8;
       const y = ((gy * cycle + sec * vitesse) % cycle) - longueur;
-      const x = gx * largeur + (neige ? Ciel.DANSE_NEIGE * Math.sin(sec * 0.9 + taille * 6.28) : 0);
-      const r = neige ? 1.2 + 1.6 * taille : longueur;
-      const sousTexte = zones.some((z) => x + r + 2 > z.gauche && x - r - 2 < z.droite && y + r + 2 > z.haut && y - r - 2 < z.bas);
+      const x = gx * largeur + (neige ? Ciel.DANSE_NEIGE * prof * Math.sin(sec * 0.9 + taille * 6.28) : 0);
       if (neige) {
-        ctx.fillStyle = sousTexte ? css(t.neige, t.neigeAlpha) : css(t.neigeVif, 0.85);
+        const r = (pres ? 2 + 2 * taille : 1 + 0.8 * taille);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.6);
+        g.addColorStop(0, `rgb(${teinte} / ${pres ? 0.95 : 0.6})`);
+        g.addColorStop(0.55, `rgb(${teinte} / ${pres ? 0.7 : 0.4})`);
+        g.addColorStop(1, `rgb(${teinte} / 0)`);
+        ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(x, y, r, 0, 2 * Math.PI);
+        ctx.arc(x, y, r * 1.6, 0, 2 * Math.PI);
         ctx.fill();
       } else {
-        ctx.strokeStyle = sousTexte ? css(t.pluie, t.pluieAlpha) : css(t.pluieVif, 0.55);
+        const g = ctx.createLinearGradient(x, y, x - longueur * Ciel.PENTE_PLUIE, y + longueur);
+        g.addColorStop(0, `rgb(${teinte} / 0)`);
+        g.addColorStop(1, `rgb(${teinte} / ${pres ? 0.7 : 0.35})`);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = pres ? 1.6 : 1;
         ctx.beginPath();
         ctx.moveTo(x, y);
         ctx.lineTo(x - longueur * Ciel.PENTE_PLUIE, y + longueur);
@@ -763,6 +773,24 @@ function precipitations(t, meteo, largeur, vue, zones, j) {
   };
   requestAnimationFrame((m) => (toile.isConnected ? dessiner(m) : null));
   return toile;
+}
+
+/**
+ * Un nuage illustré (18/12) : des bosses rondes sur une base plate, éclairées par le haut
+ * ([lumiere] vers [ombre]), un liseré [bord] dessous ; [forme] 1 : un long voile effiloché.
+ */
+function nuageSvg(forme, i, lumiere, ombre, bord) {
+  const id = `nuage-${i}-${Math.random().toString(36).slice(2, 7)}`;
+  const svg = s('svg', { class: 'ciel-nuage-svg', viewBox: forme ? '0 0 240 34' : '0 0 128 52', preserveAspectRatio: 'none' });
+  const degrade = s('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 });
+  degrade.append(s('stop', { offset: '0.15', 'stop-color': lumiere }), s('stop', { offset: '1', 'stop-color': ombre }));
+  const defs = s('defs', {});
+  defs.append(degrade);
+  const d = forme
+    ? 'M10 26C10 19 20 16 30 18C36 10 52 9 62 15C72 6 96 6 106 14C118 8 140 9 148 17C160 12 182 13 190 20C204 17 226 19 230 26Z'
+    : 'M14 44C6 44 4 34 12 31C10 21 22 15 32 20C36 8 54 4 64 14C72 6 90 8 94 20C104 16 118 22 116 32C124 34 124 44 114 44Z';
+  svg.append(defs, s('path', { d, fill: bord, transform: 'translate(0 3)' }), s('path', { d, fill: `url(#${id})` }));
+  return svg;
 }
 
 /** La lune de ce jour du mois, à plat : le disque à peine, puis sa part éclairée (PlanCiel.peindreLune). */
