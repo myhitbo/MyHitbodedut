@@ -16,6 +16,13 @@ Documents : `PUBLICATION_PLAY_STORE.md` (cahier de la publication), `ZMANIM.md`
 
 ## L'application Android
 
+> **Pour installer l'application, passer par Google Play :**
+> <https://play.google.com/store/apps/details?id=com.myhitbodedut>
+> (ou la page à partager <https://myhitbodedut.pages.dev/telecharger/>).
+> L'APK ci-dessous est pour les essais : Play Protect l'accompagne d'un
+> avertissement d'application dangereuse (voir « Si l'installation échoue »),
+> et il empêche d'installer la version Play tant qu'il n'est pas désinstallé.
+
 Inspirée du fonctionnement de קודם תפילין, qui verrouille le téléphone le matin
 jusqu'à confirmation de la mise des tefillin.
 
@@ -271,8 +278,10 @@ fixe, mais il faut désinstaller une fois les versions posées avant ce changeme
 Store, qui demande l'affichage par-dessus les autres applications et l'accès aux
 données d'utilisation, présente exactement le profil d'un logiciel de
 surveillance. Le blocage est attendu. Sur l'avertissement, ouvrir « Plus de
-détails » puis « Installer quand même ». Le blocage disparaît avec une
-publication signée sur le Play Store, pas avant.
+détails » puis « Installer quand même ». Depuis décembre 2026, l'application est
+sur Google Play : installée de là, elle ne déclenche pas cet avertissement. C'est
+le lien à donner à tout le monde ; un APK déjà installé doit être désinstallé
+avant (clé de signature différente).
 
 **Après l'installation, sur Android 13 et au-delà**, le système interdit
 d'accorder l'accès aux données d'utilisation à une application installée hors

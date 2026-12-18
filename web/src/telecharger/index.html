@@ -149,6 +149,11 @@
       color: var(--doux);
       font-size: 16px;
     }
+    .note {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--doux);
+    }
     .promesse {
       margin: 24px 0 0;
       font-size: 14px;
@@ -182,6 +187,10 @@
       Télécharger sur Google Play
       <small>Android · Gratuit</small>
     </a>
+    <!-- 18/12 : un APK reçu par WhatsApp ou GitHub déclenche l'avertissement de Play Protect
+         (barrière du matin : affichage par-dessus + données d'utilisation), et Android refuse
+         d'installer la version Play par-dessus (autre clé de signature). -->
+    <p class="note">Installe-la depuis Google Play, sans avertissement. Si tu as déjà reçu un fichier APK, désinstalle-le d'abord.</p>
 
     <!-- Le jour de la sortie sur iPhone, remplacer ce bloc par un second bouton :
     <a class="bouton" style="margin-top:12px" href="LIEN_APP_STORE">
