@@ -210,7 +210,7 @@
     <string name="onboarding_practice">Hablar, simplemente</string>
     <string name="onboarding_practice_body">La hitbodedut es apartarse a solas un rato cada día y hablarle a Hashem en el propio idioma, como se le habla a alguien. Sin fórmulas que recitar, sin nivel que alcanzar.</string>
     <string name="onboarding_private">Lo que escribes se queda aquí</string>
-    <string name="onboarding_private_body">La aplicación solo se conecta a Internet si tú mismo lo pides: el seguimiento de un vuelo en directo le pide a OpenSky Network los aviones de una zona aproximada, sin enviar el indicativo del vuelo; la búsqueda de un número de vuelo envía solo ese número a adsbdb.com. Lo que escribes se queda en este teléfono, y solo sale de él si tú mismo lo exportas.</string>
+    <string name="onboarding_private_body">La aplicación solo se conecta a Internet si tú mismo lo pides: el seguimiento de un vuelo en directo le pide a OpenSky Network los aviones de una zona aproximada, sin enviar el indicativo del vuelo; la búsqueda de un número de vuelo envía solo ese número a adsbdb.com; el tiempo del lugar, si lo activas en los ajustes, envía a Open-Meteo la posición redondeada de tu lugar. Lo que escribes se queda en este teléfono, y solo sale de él si tú mismo lo exportas.</string>
     <string name="onboarding_private_body_route">La aplicación solo se conecta a Internet si tú mismo lo pides: la búsqueda de un número de vuelo envía solo ese número a adsbdb.com. Lo que escribes se queda en este teléfono, y solo sale de él si tú mismo lo exportas.</string>
     <string name="blocker_session_open_subtitle">Hitbodedut sin duración, desde hace %1$s. El teléfono puede esperar.</string>
     <string name="session_done_title">Hoy hablaste con Hashem</string>
@@ -1721,4 +1721,7 @@
     <string name="dedicace_diane">Por el éxito de Diane bat Patricia, de su esposo Jonathan y de sus hijos Ruben, Raphaël y Elsa.</string>
     <string name="dedicace_avraham_leah">Por la Hatzlajá y el Zera shel kayamá\nde Avraham ben Avigail Suzanne Sultana\ny Leah Shayna bat Véronique Sarah</string>
     <string name="dedicace_famille">Por la salud y el éxito de toda nuestra familia y nuestros amigos.</string>
+    <string name="settings_meteo">El tiempo local en el cielo</string>
+    <string name="settings_meteo_hint">Desactivado por defecto. Activado, el cielo de inicio muestra el tiempo real: nubes, lluvia, nieve, neblina. Como mucho una vez por hora, la ubicación de los zmanim, redondeada a unos diez kilómetros, se envía a Open-Meteo (gratis, sin cuenta); nada más.</string>
+    <string name="settings_meteo_sans_lieu">Elija primero una ubicación de los zmanim: el tiempo es el de ese lugar.</string>
 </resources>

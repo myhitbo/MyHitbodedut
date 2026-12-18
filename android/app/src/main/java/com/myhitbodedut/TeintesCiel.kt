@@ -46,6 +46,12 @@ object TeintesCiel {
         val corpsVif: Int, val bordVif: Int,
         val etoile: Int, val etoileAlpha: Float,
         val collineLoin: Int, val collinePres: Int,
+        /**
+         * La météo (18/12) : les gouttes et les flocons, en couleur bornée (sous un texte, à
+         * l'opacité au plus [pluieAlpha], [neigeAlpha]) et vive (loin de tout texte).
+         */
+        val pluie: Int = 0, val pluieAlpha: Float = 0f, val pluieVif: Int = 0,
+        val neige: Int = 0, val neigeAlpha: Float = 0f, val neigeVif: Int = 0,
     ) {
         /** La couleur du dégradé à la hauteur [u] (0 en haut, 1 en bas de l'écran et au-delà). */
         fun degrade(u: Float): Int = when {
@@ -82,6 +88,25 @@ object TeintesCiel {
         val s = minOf(maxOf(h[1], minOf(h[1] * gain, vif)), plafond)
         return if (s != h[1]) deHsl(h[0], s, h[2]) else c
     }
+
+    /**
+     * Le ciel gris d'un temps couvert (la météo, 18/12) : [c] perd sa saturation selon [gris]
+     * (0 : rien, 1 : presque un gris), à clarté gardée ; le thème sombre l'assombrit aussi un peu
+     * ([ASSOMBRI_GRIS]).
+     */
+    fun griser(c: Int, gris: Double): Int {
+        if (gris <= 0) return c
+        val h = hsl(c)
+        return deHsl(h[0], h[1] * (1 - 0.8 * gris), h[2])
+    }
+    private const val ASSOMBRI_GRIS = 0.3
+
+    /** Le gris des nuages d'un ciel couvert, et les gouttes et les flocons vifs ou bornés. */
+    private const val GRIS_NUAGE = 0xFF8C94A4.toInt()
+    private const val PLUIE_SOMBRE = 0xFFB4C4DE.toInt()
+    private const val PLUIE_CLAIRE = 0xFF6A7C98.toInt()
+    private const val NEIGE_SOMBRE = 0xFFF4F7FF.toInt()
+    private const val NEIGE_CLAIRE = 0xFF8D9AB8.toInt()
 
     /** Le gain de saturation d'un arrêt en thème clair : au milieu et à l'horizon, il s'efface avec la [chaleur] (le crème de l'heure dorée avivé virait au vert acide). */
     private fun gain(i: Int, chaleur: Double): Double = 1 + GAIN * (if (i > 0) 1 - chaleur else 1.0)
@@ -129,9 +154,10 @@ object TeintesCiel {
      * sinon). Si aucune teinte ne les laisse lisibles (palette future trop exigeante), le ciel
      * reste le [papier].
      */
-    fun pourCiel(hauteur: Double, matin: Double, sombre: Boolean, encres: List<Encre>, papier: Int): Page {
-        val cle = Cle(CielContinu.arrondi(hauteur), (matin.coerceIn(0.0, 1.0) * 20).roundToInt() / 20.0, sombre, encres, papier)
-        return memoire[cle] ?: calculer(cle.hauteur, cle.matin, sombre, encres, papier).also {
+    fun pourCiel(hauteur: Double, matin: Double, sombre: Boolean, encres: List<Encre>, papier: Int, gris: Double = 0.0): Page {
+        val cle = Cle(CielContinu.arrondi(hauteur), (matin.coerceIn(0.0, 1.0) * 20).roundToInt() / 20.0, sombre, encres, papier,
+            (gris.coerceIn(0.0, 1.0) * 20).roundToInt() / 20.0)
+        return memoire[cle] ?: calculer(cle.hauteur, cle.matin, sombre, encres, papier, cle.gris).also {
             if (memoire.size >= 16) memoire.clear()
             memoire[cle] = it
         }
@@ -142,16 +168,16 @@ object TeintesCiel {
         pourCiel(hauteur, if (matin) 1.0 else 0.0, sombre, encres, papier)
 
     /** Les ciels déjà calculés : l'accueil revoit le sien chaque minute, au quart de degré et au vingtième du matin. */
-    private data class Cle(val hauteur: Double, val matin: Double, val sombre: Boolean, val encres: List<Encre>, val papier: Int)
+    private data class Cle(val hauteur: Double, val matin: Double, val sombre: Boolean, val encres: List<Encre>, val papier: Int, val gris: Double)
     private val memoire = HashMap<Cle, Page>()
 
-    private fun calculer(e: Double, matin: Double, sombre: Boolean, encres: List<Encre>, papier: Int): Page {
+    private fun calculer(e: Double, matin: Double, sombre: Boolean, encres: List<Encre>, papier: Int, gris: Double): Page {
         val borne = borne(encres, sombre)
         // Les arrêts, puis la vérification sur tout le dégradé : entre deux arrêts lisibles, le
         // mélange peut perdre un rien de luminance. On reprend alors avec plus de réserve.
         var reserve = 0
-        var arrets = calculerArrets(e, matin, sombre, borne, 0)
-        while (!degradeLisible(arrets, encres) && reserve < 12) arrets = calculerArrets(e, matin, sombre, borne, ++reserve)
+        var arrets = calculerArrets(e, matin, sombre, borne, 0, gris)
+        while (!degradeLisible(arrets, encres) && reserve < 12) arrets = calculerArrets(e, matin, sombre, borne, ++reserve, gris)
         if (!degradeLisible(arrets, encres)) arrets = intArrayOf(papier, papier, papier)
         val nu = Page(arrets[0], arrets[1], arrets[2], 0, 0f, 0, 0, 0, 0, 0f, 0, 0f, 0, 0, 0, 0f, 0, 0)
         val echantillons = (0..ECHANTILLONS).map { nu.degrade(it / ECHANTILLONS.toFloat()) }
@@ -162,8 +188,11 @@ object TeintesCiel {
         // son bord s'allume ; en thème clair, corps et bord sont pâles, assez pour se poser
         // pleinement sous les encres sombres (le bord doré plus sombre, de quelques centièmes
         // d'opacité seulement, passait d'un coup à 0,8 vers 8°, TeintesCielTest).
-        var bord = CielContinu.NUAGE_BORD.a(e)
-        var corps = CielContinu.NUAGE_CORPS.a(e)
+        // Sous un ciel gris (la météo), les nuages perdent leurs couleurs.
+        val bordBrut = melange(CielContinu.NUAGE_BORD.a(e), GRIS_NUAGE, 0.75 * gris)
+        val corpsBrut = melange(CielContinu.NUAGE_CORPS.a(e), GRIS_NUAGE, 0.75 * gris)
+        var bord = bordBrut
+        var corps = corpsBrut
         val plusSombre = echantillons.minOf { luminance(it) }
         if (sombre) corps = aLuminance(corps, plusSombre * 0.6)
         else {
@@ -187,6 +216,12 @@ object TeintesCiel {
             }
         }
 
+        // Les gouttes et les flocons passent sur le ciel et sur les nuages : leur couleur bornée
+        // éclaire (thème sombre, encres claires : un trait pâle à peine posé) ou pâlit (thème clair).
+        val sousNuage = sousBord.map { melange(it, corps, corpsAlpha.toDouble()) }
+        val pluie = if (sombre) PLUIE_SOMBRE else 0xFFFFFFFF.toInt()
+        val neige = if (sombre) NEIGE_SOMBRE else 0xFFFFFFFF.toInt()
+
         // Le soleil tel quel sur un ciel sombre ; plus soutenu sur un ciel pâle, pour s'y détacher. De même la lune.
         fun detache(c: Int) = if (!sombre && luminance(c) > ASTRE_CLAIR) aLuminance(c, ASTRE_CLAIR) else c
         // Les collines du bas : la couleur du bas tirée vers le haut du ciel, la plus proche plus sombre.
@@ -208,10 +243,14 @@ object TeintesCiel {
             lueur = lueur, lueurAlpha = lueurAlpha,
             couronne = CielContinu.LUEUR.a(e), astre = detache(CielContinu.ASTRE.a(e)), lune = detache(CielContinu.LUNE),
             corps = corps, corpsAlpha = corpsAlpha, bord = bord, bordAlpha = bordAlpha,
-            corpsVif = nuageVif(CielContinu.NUAGE_CORPS.a(e), sombre, corps = true, haut = arrets[0]), bordVif = nuageVif(CielContinu.NUAGE_BORD.a(e), sombre, corps = false),
+            corpsVif = nuageVif(corpsBrut, sombre, corps = true, haut = arrets[0]), bordVif = nuageVif(bordBrut, sombre, corps = false),
             etoile = if (sombre) ETOILE_SOMBRE else ETOILE_CLAIRE,
             etoileAlpha = if (sombre) 0.9f else 0.8f,
             collineLoin = lisibleAjuste(aLuminance(loin, luminance(arrets[2]) * (if (sombre) 0.8 else 0.94))), collinePres = lisibleAjuste(pres),
+            pluie = pluie, pluieAlpha = opaciteMax(0.5f) { a -> tous(echantillons, pluie, a) && tous(sousNuage, pluie, a) },
+            pluieVif = if (sombre) PLUIE_SOMBRE else PLUIE_CLAIRE,
+            neige = neige, neigeAlpha = opaciteMax(0.9f) { a -> tous(echantillons, neige, a) && tous(sousNuage, neige, a) },
+            neigeVif = if (sombre) NEIGE_SOMBRE else NEIGE_CLAIRE,
         )
     }
 
@@ -251,7 +290,7 @@ object TeintesCiel {
     }
 
     /** Les trois arrêts du dégradé ; chaque cran de [reserve] les éloigne un peu plus de la borne. */
-    private fun calculerArrets(e: Double, matin: Double, sombre: Boolean, borne: Double, reserve: Int): IntArray {
+    private fun calculerArrets(e: Double, matin: Double, sombre: Boolean, borne: Double, reserve: Int, gris: Double = 0.0): IntArray {
         val departs = CielContinu.brutes(e, matin)
         val parts = CielContinu.partsSombre(e)
         val chaleur = CielContinu.chaleur(e)
@@ -267,10 +306,11 @@ object TeintesCiel {
                 // restent vifs une fois assombris ; jamais de vert avivé (aviverSombre).
                 val chaud = if (i > 0) chaleur else 0.0
                 if (chaud > 0) c = rosir(melange(c, departs[0], 0.45 * chaud), chaud)
-                c = aLuminance(aviverSombre(c, 1.0 - (1.0 - PLAFOND_CHAUD) * chaud), cible)
+                c = aLuminance(griser(aviverSombre(c, 1.0 - (1.0 - PLAFOND_CHAUD) * chaud), gris), cible * (1 - ASSOMBRI_GRIS * gris))
             } else {
                 val cible = borne + ECART_CLAIR[i] + 0.01 * reserve
                 if (luminance(c) < cible) c = aLuminance(aviver(c, gain(i, chaleur), VIF_CLAIR, 1.0), minOf(cible, 1.0))
+                if (gris > 0) c = griser(c, gris).let { g -> if (luminance(g) < cible) aLuminance(g, minOf(cible, 1.0)) else g }
             }
             c
         }
@@ -297,7 +337,8 @@ object TeintesCiel {
             val m = (bas + haut) / 2
             if (tient(m)) bas = m else haut = m
         }
-        return bas.toFloat()
+        // Arrondie vers le bas : un Float arrondi au-dessus de l'opacité trouvée pouvait la dépasser (la neige, 18/12).
+        return bas.toFloat().let { if (it.toDouble() > bas) Math.nextDown(it) else it }
     }
 
     /**

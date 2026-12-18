@@ -334,6 +334,11 @@ export function creeStore(stockage, { maintenant = () => new Date(), fuseau, sur
     // La direction suivie (03/11) : le grand cercle (par défaut) ou la carte de Mercator.
     boussoleCarte: () => get('boussole_carte', false) === true,
     setBoussoleCarte: (v) => set('boussole_carte', !!v),
+    // La météo du lieu dans le ciel du Jour (18/12, Meteo.kt) : éteinte par défaut ; éteinte, le dernier relevé est oublié.
+    meteo: () => get('ciel_meteo', false) === true,
+    setMeteo: (v) => { set('ciel_meteo', !!v); if (!v) set('ciel_meteo_releve', null); },
+    meteoReleve: () => { const r = get('ciel_meteo_releve', null); return r && typeof r.temps === 'string' && typeof r.lu === 'number' ? r : null; },
+    setMeteoReleve: (r) => set('ciel_meteo_releve', r),
     suiviDirect: () => get('vol_suivi_direct', false) === true,
     setSuiviDirect: (v) => set('vol_suivi_direct', !!v),
     volIndicatif: () => get('vol_indicatif', ''),

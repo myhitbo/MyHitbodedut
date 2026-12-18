@@ -250,7 +250,7 @@ export function lune(jourDuMois) {
   return { age, eclairee: (1 - Math.cos(2 * Math.PI * age / MOIS_LUNAIRE)) / 2, croissante: age < MOIS_LUNAIRE / 2 };
 }
 
-function calculerArrets(e, matin, sombre, b, reserve) {
+function calculerArrets(e, matin, sombre, b, reserve, gris = 0) {
   const departs = brutes(e, matin), parts = partsSombre(e), w = chaleur(e);
   return departs.map((depart, i) => {
     let c = depart;
@@ -260,10 +260,11 @@ function calculerArrets(e, matin, sombre, b, reserve) {
       // à l'aube et au coucher, le milieu et l'horizon tirent vers leur haut, leurs orangés vers le rose (TeintesCiel).
       const chaud = i > 0 ? w : 0;
       if (chaud > 0) c = rosir(melange(c, departs[0], 0.45 * chaud), chaud);
-      c = aLuminance(aviverSombre(c, 1 - (1 - PLAFOND_CHAUD) * chaud), cible);
+      c = aLuminance(griser(aviverSombre(c, 1 - (1 - PLAFOND_CHAUD) * chaud), gris), cible * (1 - ASSOMBRI_GRIS * gris));
     } else {
       const cible = b + ECART_CLAIR[i] + 0.01 * reserve;
       if (luminance(c) < cible) c = aLuminance(aviver(c, gain(i, w), VIF_CLAIR, 1), Math.min(cible, 1));
+      if (gris > 0) { const g = griser(c, gris); c = luminance(g) < cible ? aLuminance(g, Math.min(cible, 1)) : g; }
     }
     return c;
   });
@@ -278,6 +279,15 @@ function aviver(c, gain, vif, plafond) {
 
 /** Le gain de saturation d'un arrêt : plein en haut ; au milieu et à l'horizon, il s'efface avec la chaleur (TeintesCiel.gain). */
 const GAIN = 0.6;
+/** Le ciel gris d'un temps couvert (la météo, 18/12, TeintesCiel.griser) : la saturation baisse, clarté gardée. */
+export function griser(c, gris) {
+  if (gris <= 0) return c;
+  const [h, s, l] = hsl(c);
+  return deHsl(h, s * (1 - 0.8 * gris), l);
+}
+const ASSOMBRI_GRIS = 0.3;
+/** Le gris des nuages d'un ciel couvert ; les gouttes et les flocons vifs ou bornés. */
+const GRIS_NUAGE = [0x8C, 0x94, 0xA4], PLUIE_SOMBRE = [0xB4, 0xC4, 0xDE], PLUIE_CLAIRE = [0x6A, 0x7C, 0x98], NEIGE_SOMBRE = [0xF4, 0xF7, 0xFF], NEIGE_CLAIRE = [0x8D, 0x9A, 0xB8];
 const gain = (i, w) => 1 + GAIN * (i > 0 ? 1 - w : 1);
 /** Thème sombre : avivée, sauf les teintes vertes (55° à 175°, en douceur de 35° et de 195°), qui assombries virent au kaki (TeintesCiel.aviverSombre). */
 function aviverSombre(c, plafond) {
@@ -322,21 +332,23 @@ export function nuageVif(c, sombre, corps, haut = c) {
  * sous des encres ([{ couleur, seuil }], claires si [sombre]) ; le papier si aucune teinte ne les
  * laisse lisibles (TeintesCiel.pourCiel). Les couleurs sont des [r, g, b].
  */
-export function teintesCiel(e, matin, sombre, encres, papier) {
+export function teintesCiel(e, matin, sombre, encres, papier, gris = 0) {
   const b = borne(encres, sombre);
   // Comme lisible(), la luminance de chaque encre calculée une fois : le calcul la demande des milliers de fois.
   const lues = encres.map((x) => ({ l: luminance(x.couleur), min: x.seuil + MARGE }));
   const ok = (fond) => { const l = luminance(fond); return lues.every((x) => (Math.max(l, x.l) + 0.05) / (Math.min(l, x.l) + 0.05) >= x.min); };
   const lisibles = ([haut, milieu, bas]) => Array.from({ length: ECHANTILLONS + 1 }, (_, i) => degrade({ haut, milieu, bas }, i / ECHANTILLONS)).every(ok);
   let reserve = 0;
-  let a = calculerArrets(e, matin, sombre, b, 0);
-  while (!lisibles(a) && reserve < 12) a = calculerArrets(e, matin, sombre, b, ++reserve);
+  let a = calculerArrets(e, matin, sombre, b, 0, gris);
+  while (!lisibles(a) && reserve < 12) a = calculerArrets(e, matin, sombre, b, ++reserve, gris);
   if (!lisibles(a)) a = [rgb(papier), rgb(papier), rgb(papier)];
   const t = { haut: a[0], milieu: a[1], bas: a[2] };
   const echantillons = Array.from({ length: ECHANTILLONS + 1 }, (_, i) => degrade(t, i / ECHANTILLONS));
   const tous = (fonds, couche, x) => fonds.every((f) => ok(melange(f, couche, x)));
   // Les nuages d'abord : le bord éclairé, puis le corps (en thème sombre, une silhouette plus sombre que le ciel).
-  let bord = suite(NUAGE_BORD, e), corps = suite(NUAGE_CORPS, e);
+  // Sous un ciel gris (la météo), les nuages perdent leurs couleurs.
+  const bordBrut = melange(suite(NUAGE_BORD, e), GRIS_NUAGE, 0.75 * gris), corpsBrut = melange(suite(NUAGE_CORPS, e), GRIS_NUAGE, 0.75 * gris);
+  let bord = bordBrut, corps = corpsBrut;
   const plusSombre = Math.min(...echantillons.map(luminance));
   if (sombre) corps = aLuminance(corps, plusSombre * 0.6);
   else {
@@ -354,6 +366,9 @@ export function teintesCiel(e, matin, sombre, encres, papier) {
     const sous = melange(f, lueur, x), bordDessus = melange(sous, bord, bordAlpha);
     return ok(sous) && ok(bordDessus) && ok(melange(sous, corps, corpsAlpha)) && ok(melange(bordDessus, corps, corpsAlpha));
   }));
+  // Les gouttes et les flocons passent sur le ciel et sur les nuages (TeintesCiel).
+  const sousNuage = sousBord.map((f) => melange(f, corps, corpsAlpha));
+  const pluie = sombre ? PLUIE_SOMBRE : [255, 255, 255], neige = sombre ? NEIGE_SOMBRE : [255, 255, 255];
   const detache = (c) => (!sombre && luminance(c) > ASTRE_CLAIR ? aLuminance(c, ASTRE_CLAIR) : c);
   const lisibleAjuste = (c0) => {
     let c = c0;
@@ -364,10 +379,12 @@ export function teintesCiel(e, matin, sombre, encres, papier) {
   return {
     ...t, lueur, lueurAlpha, couronne: suite(LUEUR, e), astre: detache(suite(ASTRE, e)), lune: detache(rgb(LUNE)),
     corps, corpsAlpha, bord, bordAlpha,
-    corpsVif: nuageVif(suite(NUAGE_CORPS, e), sombre, true, a[0]), bordVif: nuageVif(suite(NUAGE_BORD, e), sombre, false),
+    corpsVif: nuageVif(corpsBrut, sombre, true, a[0]), bordVif: nuageVif(bordBrut, sombre, false),
     etoile: sombre ? [255, 246, 236] : [120, 132, 196], etoileAlpha: sombre ? 0.9 : 0.8,
     collineLoin: lisibleAjuste(aLuminance(loin, luminance(a[2]) * (sombre ? 0.8 : 0.94))),
     collinePres: lisibleAjuste(aLuminance(pres0, luminance(a[2]) * (sombre ? 0.55 : 0.86))),
+    pluie, pluieAlpha: opaciteMax(0.5, (x) => tous(echantillons, pluie, x) && tous(sousNuage, pluie, x)), pluieVif: sombre ? PLUIE_SOMBRE : PLUIE_CLAIRE,
+    neige, neigeAlpha: opaciteMax(0.9, (x) => tous(echantillons, neige, x) && tous(sousNuage, neige, x)), neigeVif: sombre ? NEIGE_SOMBRE : NEIGE_CLAIRE,
   };
 }
 
@@ -389,7 +406,18 @@ export const MARGE_ETOILE = 6;
 export const COLLINES = 72;
 export const BORD = 3;
 /** Les trois nuages : départ (part de la largeur), place dans la hauteur des anneaux, échelle, forme (0 bombé, 1 long). */
-export const NUAGES = Object.freeze([[0.08, 0.06, 0.9, 0], [0.30, 0.52, 0.8, 1], [0.62, 0.86, 0.75, 0]]);
+export const NUAGES = Object.freeze([[0.08, 0.06, 0.9, 0], [0.30, 0.52, 0.8, 1], [0.62, 0.86, 0.75, 0],
+  // Les nuages d'un ciel plus chargé (la météo, 18/12).
+  [0.45, 0.24, 0.7, 1], [0.84, 0.40, 0.85, 0], [0.20, 0.72, 0.95, 1]]);
+/** Sans météo, les trois premiers ; avec elle, autant que la part [nuages] du ciel en porte (PlanCiel.nuagesVisibles). */
+export const nuagesVisibles = (nuages) => (nuages === null || nuages === undefined ? 3 : Math.round(Math.min(1, Math.max(0, nuages)) * NUAGES.length));
+/** Les gouttes ou flocons au plus fort, la pente des gouttes ; leur chute (px/s) et le balancement des flocons (CielVivant). */
+export const GOUTTES = 140, PENTE_PLUIE = 0.18, PLUIE_VITESSE = 420, NEIGE_VITESSE = 32, DANSE_NEIGE = 6;
+/** Les gouttes (CielVivant.gouttes) : [x, y (fractions), vitesse (0,8 à 1,2), taille (0 à 1)], la même suite qu'Android. */
+export function gouttes(nombre, graine) {
+  const r = hasardJava(graine);
+  return Array.from({ length: nombre }, () => [r.nextFloat(), r.nextFloat(), 0.8 + 0.4 * r.nextFloat(), r.nextFloat()]);
+}
 export const NUAGE_VIF = 0.85;
 /** La hauteur du nuage [i] de hauteur [haut] (PlanCiel.nuageY), et si sa bande est libre de texte (bandeLibre). */
 export function nuageY(i, jauge, vue, haut) {
@@ -458,4 +486,46 @@ export function arc(progres, hauteur, jauge, largeur, r, couronne, zones) {
 export function etoilesLibres(liste, largeur, hauteur, zones) {
   const ecart = MARGE_ETOILE + Math.max(VIVANT.deriveX, VIVANT.deriveY);
   return liste.map(([x, y, r]) => !zones.some((z) => touche(z, x * largeur, y * hauteur, r * 1.6 + ecart)));
+}
+
+// --- Le ciel vif (18/12) ------------------------------------------------------------------------
+//
+// « Améliore les arrière-plans, c'est moche » : le ciel garde ses vraies couleurs (CielContinu),
+// juste assombries le soir en thème sombre, et ce sont les textes qui se posent sur un verre dépoli
+// (.verre-ciel), d'une opacité calculée pour que chaque encre y garde son seuil sur la couleur la
+// plus défavorable du ciel. Les nuages, illustrés, prennent les couleurs du moment.
+
+/** La couleur [c] à la part [k] de sa luminance, saturation gardée. */
+const fonce = (c, k) => aLuminance(c, luminance(c) * k);
+
+/**
+ * Le ciel vif du moment : dégradé, collines, nuages (lumière, ombre, bord), lueur, et l'opacité du
+ * verre sous les textes ([verre], couleur [papier]). [gris] : la météo (0 à 1).
+ */
+export function cielVif(e, matin, sombre, gris, encres, papier) {
+  let arrets = brutes(e, matin);
+  if (sombre) {
+    // Le soir sans s'éteindre : le jour à moitié de sa lumière, la nuit telle quelle, plus saturés.
+    const k = 0.42 + 0.58 * rampe(e, 20, -8);
+    arrets = arrets.map((c) => aviver(fonce(c, k), 1.25, 0.95, 1));
+  }
+  // Un ciel couvert tire vers l'ardoise bleutée, pas vers le beige.
+  if (gris > 0) arrets = arrets.map((c) => melange(griser(c, gris), sombre ? [0x3A, 0x48, 0x62] : [0x8E, 0x9C, 0xB4], 0.5 * gris)).map((c) => (sombre ? fonce(c, 1 - 0.3 * gris) : c));
+  const [haut, milieu, bas] = arrets;
+  // Les nuages : un corps éclairé par le haut, une ombre dessous prise dans le ciel, un liseré chaud.
+  let lumiere = melange(suite(NUAGE_CORPS, e), GRIS_NUAGE, 0.6 * gris);
+  let bord = melange(suite(NUAGE_BORD, e), GRIS_NUAGE, 0.6 * gris);
+  if (sombre) { lumiere = fonce(lumiere, 0.35 + 0.4 * rampe(e, 20, -8)); bord = fonce(bord, 0.55); }
+  const ombre = fonce(melange(lumiere, haut, 0.45), sombre ? 0.75 : 0.82);
+  // Les collines : des silhouettes teintées du ciel, la plus proche plus sombre.
+  const loin = fonce(melange(bas, haut, 0.35), sombre ? 0.55 : 0.62);
+  const pres = fonce(melange(bas, haut, 0.7), sombre ? 0.32 : 0.4);
+  // Le verre : la plus faible opacité qui garde chaque encre lisible sur le pire fond.
+  const p = typeof papier === 'string' ? rgb(papier) : papier;
+  const fonds = [...Array.from({ length: 13 }, (_, i) => degrade({ haut, milieu, bas }, i / 12)), lumiere, bord, ombre, loin, pres];
+  let bas0 = 0, haut0 = 1;
+  const tient = (a) => fonds.every((f) => lisible(melange(f, p, a), encres));
+  if (!tient(1)) bas0 = 1;
+  else for (let i = 0; i < 20; i++) { const m = (bas0 + haut0) / 2; if (tient(m)) haut0 = m; else bas0 = m; }
+  return { haut, milieu, bas, lumiere, ombre, bord, collineLoin: loin, collinePres: pres, verre: Math.min(1, haut0 + 0.04), papier: p };
 }

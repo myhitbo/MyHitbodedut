@@ -132,6 +132,8 @@ object Store {
     private const val KEY_VOL_RAPPELS_ACTIFS = "vol_rappels_actifs"
     private const val KEY_VOL_RAPPEL_VU = "vol_rappel_vu"
     private const val KEY_SUIVI_DIRECT = "vol_suivi_direct"
+    private const val KEY_METEO = "ciel_meteo"
+    private const val KEY_METEO_RELEVE = "ciel_meteo_releve"
     private const val KEY_BOUSSOLE_ROSE = "boussole_rose"
     private const val KEY_POSITION_PROPOSEE = "position_proposee"
     private const val KEY_BOUSSOLE_CARTE = "boussole_carte"
@@ -752,6 +754,23 @@ object Store {
 
     fun setBoussoleCarte(context: Context, carte: Boolean) {
         prefs(context).edit().putBoolean(KEY_BOUSSOLE_CARTE, carte).apply()
+    }
+
+    /**
+     * La météo locale dans le ciel du Jour (18/12, Meteo) : éteinte par défaut. Éteinte, le dernier
+     * relevé est oublié.
+     */
+    fun meteo(context: Context): Boolean = prefs(context).getBoolean(KEY_METEO, false)
+
+    fun setMeteo(context: Context, actif: Boolean) {
+        prefs(context).edit().putBoolean(KEY_METEO, actif).apply { if (!actif) remove(KEY_METEO_RELEVE) }.apply()
+    }
+
+    /** Le dernier relevé météo (Meteo.enTexte), qui reste sur le téléphone. */
+    fun meteoReleve(context: Context): Meteo.Releve? = Meteo.deTexte(prefs(context).getString(KEY_METEO_RELEVE, null))
+
+    fun setMeteoReleve(context: Context, r: Meteo.Releve) {
+        prefs(context).edit().putString(KEY_METEO_RELEVE, Meteo.enTexte(r)).apply()
     }
 
     fun suiviDirect(context: Context): Boolean = prefs(context).getBoolean(KEY_SUIVI_DIRECT, false)

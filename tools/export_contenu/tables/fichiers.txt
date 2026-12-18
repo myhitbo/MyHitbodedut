@@ -48,6 +48,7 @@ LibraryRules
 LivresBruts
 MarquesPages
 MelangeMusique
+Meteo
 MusicLibrary
 MusiquePlay
 Notifications

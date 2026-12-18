@@ -218,7 +218,7 @@
     <string name="onboarding_practice">פשוט לדבר</string>
     <string name="onboarding_practice_body">התבודדות היא להתייחד לבד זמן־מה בכל יום ולדבר אל השם בשפה שלכם, כמו שמדברים אל מישהו. בלי נוסח לדקלם, בלי דרגה להגיע אליה.</string>
     <string name="onboarding_private">מה שכתבתם נשאר כאן</string>
-    <string name="onboarding_private_body">האפליקציה מתחברת לאינטרנט רק כשתבקשו זאת בעצמכם: מעקב טיסה בזמן אמת מבקש מ־OpenSky Network את המטוסים באזור משוער, בלי לשלוח את אות הקריאה של הטיסה; חיפוש לפי מספר טיסה שולח ל־adsbdb.com את המספר בלבד. מה שתכתבו נשאר בטלפון הזה, ורק אתם יכולים להוציא אותו, דרך הייצוא.</string>
+    <string name="onboarding_private_body">האפליקציה מתחברת לאינטרנט רק כשתבקשו זאת בעצמכם: מעקב טיסה בזמן אמת מבקש מ־OpenSky Network את המטוסים באזור משוער, בלי לשלוח את אות הקריאה של הטיסה; חיפוש לפי מספר טיסה שולח ל־adsbdb.com את המספר בלבד; מזג האוויר של המקום, אם תפעילו אותו בהגדרות, שולח ל־Open-Meteo את מיקום המקום שלכם בעיגול. מה שתכתבו נשאר בטלפון הזה, ורק אתם יכולים להוציא אותו, דרך הייצוא.</string>
     <string name="onboarding_private_body_route">האפליקציה מתחברת לאינטרנט רק כשתבקשו זאת בעצמכם: חיפוש לפי מספר טיסה שולח ל־adsbdb.com את המספר בלבד. מה שתכתבו נשאר בטלפון הזה, ורק אתם יכולים להוציא אותו, דרך הייצוא.</string>
     <string name="blocker_session_open_subtitle">התבודדות בלי זמן קצוב, כבר %1$s. הטלפון יכול לחכות.</string>
     <string name="session_done_title">דיברתם היום עם השם</string>
@@ -1821,4 +1821,7 @@
     <string name="dedicace_diane">להצלחת דיאן בת פטרישיה, בעלה יונתן וילדיהם רובן, רפאל ואלזה.</string>
     <string name="dedicace_avraham_leah">להצלחה ולזרע של קיימא\nלאברהם בן אביגיל סוזן סולטנה\nולאה שיינא בת ורוניק שרה</string>
     <string name="dedicace_famille">לבריאות ולהצלחת כל משפחתנו וחברינו.</string>
+    <string name="settings_meteo">מזג האוויר המקומי בשמיים</string>
+    <string name="settings_meteo_hint">כבוי כברירת מחדל. כשהוא פעיל, השמיים במסך הבית מראים את מזג האוויר: עננים, גשם, שלג, ערפל. לכל היותר פעם בשעה נשלח מיקום הזמנים, מעוגל לכעשרה קילומטרים, אל Open-Meteo (חינם, ללא חשבון); שום דבר אחר.</string>
+    <string name="settings_meteo_sans_lieu">בחרו קודם מיקום לזמנים: מזג האוויר הוא של המקום הזה.</string>
 </resources>

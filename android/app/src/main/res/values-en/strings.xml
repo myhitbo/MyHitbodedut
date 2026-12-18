@@ -215,7 +215,7 @@
     <string name="onboarding_practice">Just talk</string>
     <string name="onboarding_practice_body">Hitbodedut means withdrawing alone for a while each day and speaking to Hashem in your own language, as you would to someone. No formula to recite, no level to reach.</string>
     <string name="onboarding_private">Your writing stays here</string>
-    <string name="onboarding_private_body">The app only connects to the Internet when you ask it to: live flight tracking asks OpenSky Network for the aircraft in an approximate area, without sending the flight’s callsign; looking up a flight number sends only that number to adsbdb.com. What you write stays on this phone, and only you can take it out, through the export.</string>
+    <string name="onboarding_private_body">The app only connects to the Internet when you ask it to: live flight tracking asks OpenSky Network for the aircraft in an approximate area, without sending the flight’s callsign; looking up a flight number sends only that number to adsbdb.com; local weather, if you turn it on in the settings, sends the rounded position of your place to Open-Meteo. What you write stays on this phone, and only you can take it out, through the export.</string>
     <string name="onboarding_private_body_route">The app only connects to the Internet when you ask it to: looking up a flight number sends only that number to adsbdb.com. What you write stays on this phone, and only you can take it out, through the export.</string>
     <string name="blocker_session_open_subtitle">Hitbodedut with no set length, %1$s so far. The phone can wait.</string>
     <string name="session_done_title">You spoke with Hashem today</string>
@@ -1774,4 +1774,7 @@
     <string name="dedicace_diane">For the success of Diane bat Patricia, her husband Jonathan and their children Ruben, Raphaël and Elsa.</string>
     <string name="dedicace_avraham_leah">For Hatzlachah and Zera shel kayama\nfor Avraham ben Avigail Suzanne Sultana\nand Leah Shayna bat Véronique Sarah</string>
     <string name="dedicace_famille">For the health and success of all our family and friends.</string>
+    <string name="settings_meteo">Local weather in the sky</string>
+    <string name="settings_meteo_hint">Off by default. When on, the home sky shows the actual weather: clouds, rain, snow, mist. At most once an hour, the zmanim location, rounded to about ten kilometres, is sent to Open-Meteo (free, no account); nothing else.</string>
+    <string name="settings_meteo_sans_lieu">Choose a zmanim location first: the weather is that location’s.</string>
 </resources>
