@@ -65,6 +65,59 @@ object TeintesCiel {
     /** Thème clair : la luminance de chaque arrêt, au-dessus de la plus basse permise. */
     private val ECART_CLAIR = floatArrayOf(0.012f, 0.03f, 0.05f)
 
+    /**
+     * La saturation (TSL) au moins de chaque arrêt du ciel, assombri (thème sombre) ou pâli (thème
+     * clair) : demande du propriétaire, « les arrière-plans trop fades » (18/12).
+     */
+    const val VIF_SOMBRE = 0.85
+    const val VIF_CLAIR = 0.95
+
+    /**
+     * [c] plus saturée : sa saturation multipliée par [gain], sans dépasser [vif] (ni baisser), et
+     * au plus [plafond] (l'orangé sombre trop saturé devient brun). Proportionnelle : un gris à
+     * peine teinté, avivé d'un coup, changeait de teinte d'une minute à l'autre et virait au kaki.
+     */
+    fun aviver(c: Int, gain: Double, vif: Double, plafond: Double): Int {
+        val h = hsl(c)
+        val s = minOf(maxOf(h[1], minOf(h[1] * gain, vif)), plafond)
+        return if (s != h[1]) deHsl(h[0], s, h[2]) else c
+    }
+
+    /** Le gain de saturation d'un arrêt en thème clair : au milieu et à l'horizon, il s'efface avec la [chaleur] (le crème de l'heure dorée avivé virait au vert acide). */
+    private fun gain(i: Int, chaleur: Double): Double = 1 + GAIN * (if (i > 0) 1 - chaleur else 1.0)
+
+    /**
+     * Thème sombre : [c] avivée (× 1 + GAIN, VIF_SOMBRE au plus), sauf les teintes vertes, de
+     * 55° à 175°, qui assombries virent au kaki : le gain s'y efface en douceur (de 35° et de
+     * 195°), la saturation n'y croît pas. Au plus [plafond].
+     */
+    fun aviverSombre(c: Int, plafond: Double): Int {
+        val h = hsl(c)[0] * 360
+        val hors = minOf(CielContinu.rampe(h, 55.0, 35.0) + CielContinu.rampe(h, 175.0, 195.0), 1.0)
+        return aviver(c, 1 + GAIN * hors, VIF_SOMBRE, plafond)
+    }
+
+    /**
+     * Les orangés et les jaunes de l'aube et du coucher tirés vers le rouge et le rose, selon la
+     * [chaleur] : assombris, ils restent vifs au lieu de brunir. Rien au-delà de 100° (ni vert ni
+     * bleu), en douceur de 60° à 100°.
+     */
+    fun rosir(c: Int, chaleur: Double): Int {
+        val t = hsl(c)
+        val h = t[0] * 360
+        if (h >= 100.0 || chaleur <= 0) return c
+        val f = 1 - CielContinu.rampe(h, 60.0, 100.0)
+        val h2 = h - f * chaleur * ROSE * (h - TEINTE_ROSE)
+        return deHsl(((h2 + 360) % 360) / 360, t[1], t[2])
+    }
+    /** La teinte vers laquelle l'aube et le coucher tirent (un rose framboise, −15°), et de combien. */
+    private const val TEINTE_ROSE = -15.0
+    private const val ROSE = 0.7
+    /** La saturation au plus du milieu et de l'horizon au plus chaud : 55 % brunissait encore l'orangé, le rose tient 80 %. */
+    private const val PLAFOND_CHAUD = 0.8
+
+    private const val GAIN = 0.6
+
     private const val ECHANTILLONS = 48
     private const val ASTRE_CLAIR = 0.55
     private const val ETOILE_SOMBRE = 0xFFFFF6EC.toInt()
@@ -206,20 +259,18 @@ object TeintesCiel {
             var c = departs[i]
             if (sombre) {
                 val cible = borne * parts[i] * 0.9.pow(reserve)
-                if (luminance(c) > cible) {
-                    // L'orangé sombre devient brun, le vert-de-gris kaki : à l'aube, au coucher et
-                    // jusqu'au bout de l'heure dorée, le milieu et l'horizon tirent vers le violet ou
-                    // le bleu de leur haut, saturation bornée.
-                    if (i > 0 && chaleur > 0) {
-                        c = melange(c, departs[0], 0.45 * chaleur)
-                        val h = hsl(c)
-                        c = deHsl(h[0], minOf(h[1], 1.0 - 0.45 * chaleur), h[2])
-                    }
-                    c = aLuminance(c, cible)
-                }
+                // Chaque arrêt est amené à sa part de la borne, la nuit éclaircie comme le jour
+                // assombri, et avivé : sans quoi le ciel sombre tournait au marine terne (18/12).
+                // L'orangé sombre devient brun, le vert-de-gris kaki : à l'aube, au coucher et
+                // jusqu'au bout de l'heure dorée, le milieu et l'horizon tirent vers le violet ou
+                // le bleu de leur haut, et leurs orangés vers le rouge et le rose (rosir), qui
+                // restent vifs une fois assombris ; jamais de vert avivé (aviverSombre).
+                val chaud = if (i > 0) chaleur else 0.0
+                if (chaud > 0) c = rosir(melange(c, departs[0], 0.45 * chaud), chaud)
+                c = aLuminance(aviverSombre(c, 1.0 - (1.0 - PLAFOND_CHAUD) * chaud), cible)
             } else {
                 val cible = borne + ECART_CLAIR[i] + 0.01 * reserve
-                if (luminance(c) < cible) c = aLuminance(c, minOf(cible, 1.0))
+                if (luminance(c) < cible) c = aLuminance(aviver(c, gain(i, chaleur), VIF_CLAIR, 1.0), minOf(cible, 1.0))
             }
             c
         }

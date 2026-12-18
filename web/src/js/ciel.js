@@ -56,6 +56,8 @@ export const MILIEU = 0.55;
 export const MARGE = 0.05;
 /** Thème clair : la luminance de chaque arrêt, au-dessus de la plus basse permise. */
 export const ECART_CLAIR = Object.freeze([0.012, 0.03, 0.05]);
+/** La saturation (TSL) au moins de chaque arrêt, assombri ou pâli : sans elle, le ciel du jour sombre tournait au marine terne (18/12). */
+export const VIF_SOMBRE = 0.85, VIF_CLAIR = 0.95;
 const ECHANTILLONS = 48;
 const ASTRE_CLAIR = 0.55;
 
@@ -219,7 +221,7 @@ export const partMatin = (angleHoraire) => rampe(Math.sin(rad(angleHoraire)), PA
 /** L'astre s'efface là où son arc recommence : le soleil autour de minuit (jour polaire), la lune autour de midi (nuit polaire). */
 export const fonduArc = (angleHoraire, soleil) => (soleil ? rampe(Math.abs(angleHoraire), 180, 165) : rampe(Math.abs(angleHoraire), 0, 15));
 export function partsSombre(e) {
-  const nuit = [0.25, 0.40, 0.55], crepuscule = [0.36, 0.48, 0.56], jour = [0.38, 0.44, 0.52];
+  const nuit = [0.25, 0.42, 0.62], crepuscule = [0.62, 0.78, 0.9], jour = [0.68, 0.8, 0.9];
   const [a, b, t] = e <= -12 ? [nuit, nuit, 0] : e < -3 ? [nuit, crepuscule, (e + 12) / 9] : e < 6 ? [crepuscule, crepuscule, 0] : e < 12 ? [crepuscule, jour, (e - 6) / 6] : [jour, jour, 0];
   return a.map((v, i) => v + (b[i] - v) * t);
 }
@@ -254,20 +256,41 @@ function calculerArrets(e, matin, sombre, b, reserve) {
     let c = depart;
     if (sombre) {
       const cible = b * parts[i] * 0.9 ** reserve;
-      if (luminance(c) > cible) {
-        if (i > 0 && w > 0) {
-          c = melange(c, departs[0], 0.45 * w);
-          const [h, s, l] = hsl(c);
-          c = deHsl(h, Math.min(s, 1 - 0.45 * w), l);
-        }
-        c = aLuminance(c, cible);
-      }
+      // Chaque arrêt est amené à sa part de la borne, la nuit éclaircie comme le jour assombri, et avivé (18/12) ;
+      // à l'aube et au coucher, le milieu et l'horizon tirent vers leur haut, leurs orangés vers le rose (TeintesCiel).
+      const chaud = i > 0 ? w : 0;
+      if (chaud > 0) c = rosir(melange(c, departs[0], 0.45 * chaud), chaud);
+      c = aLuminance(aviverSombre(c, 1 - (1 - PLAFOND_CHAUD) * chaud), cible);
     } else {
       const cible = b + ECART_CLAIR[i] + 0.01 * reserve;
-      if (luminance(c) < cible) c = aLuminance(c, Math.min(cible, 1));
+      if (luminance(c) < cible) c = aLuminance(aviver(c, gain(i, w), VIF_CLAIR, 1), Math.min(cible, 1));
     }
     return c;
   });
+}
+
+/** [c] plus saturée : × [gain], sans dépasser [vif] ni baisser, au plus [plafond] (TeintesCiel.aviver : un gris à peine teinté avivé d'un coup virait au kaki). */
+function aviver(c, gain, vif, plafond) {
+  const [h, s, l] = hsl(c);
+  const s2 = Math.min(Math.max(s, Math.min(s * gain, vif)), plafond);
+  return s2 !== s ? deHsl(h, s2, l) : c;
+}
+
+/** Le gain de saturation d'un arrêt : plein en haut ; au milieu et à l'horizon, il s'efface avec la chaleur (TeintesCiel.gain). */
+const GAIN = 0.6;
+const gain = (i, w) => 1 + GAIN * (i > 0 ? 1 - w : 1);
+/** Thème sombre : avivée, sauf les teintes vertes (55° à 175°, en douceur de 35° et de 195°), qui assombries virent au kaki (TeintesCiel.aviverSombre). */
+function aviverSombre(c, plafond) {
+  const h = hsl(c)[0] * 360;
+  return aviver(c, 1 + GAIN * Math.min(rampe(h, 55, 35) + rampe(h, 175, 195), 1), VIF_SOMBRE, plafond);
+}
+/** Les orangés de l'aube et du coucher tirés vers le rose framboise (−15°) selon la chaleur : assombris, ils restent vifs (TeintesCiel.rosir). */
+const TEINTE_ROSE = -15, ROSE = 0.7, PLAFOND_CHAUD = 0.8;
+function rosir(c, w) {
+  const [h0, s, l] = hsl(c), h = h0 * 360;
+  if (h >= 100 || w <= 0) return c;
+  const h2 = h - (1 - rampe(h, 60, 100)) * w * ROSE * (h - TEINTE_ROSE);
+  return deHsl(((h2 + 360) % 360) / 360, s, l);
 }
 
 /** Ce qu'une couleur a de couleur : l'écart entre son plus fort et son plus faible canal, de 0 à 1. */

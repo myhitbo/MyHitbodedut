@@ -138,9 +138,10 @@ object CielContinu {
 
     /** Thème sombre : la luminance de chaque arrêt, en part de la plus haute permise. */
     fun partsSombre(e: Double): FloatArray {
-        val nuit = floatArrayOf(0.25f, 0.40f, 0.55f)
-        val crepuscule = floatArrayOf(0.36f, 0.48f, 0.56f)
-        val jour = floatArrayOf(0.38f, 0.44f, 0.52f)
+        // Relevées le 18/12 (« les arrière-plans trop fades ») : le ciel prend presque toute la luminance permise.
+        val nuit = floatArrayOf(0.25f, 0.42f, 0.62f)
+        val crepuscule = floatArrayOf(0.62f, 0.78f, 0.90f)
+        val jour = floatArrayOf(0.68f, 0.80f, 0.90f)
         val (a, b, t) = when {
             e <= -12 -> Triple(nuit, nuit, 0.0)
             e < -3 -> Triple(nuit, crepuscule, (e + 12) / 9)
