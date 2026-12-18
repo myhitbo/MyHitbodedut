@@ -1869,4 +1869,7 @@
     <string name="dedicace_diane">Pour la réussite de Diane bat Patricia, de son mari Jonathan et de leurs enfants Ruben, Raphaël et Elsa.</string>
     <string name="dedicace_avraham_leah">Pour la Hatsla’ha et le Zéra chel kayama\nd’Avraham ben Avigail Suzanne Sultana\net de Leah Shayna bat Véronique Sarah</string>
     <string name="dedicace_famille">Pour la santé et la réussite de toute notre famille et de nos amis.</string>
+    <string name="settings_meteo">Météo du lieu dans le ciel</string>
+    <string name="settings_meteo_hint">Désactivé par défaut. Activé, le ciel de l’accueil montre le temps qu’il fait : nuages, pluie, neige, brume. Une fois par heure au plus, la position du lieu des zmanim, arrondie à une dizaine de kilomètres, est envoyée à Open-Meteo (gratuit, sans compte) ; rien d’autre.</string>
+    <string name="settings_meteo_sans_lieu">Choisissez d’abord un lieu des zmanim : la météo est celle de ce lieu.</string>
 </resources>

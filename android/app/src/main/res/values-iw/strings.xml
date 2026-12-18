@@ -1821,4 +1821,7 @@
     <string name="dedicace_diane">להצלחת דיאן בת פטרישיה, בעלה יונתן וילדיהם רובן, רפאל ואלזה.</string>
     <string name="dedicace_avraham_leah">להצלחה ולזרע של קיימא\nלאברהם בן אביגיל סוזן סולטנה\nולאה שיינא בת ורוניק שרה</string>
     <string name="dedicace_famille">לבריאות ולהצלחת כל משפחתנו וחברינו.</string>
+    <string name="settings_meteo">מזג האוויר המקומי בשמיים</string>
+    <string name="settings_meteo_hint">כבוי כברירת מחדל. כשהוא פעיל, השמיים במסך הבית מראים את מזג האוויר: עננים, גשם, שלג, ערפל. לכל היותר פעם בשעה נשלח מיקום הזמנים, מעוגל לכעשרה קילומטרים, אל Open-Meteo (חינם, ללא חשבון); שום דבר אחר.</string>
+    <string name="settings_meteo_sans_lieu">בחרו קודם מיקום לזמנים: מזג האוויר הוא של המקום הזה.</string>
 </resources>

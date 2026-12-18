@@ -1912,6 +1912,9 @@ textarea.carnet-champ { resize: none; line-height: 1.4; }
     radial-gradient(18% 14% at 78% 52%, var(--nuage) 98%, transparent);
 }
 .ciel-collines { left: 0; width: 100%; display: block; }
+/* La météo (18/12) : la brume en longs voiles qui glissent, la pluie et la neige dans une toile. */
+.ciel-brume { position: absolute; }
+.ciel-pluie { position: absolute; left: 0; top: 0; pointer-events: none; }
 /* Le ciel vivant (CielVivant.kt) : les étoiles scintillent (8 à 16 s, de 100 à 45 % de leur éclat)
    et dérivent de ±3 px sur 40 s (±1,5 px sur 31 s en hauteur) ; le halo respire sur 12 s (−6 % de
    taille, −18 % d'éclat) ; les rayons de l'heure dorée font un tour en trois minutes ; les nuages
@@ -1924,7 +1927,9 @@ textarea.carnet-champ { resize: none; line-height: 1.4; }
   .ciel-halo { animation: ciel-souffle 12s ease-in-out infinite; }
   .ciel-rayons { animation: ciel-rayons 180s linear infinite; }
   .ciel-route { animation: ciel-nuage 60s linear infinite; will-change: transform; }
+  .ciel-brume { animation: ciel-brume 60s linear infinite alternate; }
 }
+@keyframes ciel-brume { from { transform: translateX(0); } to { transform: translateX(var(--decale)); } }
 @keyframes ciel-scintille { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes ciel-derive-x { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
 @keyframes ciel-derive-y { from { transform: translateY(-1.5px); } to { transform: translateY(1.5px); } }

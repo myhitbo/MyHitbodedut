@@ -1774,4 +1774,7 @@
     <string name="dedicace_diane">For the success of Diane bat Patricia, her husband Jonathan and their children Ruben, Raphaël and Elsa.</string>
     <string name="dedicace_avraham_leah">For Hatzlachah and Zera shel kayama\nfor Avraham ben Avigail Suzanne Sultana\nand Leah Shayna bat Véronique Sarah</string>
     <string name="dedicace_famille">For the health and success of all our family and friends.</string>
+    <string name="settings_meteo">Local weather in the sky</string>
+    <string name="settings_meteo_hint">Off by default. When on, the home sky shows the actual weather: clouds, rain, snow, mist. At most once an hour, the zmanim location, rounded to about ten kilometres, is sent to Open-Meteo (free, no account); nothing else.</string>
+    <string name="settings_meteo_sans_lieu">Choose a zmanim location first: the weather is that location’s.</string>
 </resources>

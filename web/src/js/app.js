@@ -27,6 +27,7 @@ import { ajouts as ajoutsDuJour, dateHilloula, debutMoisHebreu, hilloulotPour, c
 import { ALLUMAGES, heure as heureZman, jour as zmanimDuJour } from './zmanim.js';
 import * as Ciel from './ciel.js';
 import * as Vol from './vol.js';
+import * as Meteo from './meteo.js';
 import * as Boussole from './boussole.js';
 import * as Tikkun from './tikkun.js';
 import { RELAIS_VOL } from './relais.js';
@@ -535,12 +536,33 @@ function cielMaintenant() {
  * prefers-reduced-motion. Avec « Contraste élevé », pas de ciel.
  */
 let cielCalcule = null;
+/** La météo du lieu, si son interrupteur est allumé et qu'elle date de moins de trois heures (Meteo.kt). */
+function effetMeteo() {
+  if (!store.meteo()) return Meteo.AUCUN;
+  const r = store.meteoReleve();
+  return Meteo.valable(r, Date.now()) ? Meteo.effet(r) : Meteo.AUCUN;
+}
+let meteoEnCours = false;
+/** Redemande la météo du lieu des zmanim, une fois par heure au plus ; reçue, le ciel se repose. Rien ne part sans l'interrupteur ni sans lieu. */
+async function actualiserMeteo() {
+  if (!store.meteo() || meteoEnCours) return;
+  const lieu = store.lieu();
+  if (!lieu) return;
+  const maintenant = Date.now();
+  if (!Meteo.aRedemander(store.meteoReleve(), maintenant)) return;
+  meteoEnCours = true;
+  const r = await Meteo.demander(lieu.latitude, lieu.longitude, maintenant);
+  meteoEnCours = false;
+  if (r) { store.setMeteoReleve(r); requestAnimationFrame(poserCiel); }
+}
 function poserCiel() {
   const ecranJour = app.querySelector('.ecran[data-ciel]');
   const defile = ecranJour?.querySelector('.defile');
   if (!ecranJour || !defile) return;
   defile.querySelector('.ciel-decor')?.remove();
   if (document.documentElement.dataset.fond === 'contraste') { ecranJour.classList.remove('avec-ciel-page'); return; }
+  actualiserMeteo();
+  const meteo = effetMeteo();
   // Le soleil du lieu, sinon le soleil moyen de l'heure ; la lune du jour du mois hébreu.
   const maintenant = new Date();
   const lieu = store.lieu();
@@ -567,8 +589,9 @@ function poserCiel() {
   temoin.remove();
   // Au quart de degré et au vingtième du matin, comme TeintesCiel.pourCiel.
   const quart = Math.round(e * 4) / 4, matin = Math.round(Ciel.partMatin(soleil.angleHoraire) * 20) / 20;
-  const cle = JSON.stringify([quart, matin, papier, encres]);
-  if (cielCalcule?.cle !== cle) cielCalcule = { cle, t: Ciel.teintesCiel(quart, matin, sombre, encres, Ciel.hex(papier)) };
+  const gris = Math.round(meteo.gris * 20) / 20;
+  const cle = JSON.stringify([quart, matin, papier, encres, gris]);
+  if (cielCalcule?.cle !== cle) cielCalcule = { cle, t: Ciel.teintesCiel(quart, matin, sombre, encres, Ciel.hex(papier), gris) };
   const t = cielCalcule.t;
   const css = (c, a = 1) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${Math.round(a * 1000) / 1000})`;
   const vue = defile.clientHeight, largeur = defile.clientWidth;
@@ -594,7 +617,7 @@ function poserCiel() {
 
   const decor = h('div', { class: 'ciel-decor', 'aria-hidden': 'true' });
   // Les étoiles s'allument avec la profondeur du crépuscule.
-  const allumage = Ciel.allumage(e);
+  const allumage = Ciel.allumage(e) * meteo.etoiles;
   if (allumage > 0) {
     const [nombre, limite] = Ciel.planEtoiles(largeur, vue);
     const liste = Ciel.etoiles(nombre, 29, sombre ? 0.7 : 1.0, sombre ? 1.7 : 2.0);
@@ -616,7 +639,9 @@ function poserCiel() {
     astres.style.setProperty('--trou', `radial-gradient(circle ${rayon}px at ${cx}px ${cy}px, transparent ${rayon - 0.5}px, #000 ${rayon + 0.5}px)`);
   }
   // L'astre paraît et s'efface à l'horizon, et là où son arc recommence (jour et nuit polaires).
-  const { estSoleil, astre: visible, lueur } = Ciel.visibilites(e, soleil.angleHoraire);
+  // Derrière les nuages d'un ciel couvert, l'astre se devine à peine.
+  const vis = Ciel.visibilites(e, soleil.angleHoraire);
+  const { estSoleil } = vis, visible = vis.astre * meteo.astre, lueur = vis.lueur * meteo.astre;
   const r = estSoleil ? Ciel.rayonSoleil(e) : Ciel.RAYON_LUNE;
   const place = j ? Ciel.arc(estSoleil ? soleil.progresJour : soleil.progresNuit, Ciel.elevationDessinee(estSoleil ? e : -e), j, largeur, r, r * Ciel.COURONNE, zones) : null;
   if (place && lueur > 0) {
@@ -643,8 +668,9 @@ function poserCiel() {
   }
   // Les nuages prennent la lumière du moment : le bord éclairé dessous, le corps dessus. Vifs dans la
   // bande des anneaux, loin de tout texte ; bornés (Ciel.teintesCiel) si un texte croise leur bande.
-  const presence = Ciel.presenceNuages(e);
-  Ciel.NUAGES.forEach(([x0, , echelle, forme], i) => {
+  // Avec la météo, autant de nuages que le ciel en porte, et visibles la nuit s'il est couvert.
+  const presence = Math.max(Ciel.presenceNuages(e), 0.9 * meteo.gris);
+  Ciel.NUAGES.slice(0, Ciel.nuagesVisibles(meteo.nuages)).forEach(([x0, , echelle, forme], i) => {
     const [l0, h0] = forme ? Ciel.TAILLE_VOILE : Ciel.TAILLE_NUAGE;
     const l = l0 * echelle, haut = h0 * echelle, x = x0 * largeur, vitesse = Ciel.VIVANT.nuageVitesse * (forme ? 0.7 : 1), duree = (largeur + l) / vitesse;
     const y = Ciel.nuageY(i, j, vue, haut);
@@ -654,6 +680,17 @@ function poserCiel() {
       h('div', { class: `ciel-nuage${forme ? ' voile' : ''}`, style: `top:${Ciel.BORD}px;height:${haut}px;--nuage:${css(vif ? t.bordVif : t.bord)};opacity:${op(vif ? Ciel.NUAGE_VIF : t.bordAlpha)}` }),
       h('div', { class: `ciel-nuage${forme ? ' voile' : ''}`, style: `top:0;height:${haut}px;--nuage:${css(vif ? t.corpsVif : t.corps)};opacity:${op(vif ? Ciel.NUAGE_VIF : t.corpsAlpha)}` })));
   });
+  // La brume : de longs voiles pâles sur le bas de l'écran, à l'opacité bornée des nuages.
+  if (meteo.brume > 0) {
+    for (let k = 0; k < 4; k++) {
+      const haut = Ciel.TAILLE_VOILE[1] * 1.5;
+      astres.append(h('div', { class: 'ciel-brume', style: `top:${vue * (0.42 + 0.15 * k)}px;height:${haut}px;width:${largeur * 1.6}px;left:${-0.6 * largeur + k * 0.15 * largeur}px;`
+        + `--decale:${0.6 * largeur}px;animation-duration:${(0.6 * largeur) / (Ciel.VIVANT.voileVitesse * (1 + 0.3 * k))}s;animation-delay:${-k * 7}s` },
+        h('div', { class: 'ciel-nuage voile', style: `top:0;bottom:0;--nuage:${css(t.corps)};opacity:${Math.round(t.corpsAlpha * meteo.brume * 0.6 * 1000) / 1000}` })));
+    }
+  }
+  // La pluie et la neige tombent sur l'écran ; sous un texte, à l'opacité bornée.
+  if (meteo.pluie > 0 || meteo.neige > 0) astres.append(precipitations(t, meteo, largeur, vue, zones, j));
   decor.append(astres);
   // Les deux collines du bas du premier écran, en aplats.
   const collines = s('svg', { class: 'ciel-collines', viewBox: '0 0 100 100', preserveAspectRatio: 'none', style: `top:${vue - Ciel.COLLINES}px;height:${Ciel.COLLINES}px` });
@@ -661,6 +698,71 @@ function poserCiel() {
     s('path', { d: 'M0 78C30 50 55 72 76 60C88 54 95 62 100 60L100 100L0 100Z', fill: css(t.collinePres) }));
   decor.append(collines);
   defile.prepend(decor);
+}
+
+/**
+ * Les gouttes ou les flocons (CielPage.precipitations) dans une toile de la taille du premier écran,
+ * redessinée à chaque image tant qu'elle est dans la page ; immobile si le système demande moins
+ * d'animations. Rien sur la plaque des anneaux.
+ */
+function precipitations(t, meteo, largeur, vue, zones, j) {
+  const toile = h('canvas', { class: 'ciel-pluie' });
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  toile.width = Math.round(largeur * ratio);
+  toile.height = Math.round(vue * ratio);
+  toile.style.width = `${largeur}px`;
+  toile.style.height = `${vue}px`;
+  const ctx = toile.getContext('2d');
+  if (!ctx) return toile;
+  const neige = meteo.neige > meteo.pluie;
+  const n = Math.floor(Ciel.GOUTTES * (neige ? meteo.neige : meteo.pluie));
+  const gouttes = Ciel.gouttes(Ciel.GOUTTES, 30);
+  const css = (c, a) => `rgb(${c[0]} ${c[1]} ${c[2]} / ${a})`;
+  const fixe = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const debut = performance.now();
+  const dessiner = (maintenant) => {
+    const sec = fixe ? 0 : (maintenant - debut) / 1000;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, largeur, vue);
+    ctx.save();
+    if (j) {
+      // Le cercle des anneaux retiré de la toile.
+      const rayon = Math.min(j.droite - j.gauche, j.bas - j.haut) / 2;
+      ctx.beginPath();
+      ctx.rect(0, 0, largeur, vue);
+      ctx.arc((j.gauche + j.droite) / 2, (j.haut + j.bas) / 2, rayon, 0, 2 * Math.PI);
+      ctx.clip('evenodd');
+    }
+    ctx.lineCap = 'round';
+    ctx.lineWidth = neige ? 1 : 1.2;
+    for (let i = 0; i < n; i++) {
+      const [gx, gy, v, taille] = gouttes[i];
+      const longueur = neige ? 0 : 10 + 8 * taille;
+      const vitesse = (neige ? Ciel.NEIGE_VITESSE : Ciel.PLUIE_VITESSE) * v;
+      const cycle = vue + longueur + 8;
+      const y = ((gy * cycle + sec * vitesse) % cycle) - longueur;
+      const x = gx * largeur + (neige ? Ciel.DANSE_NEIGE * Math.sin(sec * 0.9 + taille * 6.28) : 0);
+      const r = neige ? 1.2 + 1.6 * taille : longueur;
+      const sousTexte = zones.some((z) => x + r + 2 > z.gauche && x - r - 2 < z.droite && y + r + 2 > z.haut && y - r - 2 < z.bas);
+      if (neige) {
+        ctx.fillStyle = sousTexte ? css(t.neige, t.neigeAlpha) : css(t.neigeVif, 0.85);
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 2 * Math.PI);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = sousTexte ? css(t.pluie, t.pluieAlpha) : css(t.pluieVif, 0.55);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - longueur * Ciel.PENTE_PLUIE, y + longueur);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    // L'image suivante, tant que la toile est dans la page (poserCiel la remplace chaque minute).
+    if (!fixe) requestAnimationFrame((m) => { if (toile.isConnected) dessiner(m); });
+  };
+  requestAnimationFrame((m) => (toile.isConnected ? dessiner(m) : null));
+  return toile;
 }
 
 /** La lune de ce jour du mois, à plat : le disque à peine, puis sa part éclairée (PlanCiel.peindreLune). */
@@ -5133,6 +5235,11 @@ function ecranReglages() {
         h('label', { class: 'ligne' }, h('span', { class: 'corps' }, h('div', { class: 'nom' }, tr.t('settings_grand_texte'))),
           h('input', { type: 'checkbox', role: 'switch', class: 'interrupteur', checked: store.lectureEchelle() >= 1.4, 'aria-label': tr.t('settings_grand_texte'),
             onchange: (e) => { store.setLectureEchelle(e.target.checked ? 1.4 : 1); rendre(); } })),
+        // La météo du lieu dans le ciel du Jour (18/12, Meteo.kt) : éteinte par défaut ; sans lieu des zmanim, l'aide le dit.
+        h('label', { class: 'ligne' }, h('span', { class: 'corps' }, h('div', { class: 'nom' }, tr.t('settings_meteo')),
+          h('div', { class: 'etat' }, tr.t(store.meteo() && !store.lieu() ? 'settings_meteo_sans_lieu' : 'settings_meteo_hint'))),
+          h('input', { type: 'checkbox', role: 'switch', class: 'interrupteur', checked: store.meteo(), 'aria-label': tr.t('settings_meteo'),
+            onchange: (e) => { store.setMeteo(e.target.checked); rendre(); } })),
         ligne({ nom: tr.t('settings_ouverture'), etat: tr.t(OUVERTURES.find(([c]) => c === store.ouverture())[1]),
           onclick: () => choisirDans(tr.t('settings_ouverture'), OUVERTURES.map(([, n]) => tr.t(n)), OUVERTURES.findIndex(([c]) => c === store.ouverture()),
             (j) => { store.setOuverture(OUVERTURES[j][0]); rendre(); }) })),

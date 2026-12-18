@@ -224,6 +224,7 @@ class MainActivity : AppCompatActivity(), NoteDialog.Hote {
         choixLieu.rafraichirSiBesoin()
         findViewById<View>(R.id.hero_plate).postDelayed(veilleCiel, CIEL_MS)
         gardeCiel.reprendre()
+        actualiserMeteo()
     }
 
     override fun onPause() {
@@ -248,6 +249,7 @@ class MainActivity : AppCompatActivity(), NoteDialog.Hote {
     private val veilleCiel = object : Runnable {
         override fun run() {
             renderCiel()
+            actualiserMeteo()
             findViewById<View>(R.id.hero_plate).postDelayed(this, CIEL_MS)
         }
     }
@@ -269,11 +271,43 @@ class MainActivity : AppCompatActivity(), NoteDialog.Hote {
                 android.content.res.Configuration.UI_MODE_NIGHT_YES
             // Le ciel continu (24/11) : la hauteur du vrai soleil au lieu choisi, revue chaque minute (veilleCiel).
             val etat = CielDuJour.etat(this)
-            cielPage.regler(etat, TeintesCiel.pourCiel(etat.hauteur, etat.matin, sombre, encresDuJour(), Apparence.couleur(this, R.color.paper)), sombre)
+            val meteo = effetMeteo()
+            cielPage.regler(etat, TeintesCiel.pourCiel(etat.hauteur, etat.matin, sombre, encresDuJour(), Apparence.couleur(this, R.color.paper), meteo.gris), sombre, meteo)
             if (scroll.background !== cielPage) scroll.background = cielPage
         }
         fondBarreDepart()
         findViewById<TextView>(R.id.nav_zmanim).setCompoundDrawablesRelativeWithIntrinsicBounds(CielDuJour.icone(phase), 0, R.drawable.ic_chevron, 0)
+    }
+
+    /** La météo du lieu, si son interrupteur est allumé et qu'elle date de moins de trois heures (Meteo). */
+    private fun effetMeteo(): Meteo.Effet {
+        if (!BuildConfig.SUIVI_VOL || !Store.meteo(this)) return Meteo.Effet.AUCUN
+        val r = Store.meteoReleve(this)
+        return if (Meteo.valable(r, System.currentTimeMillis())) Meteo.effet(r) else Meteo.Effet.AUCUN
+    }
+
+    private var meteoEnCours = false
+
+    /**
+     * Redemande la météo du lieu des zmanim, une fois par heure au plus, hors du fil principal ;
+     * reçue, le ciel se redessine. Rien ne part sans l'interrupteur ni sans lieu choisi.
+     */
+    private fun actualiserMeteo() {
+        if (!BuildConfig.SUIVI_VOL || !Store.meteo(this) || meteoEnCours) return
+        val lieu = Store.lieuZmanim(this) ?: return
+        val maintenant = System.currentTimeMillis()
+        if (!Meteo.aRedemander(Store.meteoReleve(this), maintenant)) return
+        meteoEnCours = true
+        Thread {
+            val r = Meteo.demander(lieu.latitude, lieu.longitude, maintenant)
+            runOnUiThread {
+                meteoEnCours = false
+                if (r != null && !isDestroyed) {
+                    Store.setMeteoReleve(this, r)
+                    renderCiel()
+                }
+            }
+        }.apply { isDaemon = true }.start()
     }
 
     /**

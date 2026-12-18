@@ -77,6 +77,25 @@ object CielVivant {
 
     /** Vitesse des nuages du jour, et du voile de l'aube et du coucher, en dp par seconde. */
     const val NUAGE_DP_S = 3f
+
+    /** La pluie et la neige (18/12) : leur chute (dp/s), le balancement des flocons (dp). */
+    const val PLUIE_DP_S = 420f
+    const val NEIGE_DP_S = 32f
+    const val DANSE_NEIGE_DP = 6f
+    const val CHAMPS_GOUTTE = 4
+
+    /** Les gouttes : x, y (fractions), vitesse (0,8 à 1,2), taille (0 à 1), toujours les mêmes pour la même graine. */
+    fun gouttes(nombre: Int, graine: Long): FloatArray {
+        val r = java.util.Random(graine)
+        return FloatArray(nombre * CHAMPS_GOUTTE).also { g ->
+            for (i in 0 until nombre) {
+                g[i * CHAMPS_GOUTTE] = r.nextFloat()
+                g[i * CHAMPS_GOUTTE + 1] = r.nextFloat()
+                g[i * CHAMPS_GOUTTE + 2] = 0.8f + 0.4f * r.nextFloat()
+                g[i * CHAMPS_GOUTTE + 3] = r.nextFloat()
+            }
+        }
+    }
     const val VOILE_DP_S = 2f
 
     /**
