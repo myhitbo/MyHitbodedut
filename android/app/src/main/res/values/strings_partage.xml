@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Partager l'application (17/12).
+
+    À part du grand strings.xml : ces quatre lignes se lisent d'un coup d'œil,
+    et Android réunit de toute façon tous les fichiers d'un dossier values.
+-->
+<resources>
+    <string name="section_partage_app">Partager l’application</string>
+    <string name="section_partage_app_hint">La hitbodedout se transmet d’ami à ami. Si l’application vous aide, faites-la connaître : le lien part par la messagerie de votre choix, et rien ne s’envoie sans vous.</string>
+    <string name="partage_app_bouton">Partager l’application</string>
+    <string name="partage_app_texte">Je fais ma hitbodedout avec cette application. Elle est gratuite, et elle m’aide à tenir chaque jour.</string>
+</resources>
