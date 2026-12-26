@@ -407,7 +407,7 @@ public final class ReglagesModele {
     /// Les durées de report proposées (pickMinutes).
     public static let reports = [5, 10, 15, 30, 60]
     /// La page publique des règles de confidentialité (CelebrationActivity.LIEN_WEB + « confidentialite.html »).
-    public static let lienConfidentialite = "https://hil123.github.io/myhitbodedut-web/confidentialite.html"
+    public static let lienConfidentialite = CelebrationModele.lienWeb + "confidentialite.html"
 
     private let magasin: Magasin
     private let contenus: ContenusApp

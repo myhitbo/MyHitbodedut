@@ -119,7 +119,7 @@ struct CelebrationModeleTests {
     @Test func lePartageDitLaSeanceLaSerieEtLeLien() throws {
         let jour = try SeanceOutils.jour("2026-11-18")
         let seul = Self.modele(CelebrationDemande(minutes: 20, dateNote: jour), jour: jour)
-        let lien = Libelle("partage_lien", .texte("https://hil123.github.io/myhitbodedut-web/"))
+        let lien = Libelle("partage_lien", .texte("https://myhitbodedut.pages.dev/"))
         let texte = Libelle("partage_texte", .libelle(Libelle.pluriel("partage_minutes", quantite: 20, .entier(20))))
         #expect(seul.lignesPartage == [texte, lien])
 
@@ -136,7 +136,7 @@ struct CelebrationModeleTests {
         let ecrit = serie.textePartage { traducteur.texte($0) }
         let lignes = ecrit.split(separator: "\n", omittingEmptySubsequences: false)
         #expect(lignes.count == 3)
-        #expect(ecrit.hasSuffix("https://hil123.github.io/myhitbodedut-web/"))
+        #expect(ecrit.hasSuffix("https://myhitbodedut.pages.dev/"))
     }
 
     @Test func leBravoEnAttenteSePrendUneSeuleFois() async throws {

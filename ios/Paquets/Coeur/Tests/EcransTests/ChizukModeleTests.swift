@@ -418,7 +418,7 @@ struct ChizukModeleTests {
         await modele.charger()
         let traducteur = try Traducteur(catalogue: Fichiers.catalogue(), langue: "fr")
         let lien = traducteur.texte(modele.lienPartage)
-        #expect(lien == "Essayez, vous aussi, gratuitement\u{a0}: https://hil123.github.io/myhitbodedut-web/")
+        #expect(lien == "Essayez, vous aussi, gratuitement\u{a0}: https://myhitbodedut.pages.dev/")
         let partage = modele.textePartage { traducteur.texte($0) }
         #expect(partage == "\u{05D0}\u{05B7}\n\nA fr\n\n— Tehilim 1:1\n\n" + lien)
         #expect(modele.libellePartager == Libelle("chizuk_partager"))

@@ -144,7 +144,7 @@ public final class ChizukModele {
     /// Le moment de cet écran : la demande, qui tire dans tout le publiable.
     public static let moment = Moment.demande
     /// Le site, que le partage nomme (CelebrationActivity.LIEN_WEB).
-    public static let lienWeb = "https://hil123.github.io/myhitbodedut-web/"
+    public static let lienWeb = CelebrationModele.lienWeb
 
     private let magasin: Magasin
     private let contenus: ContenusApp

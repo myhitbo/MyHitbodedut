@@ -41,6 +41,35 @@ class ConfidentialiteTest {
         assertTrue(File("src/main/res/layout/activity_settings.xml").readText().contains("@string/settings_confidentialite"))
     }
 
+    /**
+     * La même adresse dans les trois éditions (17/12).
+     *
+     * Ce test ne tenait qu'Android et le site ; iOS a dérivé tout seul, et y est
+     * resté : il gardait `hil123.github.io`, morte depuis que le compte s'appelle
+     * `myhitbo`. Ses deux partages menaient à une page d'erreur, et le lien des
+     * règles de confidentialité aussi — ce que Google Play et l'App Store exigent
+     * de trouver. Ses propres tests épinglaient l'adresse morte, donc ils
+     * passaient au vert et rien ne sonnait. L'adresse n'est maintenant écrite
+     * qu'une fois par édition, et ce test tient les trois ensemble.
+     */
+    @Test
+    fun `les trois editions pointent vers la meme adresse`() {
+        val adresse = "https://myhitbodedut.pages.dev/"
+        assertTrue("Android", source("CelebrationActivity.kt").contains("const val LIEN_WEB = \"$adresse\""))
+        assertTrue("le site", File("../../web/src/js/app.js").readText().contains("const LIEN_WEB = '$adresse';"))
+        val ecrans = File("../../ios/Paquets/Coeur/Sources/Ecrans")
+        fun swift(f: String) = File(ecrans, "$f.swift").readText()
+        assertTrue("iOS, l'adresse", swift("CelebrationModele").contains("public static let lienWeb = \"$adresse\""))
+        // Le 'hizouk et la confidentialité la reprennent, au lieu de la recopier.
+        assertTrue("iOS, le 'hizouk", swift("ChizukModele").contains("public static let lienWeb = CelebrationModele.lienWeb"))
+        assertTrue("iOS, la confidentialité", swift("ReglagesModele")
+            .contains("public static let lienConfidentialite = CelebrationModele.lienWeb + \"confidentialite.html\""))
+        val morte = File("../../ios").walkTopDown()
+            .filter { it.isFile && it.extension == "swift" && it.readText().contains("hil123.github.io") }
+            .map { it.path }.toList()
+        assertEquals("l'ancienne adresse est revenue", emptyList<String>(), morte)
+    }
+
     @Test
     fun `chaque langue dit les memes faits`() {
         val faits = mapOf(
