@@ -112,6 +112,13 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Button>(R.id.mode_button).setOnClickListener { askMode() }
         findViewById<Button>(R.id.version_button).setOnClickListener { startActivity(Intent(this, ChoixVersionActivity::class.java)) }
         findViewById<Button>(R.id.fond_button).setOnClickListener { askFond() }
+        // La photo de la carte-paysage (26/12) : le ciel dessiné ou une vraie photo.
+        findViewById<Button>(R.id.fond_photo_button).setOnClickListener {
+            val photos = FondPhoto.Photo.values()
+            choisirParmi(R.string.settings_fond_photo, photos.map { it.nom }, photos.indexOf(Store.fondPhoto(this))) {
+                Store.setFondPhoto(this, photos[it]); renderValues()
+            }
+        }
         findViewById<Button>(R.id.accent_button).setOnClickListener { askAccent() }
         // Personnalisation (14/10) : police hébraïque, écran d'ouverture, livre de la halakha.
         findViewById<Button>(R.id.police_button).setOnClickListener {
@@ -523,6 +530,11 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Button>(R.id.mode_button).setText(Store.modeApparence(this).nom)
         findViewById<Button>(R.id.version_button).setText(VersionApp.courante(this).nom)
         findViewById<Button>(R.id.fond_button).setText(Store.fond(this).nom)
+        findViewById<Button>(R.id.fond_photo_button).apply {
+            setText(Store.fondPhoto(this@SettingsActivity).nom)
+            // Seuls Sérénité et Instant ont une carte-paysage.
+            (parent as View).visibility = if (VersionApp.courante(this@SettingsActivity) in listOf(VersionApp.SERENITE, VersionApp.INSTANT)) View.VISIBLE else View.GONE
+        }
         findViewById<Button>(R.id.accent_button).setText(Store.accent(this).nom)
         findViewById<Button>(R.id.police_button).setText(Store.lecturePolice(this).libelle)
         findViewById<Button>(R.id.ouverture_button).apply {

@@ -107,6 +107,14 @@
                 <Button android:id="@+id/fond_button" style="@style/SettingValue" />
             </LinearLayout>
 
+            <!-- La photo de la carte-paysage (26/12) : Sérénité et Instant seulement. -->
+            <LinearLayout style="@style/SettingRow">
+
+                <TextView style="@style/SettingLabel" android:text="@string/settings_fond_photo" />
+
+                <Button android:id="@+id/fond_photo_button" style="@style/SettingValue" />
+            </LinearLayout>
+
             <LinearLayout style="@style/SettingRow">
 
                 <TextView style="@style/SettingLabel" android:text="@string/settings_accent" />

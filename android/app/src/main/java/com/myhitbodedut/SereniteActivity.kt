@@ -115,8 +115,8 @@ class SereniteActivity : AccueilVersion() {
             val options = ActivityOptions.makeScaleUpAnimation(v, 0, 0, v.width, v.height)
             startActivity(Intent(context, SessionActivity::class.java).putExtra(SessionActivity.EXTRA_START_NOW, !enCours), options.toBundle())
         }
-        // La silhouette du hassid, posée sur la colline.
-        addView(ImageView(context).apply {
+        // La silhouette du hassid, posée sur la colline : pas sur une photo (FondPhoto), où elle flotterait.
+        if (FondPhoto.choisie(context) == null) addView(ImageView(context).apply {
             setImageResource(Personnage.pour(context, R.drawable.char_debout))
             setColorFilter(0xE0000000.toInt(), android.graphics.PorterDuff.Mode.SRC_IN)
             scaleType = ImageView.ScaleType.FIT_END

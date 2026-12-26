@@ -13250,6 +13250,22 @@
    "mention": ""
   },
   {
+   "chemin": "Ressources/Images/fond_ouman_facade.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_ouman_facade.webp",
+   "octets": 62714,
+   "sha256": "912b636a02b5bc224d3840856ea36241b524fb4725de2b517febf7e292d433d8",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_ouman_interieur.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_ouman_interieur.webp",
+   "octets": 91382,
+   "sha256": "5d33caee70ea655527d320f562033bfa83d90b26e096cfbcea50a3952ec280ac",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
    "chemin": "Ressources/Images/ic_launcher_face.webp",
    "source": "android/app/src/main/res/drawable-nodpi/ic_launcher_face.webp",
    "octets": 21548,

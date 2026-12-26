@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La photo de la carte-paysage (26/12), FondPhoto. -->
+<resources>
+    <string name="settings_fond_photo">תמונת המסך הראשי</string>
+    <string name="fond_photo_ciel">שמיים מצוירים</string>
+    <string name="fond_photo_ouman_facade">אומן, הציון</string>
+    <string name="fond_photo_ouman_interieur">אומן, בתוך הציון</string>
+</resources>

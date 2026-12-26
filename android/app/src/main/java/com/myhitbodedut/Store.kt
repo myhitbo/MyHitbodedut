@@ -164,6 +164,7 @@ object Store {
     private const val KEY_CELEBRATION_DATE = "celebration_date"
     private const val KEY_MODE = "apparence_mode"
     private const val KEY_FOND = "apparence_fond"
+    private const val KEY_FOND_PHOTO = "apparence_fond_photo"
     private const val KEY_ACCENT = "apparence_accent"
     /** La version de l'application (17/11) : Classique, Sérénité, Bento ou Pile. Absente tant qu'on n'a pas choisi. */
     private const val KEY_VERSION_APP = "version_app"
@@ -1665,6 +1666,14 @@ object Store {
 
     fun setFond(context: Context, fond: Apparence.Fond) {
         prefs(context).edit().putString(KEY_FOND, fond.cle).apply()
+    }
+
+    /** La photo de la carte-paysage (FondPhoto, 26/12) ; le ciel dessiné par défaut. */
+    fun fondPhoto(context: Context): FondPhoto.Photo =
+        FondPhoto.Photo.parse(prefs(context).getString(KEY_FOND_PHOTO, null))
+
+    fun setFondPhoto(context: Context, photo: FondPhoto.Photo) {
+        prefs(context).edit().putString(KEY_FOND_PHOTO, photo.cle).apply()
     }
 
     /** La version choisie, ou null tant que l'écran de choix n'a pas été passé. */
