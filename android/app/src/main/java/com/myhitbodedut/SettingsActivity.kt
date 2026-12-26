@@ -391,6 +391,14 @@ class SettingsActivity : AppCompatActivity() {
             refresh()
         }
         // Grand texte (14/10) : les textes de lecture à 140 % ; la barre « Aa » règle toujours finement.
+        // La météo du lieu dans le ciel du Jour (18/12) : l'édition qui a Internet seulement ; sans lieu des zmanim, l'aide le dit.
+        findViewById<View>(R.id.meteo_ligne).visibility = if (BuildConfig.SUIVI_VOL) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.meteo_aide).setText(
+            if (Store.meteo(this) && Store.lieuZmanim(this) == null) R.string.settings_meteo_sans_lieu else R.string.settings_meteo_hint)
+        if (BuildConfig.SUIVI_VOL) bindSwitch(R.id.meteo_switch, Store.meteo(this)) {
+            Store.setMeteo(this, it)
+            renderSwitches()
+        }
         bindSwitch(R.id.grand_texte_switch, Store.lectureEchelle(this) >= GRAND_TEXTE) { Store.setLectureEchelle(this, if (it) GRAND_TEXTE else 1f) }
         // L'écran gardé allumé pendant la lecture (audit du 12/11, FLECTURE-01), par défaut.
         bindSwitch(R.id.ecran_allume_switch, Store.lectureEcranAllume(this)) { Store.setLectureEcranAllume(this, it) }

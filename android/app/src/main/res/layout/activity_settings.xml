@@ -121,6 +121,26 @@
                 <Button android:id="@+id/police_button" style="@style/SettingValue" />
             </LinearLayout>
 
+            <!-- La météo du lieu dans le ciel du Jour (18/12) : édition complète seulement, éteinte par défaut. -->
+            <LinearLayout android:id="@+id/meteo_ligne" style="@style/SettingRow">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/SettingLabelStacked" android:text="@string/settings_meteo" />
+
+                    <TextView android:id="@+id/meteo_aide" style="@style/CardHint" android:text="@string/settings_meteo_hint" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/meteo_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
             <LinearLayout style="@style/SettingRow">
 
                 <TextView
