@@ -109,6 +109,8 @@
 {"dessin": "couv_petrole", "feminin": "couv_petrole", "pourAucune": "couv_petrole", "pourHomme": "couv_petrole", "pourFemme": "couv_petrole"},
 {"dessin": "couv_vert", "feminin": "couv_vert", "pourAucune": "couv_vert", "pourHomme": "couv_vert", "pourFemme": "couv_vert"},
 {"dessin": "couv_violet", "feminin": "couv_violet", "pourAucune": "couv_violet", "pourHomme": "couv_violet", "pourFemme": "couv_violet"},
+{"dessin": "fond_ouman_facade", "feminin": "fond_ouman_facade", "pourAucune": "fond_ouman_facade", "pourHomme": "fond_ouman_facade", "pourFemme": "fond_ouman_facade"},
+{"dessin": "fond_ouman_interieur", "feminin": "fond_ouman_interieur", "pourAucune": "fond_ouman_interieur", "pourHomme": "fond_ouman_interieur", "pourFemme": "fond_ouman_interieur"},
 {"dessin": "fond_ouverture", "feminin": "fond_ouverture", "pourAucune": "fond_ouverture", "pourHomme": "fond_ouverture", "pourFemme": "fond_ouverture"},
 {"dessin": "ic_billet", "feminin": "ic_billet", "pourAucune": "ic_billet", "pourHomme": "ic_billet", "pourFemme": "ic_billet"},
 {"dessin": "ic_chevron", "feminin": "ic_chevron", "pourAucune": "ic_chevron", "pourHomme": "ic_chevron", "pourFemme": "ic_chevron"},
