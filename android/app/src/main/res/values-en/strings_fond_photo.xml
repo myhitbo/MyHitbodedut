@@ -5,4 +5,26 @@
     <string name="fond_photo_ciel">Drawn sky</string>
     <string name="fond_photo_ouman_facade">Uman, the tziyun</string>
     <string name="fond_photo_ouman_interieur">Uman, inside the tziyun</string>
+    <string name="fond_photo_hasard">Random, each time</string>
+    <string name="fond_photo_foret_lumiere">Forest in morning light</string>
+    <string name="fond_photo_lac_montagnes">Lake and mountains</string>
+    <string name="fond_photo_voie_lactee">Milky Way</string>
+    <string name="fond_photo_desert_etoile">Shooting star over the desert</string>
+    <string name="fond_photo_kotel">The Western Wall</string>
+    <string name="fond_photo_aix_les_bains">Aix-les-Bains</string>
+    <string name="fond_photo_lac_du_bourget">Lac du Bourget at sunset</string>
+    <string name="fond_photo_tignes">Tignes</string>
+    <string name="fond_photo_deux_alpes">Les Deux Alpes</string>
+    <string name="fond_photo_kasbah_maroc">Kasbah, Morocco</string>
+    <string name="fond_photo_dunes_maroc">Dunes, Morocco</string>
+    <string name="fond_photo_mer_morte">Dead Sea at sunset</string>
+    <string name="fond_photo_kinneret">Sea of Galilee</string>
+    <string name="fond_photo_eilat">Eilat</string>
+    <string name="fond_photo_mediterranee">Mediterranean Sea</string>
+    <string name="fond_photo_taranaki">Mount Taranaki, New Zealand</string>
+    <string name="fond_photo_lac_nz">Lake, New Zealand</string>
+    <string name="fond_photo_montagne_nz">Mountain, New Zealand</string>
+    <string name="fond_photo_uluru">Uluru, Australia</string>
+    <string name="fond_photo_lagon_australie">Lagoon, Australia</string>
+    <string name="fond_photo_crepuscule_australie">Dusk, Australia</string>
 </resources>

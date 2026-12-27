@@ -1668,7 +1668,7 @@ object Store {
         prefs(context).edit().putString(KEY_FOND, fond.cle).apply()
     }
 
-    /** La photo de la carte-paysage (FondPhoto, 26/12) ; le ciel dessiné par défaut. */
+    /** La photo de la carte-paysage (FondPhoto, 26/12) ; au hasard par défaut (27/12). */
     fun fondPhoto(context: Context): FondPhoto.Photo =
         FondPhoto.Photo.parse(prefs(context).getString(KEY_FOND_PHOTO, null))
 

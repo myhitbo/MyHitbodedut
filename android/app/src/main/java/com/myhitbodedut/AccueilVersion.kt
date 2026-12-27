@@ -70,6 +70,8 @@ abstract class AccueilVersion : AppCompatActivity(), NoteDialog.Hote {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Une nouvelle photo « au hasard » (FondPhoto) à chaque ouverture, pas à chaque rotation.
+        if (savedInstanceState == null) FondPhoto.nouveauTirage()
         if (VersionApp.courante(this) != version) {
             VersionApp.appliquer(this, VersionApp.courante(this))
             return

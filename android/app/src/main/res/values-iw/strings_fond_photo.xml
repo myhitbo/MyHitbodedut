@@ -5,4 +5,26 @@
     <string name="fond_photo_ciel">שמיים מצוירים</string>
     <string name="fond_photo_ouman_facade">אומן, הציון</string>
     <string name="fond_photo_ouman_interieur">אומן, בתוך הציון</string>
+    <string name="fond_photo_hasard">אקראי, בכל פתיחה</string>
+    <string name="fond_photo_foret_lumiere">יער באור בוקר</string>
+    <string name="fond_photo_lac_montagnes">אגם והרים</string>
+    <string name="fond_photo_voie_lactee">שביל החלב</string>
+    <string name="fond_photo_desert_etoile">כוכב נופל מעל המדבר</string>
+    <string name="fond_photo_kotel">הכותל המערבי</string>
+    <string name="fond_photo_aix_les_bains">אקס-לה-בן</string>
+    <string name="fond_photo_lac_du_bourget">אגם בורז׳ה בשקיעה</string>
+    <string name="fond_photo_tignes">טין</string>
+    <string name="fond_photo_deux_alpes">לה דז אלפ</string>
+    <string name="fond_photo_kasbah_maroc">קסבה, מרוקו</string>
+    <string name="fond_photo_dunes_maroc">דיונות, מרוקו</string>
+    <string name="fond_photo_mer_morte">ים המלח בשקיעה</string>
+    <string name="fond_photo_kinneret">הכנרת</string>
+    <string name="fond_photo_eilat">אילת</string>
+    <string name="fond_photo_mediterranee">הים התיכון</string>
+    <string name="fond_photo_taranaki">הר טרנאקי, ניו זילנד</string>
+    <string name="fond_photo_lac_nz">אגם, ניו זילנד</string>
+    <string name="fond_photo_montagne_nz">הר, ניו זילנד</string>
+    <string name="fond_photo_uluru">אולורו, אוסטרליה</string>
+    <string name="fond_photo_lagon_australie">לגונה, אוסטרליה</string>
+    <string name="fond_photo_crepuscule_australie">דמדומים, אוסטרליה</string>
 </resources>

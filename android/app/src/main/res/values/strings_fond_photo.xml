@@ -5,4 +5,26 @@
     <string name="fond_photo_ciel">Ciel dessiné</string>
     <string name="fond_photo_ouman_facade">Ouman, le tsion</string>
     <string name="fond_photo_ouman_interieur">Ouman, à l’intérieur du tsion</string>
+    <string name="fond_photo_hasard">Au hasard, à chaque ouverture</string>
+    <string name="fond_photo_foret_lumiere">Forêt, lumière du matin</string>
+    <string name="fond_photo_lac_montagnes">Lac et montagnes</string>
+    <string name="fond_photo_voie_lactee">Voie lactée</string>
+    <string name="fond_photo_desert_etoile">Étoile filante sur le désert</string>
+    <string name="fond_photo_kotel">Le Kotel</string>
+    <string name="fond_photo_aix_les_bains">Aix-les-Bains</string>
+    <string name="fond_photo_lac_du_bourget">Lac du Bourget au couchant</string>
+    <string name="fond_photo_tignes">Tignes</string>
+    <string name="fond_photo_deux_alpes">Les Deux Alpes</string>
+    <string name="fond_photo_kasbah_maroc">Kasbah, Maroc</string>
+    <string name="fond_photo_dunes_maroc">Dunes, Maroc</string>
+    <string name="fond_photo_mer_morte">Mer Morte au couchant</string>
+    <string name="fond_photo_kinneret">Le Kinneret</string>
+    <string name="fond_photo_eilat">Eilat</string>
+    <string name="fond_photo_mediterranee">Méditerranée</string>
+    <string name="fond_photo_taranaki">Mont Taranaki, Nouvelle-Zélande</string>
+    <string name="fond_photo_lac_nz">Lac, Nouvelle-Zélande</string>
+    <string name="fond_photo_montagne_nz">Montagne, Nouvelle-Zélande</string>
+    <string name="fond_photo_uluru">Uluru, Australie</string>
+    <string name="fond_photo_lagon_australie">Lagon, Australie</string>
+    <string name="fond_photo_crepuscule_australie">Crépuscule, Australie</string>
 </resources>

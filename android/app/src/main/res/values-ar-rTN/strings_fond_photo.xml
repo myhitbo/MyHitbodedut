@@ -5,4 +5,26 @@
     <string name="fond_photo_ciel">سماء مرسومة</string>
     <string name="fond_photo_ouman_facade">أومان، الصيون</string>
     <string name="fond_photo_ouman_interieur">أومان، داخل الصيون</string>
+    <string name="fond_photo_hasard">عشوائي، في كل مرة</string>
+    <string name="fond_photo_foret_lumiere">غابة في ضوء الصباح</string>
+    <string name="fond_photo_lac_montagnes">بحيرة وجبال</string>
+    <string name="fond_photo_voie_lactee">درب التبانة</string>
+    <string name="fond_photo_desert_etoile">شهاب فوق الصحراء</string>
+    <string name="fond_photo_kotel">الحائط الغربي</string>
+    <string name="fond_photo_aix_les_bains">إكس ليه بان</string>
+    <string name="fond_photo_lac_du_bourget">بحيرة بورجيه عند الغروب</string>
+    <string name="fond_photo_tignes">تينيي</string>
+    <string name="fond_photo_deux_alpes">لي دو ألب</string>
+    <string name="fond_photo_kasbah_maroc">قصبة، المغرب</string>
+    <string name="fond_photo_dunes_maroc">كثبان، المغرب</string>
+    <string name="fond_photo_mer_morte">البحر الميت عند الغروب</string>
+    <string name="fond_photo_kinneret">بحيرة طبريا</string>
+    <string name="fond_photo_eilat">إيلات</string>
+    <string name="fond_photo_mediterranee">البحر المتوسط</string>
+    <string name="fond_photo_taranaki">جبل تاراناكي، نيوزيلندا</string>
+    <string name="fond_photo_lac_nz">بحيرة، نيوزيلندا</string>
+    <string name="fond_photo_montagne_nz">جبل، نيوزيلندا</string>
+    <string name="fond_photo_uluru">أولورو، أستراليا</string>
+    <string name="fond_photo_lagon_australie">بحيرة شاطئية، أستراليا</string>
+    <string name="fond_photo_crepuscule_australie">الغسق، أستراليا</string>
 </resources>
