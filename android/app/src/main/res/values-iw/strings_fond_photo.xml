@@ -28,9 +28,10 @@
     <string name="fond_photo_lagon_australie">לגונה, אוסטרליה</string>
     <string name="fond_photo_crepuscule_australie">דמדומים, אוסטרליה</string>
     <string name="fond_photo_kever_rahel">קבר רחל</string>
+    <string name="fond_photo_meron">מירון, רבי שמעון בר יוחאי</string>
     <string name="fond_photo_ari">ציון האר״י, צפת</string>
     <string name="fond_photo_alkabets">ציון רבי שלמה אלקבץ, צפת</string>
     <string name="fond_photo_rabbi_meir">ציון רבי מאיר בעל הנס, טבריה</string>
     <string name="fond_photo_ramhal">ציון הרמח״ל, טבריה</string>
-    <string name="licences_photos">\n\nתמונות המסך הראשי\nאומן: תמונות של חברי בעל האפליקציה, ברשותם. נופים והכותל: Unsplash (רישיון Unsplash). קבר רחל: שלמה רודד (פיקיוויקי ישראל),‏ CC BY 2.5. ציון רבי מאיר בעל הנס: Djampa,‏ CC BY-SA 4.0. ציוני האר״י ורבי שלמה אלקבץ: Louski1,‏ CC BY-SA 3.0. התמונות האלה מוויקישיתוף; הן מונחות על רקע מטושטש או חתוכות, והגרסאות האלה באותו רישיון כמו המקור (creativecommons.org/licenses). ציון הרמח״ל: Jonat, נחלת הכלל.</string>
+    <string name="licences_photos">\n\nתמונות המסך הראשי\nאומן: תמונות של חברי בעל האפליקציה, ברשותם. נופים והכותל: Unsplash (רישיון Unsplash). קבר רחל: שלמה רודד (פיקיוויקי ישראל),‏ CC BY 2.5. ציון רבי מאיר בעל הנס: Djampa,‏ CC BY-SA 4.0. מירון, הכניסה לציון: אדם אחד משועמם,‏ CC BY-SA 4.0. ציוני האר״י ורבי שלמה אלקבץ: Louski1,‏ CC BY-SA 3.0. התמונות האלה מוויקישיתוף; הן מונחות על רקע מטושטש או חתוכות, והגרסאות האלה באותו רישיון כמו המקור (creativecommons.org/licenses). ציון הרמח״ל: Jonat, נחלת הכלל.</string>
 </resources>

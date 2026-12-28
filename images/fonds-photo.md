@@ -33,6 +33,7 @@ Les autres viennent d'Unsplash, sous la licence Unsplash (https://unsplash.com/l
 | Clé | Auteur | Licence | Page |
 |---|---|---|---|
 | kever_rahel | Shlomo Roded (PikiWiki Israel) | CC BY 2.5, sur fond flou | https://commons.wikimedia.org/wiki/File:114278_rachels_tomb_-_north_of_bethlehem_PikiWiki_Israel.jpg |
+| meron | אדם אחד משועמם | CC BY-SA 4.0, zoom sur l’arche d’entrée, sur fond flou | https://commons.wikimedia.org/wiki/File:%D7%9B%D7%A0%D7%99%D7%A1%D7%94_%D7%9C%D7%A6%D7%99%D7%95%D7%9F_%D7%A8%D7%91%D7%99_%D7%A9%D7%9E%D7%A2%D7%95%D7%9F_%D7%91%D7%A8_%D7%99%D7%95%D7%97%D7%90%D7%99_%D7%AA%D7%A9%D7%A2%22%D7%98.jpg |
 | ari | Louski1 | CC BY-SA 3.0, sur fond flou | https://commons.wikimedia.org/wiki/File:%D7%A8%D7%91%D7%99%D7%A0%D7%95_%D7%99%D7%A6%D7%97%D7%A7_%D7%9C%D7%95%D7%A8%D7%99%D7%90_%D7%90%D7%A9%D7%9B%D7%A0%D7%96%D7%99.JPG |
 | alkabets | Louski1 | CC BY-SA 3.0, recadrage de la même photo | (idem) |
 | rabbi_meir | Djampa | CC BY-SA 4.0 (multi-licence), sur fond flou | https://commons.wikimedia.org/wiki/File:Israel_Tiberias_Rabbi_Meir_Baal_HaNes_tomb.jpg |

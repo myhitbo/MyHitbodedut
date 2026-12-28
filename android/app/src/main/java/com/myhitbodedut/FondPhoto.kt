@@ -54,6 +54,7 @@ object FondPhoto {
         LAGON_AUSTRALIE("lagon_australie", R.string.fond_photo_lagon_australie, R.drawable.fond_lagon_australie),
         CREPUSCULE_AUSTRALIE("crepuscule_australie", R.string.fond_photo_crepuscule_australie, R.drawable.fond_crepuscule_australie),
         KEVER_RAHEL("kever_rahel", R.string.fond_photo_kever_rahel, R.drawable.fond_kever_rahel),
+        MERON("meron", R.string.fond_photo_meron, R.drawable.fond_meron),
         ARI("ari", R.string.fond_photo_ari, R.drawable.fond_ari),
         ALKABETS("alkabets", R.string.fond_photo_alkabets, R.drawable.fond_alkabets),
         RABBI_MEIR("rabbi_meir", R.string.fond_photo_rabbi_meir, R.drawable.fond_rabbi_meir),
