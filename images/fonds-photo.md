@@ -27,3 +27,13 @@ Les autres viennent d'Unsplash, sous la licence Unsplash (https://unsplash.com/l
 | uluru | Photoholgic | https://unsplash.com/photos/uluru-rock-formation-in-australia-1GFUOji-yck |
 | lagon_australie | Armand Mckenzie | https://unsplash.com/photos/turquoise-water-and-white-sandbars-with-green-hills-a_-xp8Ju_b4 |
 | crepuscule_australie | Valeria Davgon | https://unsplash.com/photos/silhouette-of-mountains-during-sunset-7I5iYg1KxVs |
+
+## Lieux saints (Wikimedia Commons, crédit obligatoire, repris dans l'écran Licences)
+
+| Clé | Auteur | Licence | Page |
+|---|---|---|---|
+| kever_rahel | Daniel Ventura | CC BY-SA 4.0, sur fond flou | https://commons.wikimedia.org/wiki/File:Rachels-tomba_9.jpg |
+| meron | Davidbena | CC BY-SA 4.0, sur fond flou | https://commons.wikimedia.org/wiki/File:Visiting_the_tomb_of_R._Shimon_Bar_Yochai_in_Meron.jpg |
+| ari | Louski1 | CC BY-SA 3.0, sur fond flou | https://commons.wikimedia.org/wiki/File:%D7%A8%D7%91%D7%99%D7%A0%D7%95_%D7%99%D7%A6%D7%97%D7%A7_%D7%9C%D7%95%D7%A8%D7%99%D7%90_%D7%90%D7%A9%D7%9B%D7%A0%D7%96%D7%99.JPG |
+| alkabets | Louski1 | CC BY-SA 3.0, recadrage de la même photo | (idem) |
+| ramhal | Jonat | Domaine public | https://commons.wikimedia.org/wiki/File:Headstone_of_Moshe_Chaim_Luzzatto_in_Tiberias.jpg |

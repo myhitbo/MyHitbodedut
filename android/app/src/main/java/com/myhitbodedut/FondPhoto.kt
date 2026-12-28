@@ -18,8 +18,9 @@ import androidx.annotation.StringRes
  * Une vraie photo à la place du ciel dessiné, sur la carte-paysage des accueils Sérénité et
  * Instant (26/12). Par défaut, une photo tirée au hasard à chaque ouverture (27/12) ; le ciel
  * dessiné et chaque photo restent au choix. Les photos d'Ouman ont été données par des amis du
- * propriétaire, avec leurs droits ; les autres viennent d'Unsplash (licence libre, sans crédit
- * obligatoire), la liste et les auteurs dans images/fonds-photo.md.
+ * propriétaire, avec leurs droits ; les paysages viennent d'Unsplash (licence libre, sans crédit
+ * obligatoire) ; les lieux saints de Wikimedia Commons, crédités dans l'écran Licences
+ * (licences_photos). La liste et les auteurs : images/fonds-photo.md.
  *
  * Pour ajouter ou retirer une photo : une ligne dans [Photo], son image dans drawable-nodpi
  * (WebP, 1200 px au plus) et son nom dans strings_fond_photo.xml de chaque langue.
@@ -51,7 +52,12 @@ object FondPhoto {
         MONTAGNE_NZ("montagne_nz", R.string.fond_photo_montagne_nz, R.drawable.fond_montagne_nz),
         ULURU("uluru", R.string.fond_photo_uluru, R.drawable.fond_uluru),
         LAGON_AUSTRALIE("lagon_australie", R.string.fond_photo_lagon_australie, R.drawable.fond_lagon_australie),
-        CREPUSCULE_AUSTRALIE("crepuscule_australie", R.string.fond_photo_crepuscule_australie, R.drawable.fond_crepuscule_australie);
+        CREPUSCULE_AUSTRALIE("crepuscule_australie", R.string.fond_photo_crepuscule_australie, R.drawable.fond_crepuscule_australie),
+        KEVER_RAHEL("kever_rahel", R.string.fond_photo_kever_rahel, R.drawable.fond_kever_rahel),
+        MERON("meron", R.string.fond_photo_meron, R.drawable.fond_meron),
+        ARI("ari", R.string.fond_photo_ari, R.drawable.fond_ari),
+        ALKABETS("alkabets", R.string.fond_photo_alkabets, R.drawable.fond_alkabets),
+        RAMHAL("ramhal", R.string.fond_photo_ramhal, R.drawable.fond_ramhal);
 
         companion object {
             /** Sans choix, ou pour une clé inconnue (photo retirée d'une version suivante) : au hasard. */

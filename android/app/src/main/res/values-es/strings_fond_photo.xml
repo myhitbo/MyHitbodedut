@@ -27,4 +27,10 @@
     <string name="fond_photo_uluru">Uluru, Australia</string>
     <string name="fond_photo_lagon_australie">Laguna, Australia</string>
     <string name="fond_photo_crepuscule_australie">Crepúsculo, Australia</string>
+    <string name="fond_photo_kever_rahel">Tumba de Raquel</string>
+    <string name="fond_photo_meron">Merón, Rabí Shimón bar Yojái</string>
+    <string name="fond_photo_ari">Tumba del Arí, Safed</string>
+    <string name="fond_photo_alkabets">Tumba de Rabí Shlomó Alkabetz, Safed</string>
+    <string name="fond_photo_ramhal">Tumba del Ramjal, Tiberíades</string>
+    <string name="licences_photos">\n\nFotos de la pantalla de inicio\nUman: fotos de amigos del propietario, con su permiso. Paisajes y el Muro Occidental: Unsplash (licencia Unsplash). Tumba de Raquel: Daniel Ventura, CC BY-SA 4.0. Merón: Davidbena, CC BY-SA 4.0. Tumbas del Arí y de Alkabetz: Louski1, CC BY-SA 3.0. Estas tres fotos vienen de Wikimedia Commons; están recortadas o sobre un fondo difuminado, y estas versiones tienen la misma licencia (creativecommons.org/licenses/by-sa/4.0). Tumba del Ramjal: Jonat, dominio público.</string>
 </resources>

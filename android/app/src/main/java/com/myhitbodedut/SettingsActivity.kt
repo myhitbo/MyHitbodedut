@@ -880,6 +880,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun montrerLicences() {
         fun asset(nom: String) = runCatching { assets.open("licences/$nom").bufferedReader().use { it.readText() } }.getOrDefault("")
         val texte = getString(R.string.licences_texte) + getString(R.string.licences_android) +
+            getString(R.string.licences_photos) +
             "\n\n— LGPL 2.1 —\n\n" + asset("LGPL-2.1-KosherJava.txt") +
             "\n\n— Apache 2.0 —\n\n" + asset("Apache-2.0-ZXing.txt") +
             // La lecture de la Torah (26/11) : le découpage d'@hebcal/leyning, sous licence BSD à 2 clauses.
