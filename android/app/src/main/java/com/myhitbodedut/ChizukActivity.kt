@@ -115,7 +115,7 @@ class ChizukActivity : AppCompatActivity() {
             hebreu,
             traduction,
             Reference.localise(this, item.ref),
-            getString(R.string.partage_lien, CelebrationActivity.LIEN_WEB),
+            getString(R.string.partage_lien, PartageApp.LIEN_PLAY),
         )
         val envoi = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texte)
         startActivity(Intent.createChooser(envoi, getString(R.string.chizuk_partager)))

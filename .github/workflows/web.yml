@@ -119,8 +119,9 @@ jobs:
       # myhitbo et le dépôt du site est devenu privé, que GitHub Pages ne sert pas sur un compte
       # gratuit. Cloudflare Pages sert web/dist directement, sans dépôt public intermédiaire.
       # L'adresse https://myhitbodedut.pages.dev/ est celle des règles de confidentialité
-      # saisie dans Google Play : CelebrationActivity.LIEN_WEB et app.js LIEN_WEB la répètent,
-      # ConfidentialiteTest la tient. Changer CLOUDFLARE_PROJET change l'adresse : mettre les trois
+      # saisie dans Google Play : CelebrationActivity.LIEN_WEB, app.js LIEN_WEB et, côté iOS,
+      # CelebrationModele.lienWeb la répètent (iOS ajouté le 17/12, où l'adresse morte était restée).
+      # ConfidentialiteTest les tient. Changer CLOUDFLARE_PROJET change l'adresse : mettre les quatre
       # à jour ensemble.
       # Sans les secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID, l'étape ne fait rien.
       - name: Deploy to Cloudflare Pages

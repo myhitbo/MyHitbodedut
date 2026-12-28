@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La photo de la carte-paysage (26/12), FondPhoto. -->
+<resources>
+    <string name="settings_fond_photo">صورة الشاشة الرئيسية</string>
+    <string name="fond_photo_ciel">سماء مرسومة</string>
+    <string name="fond_photo_ouman_facade">أومان، الصيون</string>
+    <string name="fond_photo_ouman_interieur">أومان، داخل الصيون</string>
+    <string name="fond_photo_hasard">عشوائي، في كل مرة</string>
+    <string name="fond_photo_foret_lumiere">غابة في ضوء الصباح</string>
+    <string name="fond_photo_lac_montagnes">بحيرة وجبال</string>
+    <string name="fond_photo_voie_lactee">درب التبانة</string>
+    <string name="fond_photo_desert_etoile">شهاب فوق الصحراء</string>
+    <string name="fond_photo_kotel">الحائط الغربي</string>
+    <string name="fond_photo_aix_les_bains">إكس ليه بان</string>
+    <string name="fond_photo_lac_du_bourget">بحيرة بورجيه عند الغروب</string>
+    <string name="fond_photo_tignes">تينيي</string>
+    <string name="fond_photo_deux_alpes">لي دو ألب</string>
+    <string name="fond_photo_kasbah_maroc">قصبة، المغرب</string>
+    <string name="fond_photo_dunes_maroc">كثبان، المغرب</string>
+    <string name="fond_photo_mer_morte">البحر الميت عند الغروب</string>
+    <string name="fond_photo_kinneret">بحيرة طبريا</string>
+    <string name="fond_photo_eilat">إيلات</string>
+    <string name="fond_photo_mediterranee">البحر المتوسط</string>
+    <string name="fond_photo_taranaki">جبل تاراناكي، نيوزيلندا</string>
+    <string name="fond_photo_lac_nz">بحيرة، نيوزيلندا</string>
+    <string name="fond_photo_montagne_nz">جبل، نيوزيلندا</string>
+    <string name="fond_photo_uluru">أولورو، أستراليا</string>
+    <string name="fond_photo_lagon_australie">بحيرة شاطئية، أستراليا</string>
+    <string name="fond_photo_crepuscule_australie">الغسق، أستراليا</string>
+    <string name="fond_photo_kever_rahel">قبر راحيل</string>
+    <string name="fond_photo_meron">ميرون، الربي شمعون بار يوحاي</string>
+    <string name="fond_photo_ari">قبر الأري، صفد</string>
+    <string name="fond_photo_alkabets">قبر الربي شلومو ألكابيتس، صفد</string>
+    <string name="fond_photo_rabbi_meir">قبر الربي مئير بعل هنيس، طبريا</string>
+    <string name="fond_photo_ramhal">قبر الرمحال، طبريا</string>
+    <string name="licences_photos">\n\nصور الشاشة الرئيسية\nأومان: صور من أصحاب صاحب التطبيق، بإذنهم. المناظر والحائط الغربي: Unsplash (رخصة Unsplash). قبر راحيل: Shlomo Roded (PikiWiki Israel)،‏ CC BY 2.5. قبر الربي مئير بعل هنيس: Djampa،‏ CC BY-SA 4.0. ميرون، مدخل القبر: אדם אחד משועמם،‏ CC BY-SA 4.0. قبر الأري وقبر ألكابيتس: Louski1،‏ CC BY-SA 3.0. الصور هاذم من ويكيميديا كومنز؛ محطوطين على خلفية مضبّبة ولا مقصوصين، والنسخ هاذي تحت نفس رخصة الأصل (creativecommons.org/licenses). قبر الرمحال: Jonat، ملك عام.</string>
+</resources>

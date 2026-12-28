@@ -52,8 +52,8 @@
   {
    "chemin": "Ressources/Catalogue/Localizable.xcstrings",
    "source": "android/app/src/main/res/values*/strings.xml",
-   "octets": 1551451,
-   "sha256": "359db2d7a07740889c0aebbb7a64ff60337d021a8b870354036667601e187dc2",
+   "octets": 1556229,
+   "sha256": "d486c1090726c6e067a1f284900d8a23e8759437b56e368714c76387d8b3a2d2",
    "licence": "propre à l'app",
    "mention": ""
   },
@@ -68,8 +68,8 @@
   {
    "chemin": "Ressources/Chaines/Localizable.xcstrings",
    "source": "android/app/src/main/res/values*/strings.xml",
-   "octets": 1557439,
-   "sha256": "c4c6a9b730313130714dd0fdf99ee7d77b761d5bbe6991f09c73c9e0b2a2dbd1",
+   "octets": 1562208,
+   "sha256": "9aebc7df3d6d889816d28cdc52f1e577d4d9416246158e57d6970cc0ac856243",
    "licence": "propre à l'app",
    "mention": ""
   },
@@ -13246,6 +13246,238 @@
    "source": "android/app/src/main/res/drawable-nodpi/char_writing.webp",
    "octets": 37012,
    "sha256": "50d690c48ba7c598d1c69ef83842e903e9504e755a48b476e99a7f14b0f47cd3",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_aix_les_bains.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_aix_les_bains.webp",
+   "octets": 63816,
+   "sha256": "dbca3a60fba1ff25aaf3fce03eb5837e7478447f5ab88468f082a9c83a49a055",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_alkabets.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_alkabets.webp",
+   "octets": 81470,
+   "sha256": "aa1762adbefa55140c7d8293b5565675abd7b61d3ebea6f6ae508d0620d50524",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_ari.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_ari.webp",
+   "octets": 53626,
+   "sha256": "a14e8a92c7f57df954d859d20a9380b7feab1b075aac72d97d810f340273ded7",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_crepuscule_australie.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_crepuscule_australie.webp",
+   "octets": 10450,
+   "sha256": "5dddd86b561ab8a294c56f70cba8964f2054777b887c139efb7f67f45662d67e",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_desert_etoile.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_desert_etoile.webp",
+   "octets": 41204,
+   "sha256": "bd67b8fc4c59ad5e87f4aff18340fb2dcda9c7163ad5ae4827505d00adc08c0b",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_deux_alpes.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_deux_alpes.webp",
+   "octets": 53782,
+   "sha256": "423b2362c25a60858a1603d892d2fc44e4999d0505f2e56a193df89a8318d5d9",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_dunes_maroc.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_dunes_maroc.webp",
+   "octets": 8390,
+   "sha256": "61970f61a89cef599ba91ea4e38c8a064ed119769a4f909600a74a469464e2d6",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_eilat.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_eilat.webp",
+   "octets": 85690,
+   "sha256": "d27a4c8a6d2867d254a56584777e9247f2019f90e8e5b26980b84f32fa3b89c4",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_foret_lumiere.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_foret_lumiere.webp",
+   "octets": 168676,
+   "sha256": "7330f47c2272a4a295bbccc26608e0580fa7956b8062c8f553cdd16486432218",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_kasbah_maroc.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_kasbah_maroc.webp",
+   "octets": 98992,
+   "sha256": "1b7b8c616d910b7f019bdc414fdbd7c595c5701cad9ec4eac51c079550e47ae8",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_kever_rahel.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_kever_rahel.webp",
+   "octets": 29244,
+   "sha256": "4e97399476ca0b3f6a97d316b8cd431930e85b00a58b5aa2a373434ea9d20cbd",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_kinneret.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_kinneret.webp",
+   "octets": 42482,
+   "sha256": "60ac8b9751493332c373f6230fb240eae40a30b251c3f17f045077612f48ce0c",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_kotel.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_kotel.webp",
+   "octets": 151648,
+   "sha256": "e167418bf66b3f144668ffdfb3a8527e9e96e8313c0f2da9072c420ac7df11c3",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_lac_du_bourget.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_lac_du_bourget.webp",
+   "octets": 23344,
+   "sha256": "9a8c17819a74a7a5e79e7d437883a0e7b0280a5ad5f99820255789f180f71c24",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_lac_montagnes.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_lac_montagnes.webp",
+   "octets": 123696,
+   "sha256": "aa825717404aba261f86345c9a4ddb81195fedd108d970262677888f8e39e81e",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_lac_nz.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_lac_nz.webp",
+   "octets": 53456,
+   "sha256": "fea9b0847fe3d40a60a542db958a4a240b5405f0cf6254db2ea123a4f06f788b",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_lagon_australie.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_lagon_australie.webp",
+   "octets": 80674,
+   "sha256": "13157352a7ee70dfb498fbaf1bc46f589fe85cdb4115a58d7852d9031f713e73",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_mediterranee.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_mediterranee.webp",
+   "octets": 40696,
+   "sha256": "ccd468950f9aadb39b0a573231609fc717eda779d235b9a9a8a4712280c89fe6",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_mer_morte.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_mer_morte.webp",
+   "octets": 22120,
+   "sha256": "a532ff4d6b7acc165514a1d79c7dcda5817180ba87309ad80f184aef7d7f6cf9",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_meron.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_meron.webp",
+   "octets": 64104,
+   "sha256": "a386ef9a23233bc91ae966c0870dc02bc2c9a9bb1bd5aaf348c1ce8faebf0981",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_montagne_nz.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_montagne_nz.webp",
+   "octets": 153148,
+   "sha256": "73f84d8194998809bf918e7a2398c8c3d3ee8b6461d9d1a51c02be68efb86bb9",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_ouman_facade.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_ouman_facade.webp",
+   "octets": 62714,
+   "sha256": "912b636a02b5bc224d3840856ea36241b524fb4725de2b517febf7e292d433d8",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_ouman_interieur.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_ouman_interieur.webp",
+   "octets": 91382,
+   "sha256": "5d33caee70ea655527d320f562033bfa83d90b26e096cfbcea50a3952ec280ac",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_rabbi_meir.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_rabbi_meir.webp",
+   "octets": 23730,
+   "sha256": "b928a090b82ee119bf11a97a4d69f423826862e54f3aabc6b1a2e4c6456f4663",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_ramhal.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_ramhal.webp",
+   "octets": 24154,
+   "sha256": "8ad1b5f8af9cc2d2564cc557cabd742f0721c6f7f19da6b240abe9bf65c4b232",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_taranaki.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_taranaki.webp",
+   "octets": 48000,
+   "sha256": "ccdea52f3435b15f951fa3bf1ee5cd7906036769498a5027638dbe9f879e9712",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_tignes.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_tignes.webp",
+   "octets": 153456,
+   "sha256": "f187a8a1627cc3afb4221e85e869f67e72713071b07ef039b7909f13fdee0a03",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_uluru.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_uluru.webp",
+   "octets": 111562,
+   "sha256": "0643cbf287f77a7ae59f242c6de33e587b4be1d350210d906ed281e174355ea0",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
+   "chemin": "Ressources/Images/fond_voie_lactee.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_voie_lactee.webp",
+   "octets": 46290,
+   "sha256": "a51080197c374e326c72a75d1435b9ed0a07968dbb3f722ebf7097f67f5ae4a2",
    "licence": "fournies par le propriétaire",
    "mention": ""
   },

@@ -63,13 +63,13 @@
   <!-- ===================================================================== -->
   <section id="fr" lang="fr">
     <h1>MyHitbodedut — Règles de confidentialité</h1>
-    <p class="date">Mise à jour : 16 novembre 2026. S’applique à l’application Android MyHitbodedut (com.myhitbodedut ; édition légère : com.myhitbodedut.light), publiée sous le nom MyHitbodedut Team par l’association HACHIVEINOU LÉTORATEKHA, association de droit français (France) (ci-après « le développeur »). L’édition publiée sur Google Play est l’édition complète. La section « Version web » vaut pour le site.</p>
+    <p class="date">Mise à jour : 18 décembre 2026. S’applique à l’application Android MyHitbodedut (com.myhitbodedut ; édition légère : com.myhitbodedut.light), publiée sous le nom MyHitbodedut Team par l’association HACHIVEINOU LÉTORATEKHA, association de droit français (France) (ci-après « le développeur »). L’édition publiée sur Google Play est l’édition complète. La section « Version web » vaut pour le site.</p>
 
     <h2>En bref</h2>
     <ul>
       <li>Ni compte, ni publicité, ni outil d’analyse d’audience. L’application n’envoie aucun rapport d’erreur ; si vous avez accepté dans Android le partage des diagnostics, Google peut transmettre au développeur des rapports de plantage anonymes.</li>
       <li>Le développeur ne reçoit aucune de vos données, sauf les e-mails que vous choisissez de lui écrire (question, dédicace) : il n’a pas de serveur pour cette application.</li>
-      <li>Tout ce que vous saisissez reste sur votre téléphone, sauf ce que vous choisissez vous-même d’exporter ou de partager, la copie des réglages que fait la sauvegarde d’Android si vous l’avez activée, et ce que les services de vol décrits plus bas envoient quand vous les sollicitez (dans l’édition publiée sur Google Play : le seul numéro de vol).</li>
+      <li>Tout ce que vous saisissez reste sur votre téléphone, sauf ce que vous choisissez vous-même d’exporter ou de partager, la copie des réglages que fait la sauvegarde d’Android si vous l’avez activée, ce que les services de vol décrits plus bas envoient quand vous les sollicitez (dans l’édition publiée sur Google Play : le seul numéro de vol), et la position arrondie du lieu si vous activez la météo du lieu.</li>
     </ul>
 
     <h2>Ce qui est gardé sur le téléphone</h2>
@@ -104,7 +104,7 @@
     <p>Vous coupez la barrière à tout moment : Réglages → interrupteur « Je suis avec Hachem ». Vous pouvez aussi retirer ces accès dans les réglages d’Android.</p>
 
     <h2>Les vols (édition complète seulement)</h2>
-    <p>L’édition légère n’a pas accès à Internet. L’édition complète ne s’y connecte que par les services en ligne de l’écran « Zmanim en vol », derrière un interrupteur <strong>désactivé par défaut</strong> : tant qu’il est éteint, rien ne quitte le téléphone. Toute connexion se fait en HTTPS, et à votre demande. <strong>L’édition publiée sur Google Play n’a qu’un service en ligne, la route d’un numéro de vol</strong> : elle n’a pas de suivi en direct et n’interroge jamais OpenSky Network.</p>
+    <p>L’édition légère n’a pas accès à Internet. L’édition complète ne s’y connecte que par la météo du lieu (section suivante) et par les services en ligne de l’écran « Zmanim en vol », derrière un interrupteur <strong>désactivé par défaut</strong> : tant qu’il est éteint, rien ne quitte le téléphone. Toute connexion se fait en HTTPS, et à votre demande. <strong>L’édition publiée sur Google Play n’a qu’un service en ligne, la route d’un numéro de vol</strong> : elle n’a pas de suivi en direct et n’interroge jamais OpenSky Network.</p>
     <ul>
       <li><strong>Route d’un numéro de vol, via adsbdb</strong> (api.adsbdb.com) : quand vous touchez la loupe à côté du numéro de vol (ou la touche Rechercher du clavier), ou quand vous remplissez le vol (« Remplir le vol », billet importé) avec un numéro sans son trajet. Si les services en ligne sont éteints, l’application demande d’abord votre accord ; l’accepter les allume, et ils restent allumés jusqu’à ce que vous éteigniez l’interrupteur (sous les résultats du vol, « Préciser la position »). Le téléphone envoie le numéro de vol saisi (et, s’il le faut, le code de la compagnie qu’il contient), avec les en-têtes techniques de toute requête, dont le modèle du téléphone et la version d’Android.</li>
       <li><strong>Suivi en direct, via OpenSky Network</strong> (opensky-network.org), <strong>seulement dans l’édition complète distribuée hors de Google Play</strong> : lancé par un bouton, services en ligne allumés. Le téléphone envoie un carré de coordonnées d’environ 10 degrés de côté autour de la position estimée de l’avion, chaque coordonnée arrondie au dixième de degré, avec les mêmes en-têtes techniques. Le numéro de vol n’est pas envoyé : l’avion est cherché dans la réponse, sur le téléphone.</li>
@@ -112,8 +112,11 @@
     </ul>
     <p>Comme pour toute connexion à Internet, ces services voient l’adresse IP de votre connexion. Leur propre politique de confidentialité s’applique à ce qu’ils reçoivent. Les liens vers des sites (Sefaria, par exemple) s’ouvrent dans votre navigateur, seulement si vous les touchez.</p>
 
+    <h2>La météo du lieu (facultative)</h2>
+    <p>Dans les Réglages, l’interrupteur « Météo du lieu dans le ciel » est <strong>désactivé par défaut</strong>. Activé, et seulement si un lieu des zmanim est choisi, le ciel de l’accueil montre le temps qu’il fait. Une fois par heure au plus, l’application envoie à Open-Meteo (api.open-meteo.com, gratuit, sans compte) la position de ce lieu arrondie au dixième de degré (une dizaine de kilomètres), avec les en-têtes techniques de toute requête ; rien d’autre. La réponse (le temps et la part du ciel couverte) reste sur l’appareil ; éteindre l’interrupteur l’efface. Open-Meteo voit l’adresse IP de votre connexion ; sa propre politique de confidentialité s’applique.</p>
+
     <h2>Version web</h2>
-    <p>Version web (iPhone et navigateur) : le site, et cette page avec lui, sont hébergés par Cloudflare (Cloudflare Pages), qui voit l’adresse IP de votre connexion comme tout hébergeur et tient ses propres journaux techniques ; le site ne contient ni outil d’analyse d’audience ni traceur. Ce que vous saisissez reste dans ce navigateur, sur cet appareil, avec les morceaux que vous ajoutez ; le navigateur peut l’effacer si le site n’est pas ajouté à l’écran d’accueil : exportez régulièrement. « Ma position » utilise la position précise donnée par le navigateur, pour le calcul sur l’appareil seulement. Seule connexion extérieure : api.adsbdb.com, pour la route d’un numéro de vol, après votre accord.</p>
+    <p>Version web (iPhone et navigateur) : le site, et cette page avec lui, sont hébergés par Cloudflare (Cloudflare Pages), qui voit l’adresse IP de votre connexion comme tout hébergeur et tient ses propres journaux techniques ; le site ne contient ni outil d’analyse d’audience ni traceur. Ce que vous saisissez reste dans ce navigateur, sur cet appareil, avec les morceaux que vous ajoutez ; le navigateur peut l’effacer si le site n’est pas ajouté à l’écran d’accueil : exportez régulièrement. « Ma position » utilise la position précise donnée par le navigateur, pour le calcul sur l’appareil seulement. Connexions extérieures : api.adsbdb.com, pour la route d’un numéro de vol, après votre accord ; api.open-meteo.com, si vous activez la météo du lieu.</p>
 
     <h2>Enfants</h2>
     <p>L’application s’adresse aux adultes et ne collecte sciemment aucune donnée d’enfant.</p>
@@ -129,13 +132,13 @@
   <!-- ===================================================================== -->
   <section id="en" lang="en">
     <h1>MyHitbodedut — Privacy policy</h1>
-    <p class="date">Last updated: 16 November 2026. Applies to the MyHitbodedut Android app (com.myhitbodedut; light edition: com.myhitbodedut.light), published under the name MyHitbodedut Team by the association HACHIVEINOU LÉTORATEKHA, a French association (France) (“the developer”). The edition published on Google Play is the full edition. The “Web version” section applies to the website.</p>
+    <p class="date">Last updated: 18 December 2026. Applies to the MyHitbodedut Android app (com.myhitbodedut; light edition: com.myhitbodedut.light), published under the name MyHitbodedut Team by the association HACHIVEINOU LÉTORATEKHA, a French association (France) (“the developer”). The edition published on Google Play is the full edition. The “Web version” section applies to the website.</p>
 
     <h2>In short</h2>
     <ul>
       <li>No account, no ads, no audience analytics. The app sends no error reports itself; if you agreed in Android to share diagnostics, Google may pass anonymous crash reports on to the developer.</li>
       <li>The developer receives none of your data, except the e-mails you choose to write to them (a question, a dedication): there is no server for this app.</li>
-      <li>Everything you enter stays on your phone, except what you yourself choose to export or share, the copy of the settings made by Android backup if you turned it on, and what the flight services described below send when you ask for them (in the edition published on Google Play: only the flight number).</li>
+      <li>Everything you enter stays on your phone, except what you yourself choose to export or share, the copy of the settings made by Android backup if you turned it on, what the flight services described below send when you ask for them (in the edition published on Google Play: only the flight number), and the rounded location if you turn on the local weather.</li>
     </ul>
 
     <h2>What is kept on the phone</h2>
@@ -170,7 +173,7 @@
     <p>You can turn the gate off at any time: Settings → “I am with Hashem” switch. You can also remove these permissions in Android settings.</p>
 
     <h2>Flights (full edition only)</h2>
-    <p>The light edition has no Internet access. The full edition connects only through the online services of the “Zmanim in flight” screen, behind a switch that is <strong>off by default</strong>: while it is off, nothing leaves the phone. Every connection uses HTTPS and happens at your request. <strong>The edition published on Google Play has a single online service, the route of a flight number</strong>: it has no live tracking and never queries OpenSky Network.</p>
+    <p>The light edition has no Internet access. The full edition connects only through the local weather (next section) and the online services of the “Zmanim in flight” screen, behind a switch that is <strong>off by default</strong>: while it is off, nothing leaves the phone. Every connection uses HTTPS and happens at your request. <strong>The edition published on Google Play has a single online service, the route of a flight number</strong>: it has no live tracking and never queries OpenSky Network.</p>
     <ul>
       <li><strong>Route of a flight number, via adsbdb</strong> (api.adsbdb.com): when you tap the magnifier next to the flight number (or the Search key of the keyboard), or when you fill in the flight (“Fill in the flight”, an imported ticket) with a number but no route. If online services are off, the app first asks for your consent; accepting turns them on, and they stay on until you switch them off (under the flight results, “Refine the position”). The phone sends the flight number you entered (and, if needed, the airline code it contains), with the technical headers of any request, including the phone model and Android version.</li>
       <li><strong>Live tracking, via OpenSky Network</strong> (opensky-network.org), <strong>only in the full edition distributed outside Google Play</strong>: started with a button, with online services on. The phone sends a box of coordinates about 10 degrees wide around the estimated position of the aircraft, each coordinate rounded to a tenth of a degree, with the same technical headers. The flight number is not sent: the aircraft is looked for in the answer, on the phone.</li>
@@ -178,8 +181,11 @@
     </ul>
     <p>As with any Internet connection, these services see the IP address of your connection. Their own privacy policies apply to what they receive. Links to websites (Sefaria, for example) open in your browser, only if you tap them.</p>
 
+    <h2>Local weather (optional)</h2>
+    <p>In Settings, the “Local weather in the sky” switch is <strong>off by default</strong>. When on, and only if a zmanim location is chosen, the home sky shows the actual weather. At most once an hour, the app sends Open-Meteo (api.open-meteo.com, free, no account) that location rounded to a tenth of a degree (about ten kilometres), with the technical headers of any request; nothing else. The answer (the weather and how cloudy the sky is) stays on the device; turning the switch off erases it. Open-Meteo sees the IP address of your connection; its own privacy policy applies.</p>
+
     <h2>Web version</h2>
-    <p>Web version (iPhone and browser): the site, and this page with it, are hosted by Cloudflare (Cloudflare Pages), which sees the IP address of your connection like any host and keeps its own technical logs; the site contains no audience analytics and no tracker. What you enter stays in this browser, on this device, together with the tracks you add; the browser may erase it if the site is not added to the home screen: export regularly. “My location” uses the precise position given by the browser, for on-device calculation only. The only outside connection is api.adsbdb.com, for the route of a flight number, after your consent.</p>
+    <p>Web version (iPhone and browser): the site, and this page with it, are hosted by Cloudflare (Cloudflare Pages), which sees the IP address of your connection like any host and keeps its own technical logs; the site contains no audience analytics and no tracker. What you enter stays in this browser, on this device, together with the tracks you add; the browser may erase it if the site is not added to the home screen: export regularly. “My location” uses the precise position given by the browser, for on-device calculation only. Outside connections: api.adsbdb.com, for the route of a flight number, after your consent; api.open-meteo.com, if you turn on the local weather.</p>
 
     <h2>Children</h2>
     <p>The app is intended for adults and does not knowingly collect data from children.</p>
@@ -195,13 +201,13 @@
   <!-- ===================================================================== -->
   <section id="he" lang="he" dir="rtl">
     <h1>MyHitbodedut — מדיניות פרטיות</h1>
-    <p class="date">עודכן: 16 בנובמבר 2026. חלה על אפליקציית Android ‏MyHitbodedut‏ (com.myhitbodedut; המהדורה הקלה: com.myhitbodedut.light), שמפרסמת העמותה ‏HACHIVEINOU LÉTORATEKHA‏ (עמותה צרפתית, צרפת) בשם ‏MyHitbodedut Team‏ (להלן „המפתח”). המהדורה שמתפרסמת ב־Google Play היא המהדורה המלאה. הסעיף „גרסת האתר” חל על האתר.</p>
+    <p class="date">עודכן: 18 בדצמבר 2026. חלה על אפליקציית Android ‏MyHitbodedut‏ (com.myhitbodedut; המהדורה הקלה: com.myhitbodedut.light), שמפרסמת העמותה ‏HACHIVEINOU LÉTORATEKHA‏ (עמותה צרפתית, צרפת) בשם ‏MyHitbodedut Team‏ (להלן „המפתח”). המהדורה שמתפרסמת ב־Google Play היא המהדורה המלאה. הסעיף „גרסת האתר” חל על האתר.</p>
 
     <h2>בקצרה</h2>
     <ul>
       <li>אין חשבון, אין פרסומות, אין כלי ניתוח קהל. האפליקציה עצמה אינה שולחת דיווחי שגיאות; אם הסכמתם ב־Android לשתף נתוני אבחון, Google עשויה להעביר למפתח דוחות קריסה אנונימיים.</li>
       <li>המפתח אינו מקבל שום נתון שלכם, מלבד הודעות הדואר שתבחרו לכתוב אליו (שאלה, הקדשה): אין לאפליקציה הזו שרת.</li>
-      <li>כל מה שתזינו נשאר בטלפון שלכם, מלבד מה שתבחרו בעצמכם לייצא או לשתף, עותק ההגדרות שיוצר הגיבוי של Android אם הפעלתם אותו, ומה ששירותי הטיסה המתוארים למטה שולחים כשתבקשו (במהדורה שמתפרסמת ב־Google Play: מספר הטיסה בלבד).</li>
+      <li>כל מה שתזינו נשאר בטלפון שלכם, מלבד מה שתבחרו בעצמכם לייצא או לשתף, עותק ההגדרות שיוצר הגיבוי של Android אם הפעלתם אותו, מה ששירותי הטיסה המתוארים למטה שולחים כשתבקשו (במהדורה שמתפרסמת ב־Google Play: מספר הטיסה בלבד), והמיקום המעוגל אם תפעילו את מזג האוויר המקומי.</li>
     </ul>
 
     <h2>מה נשמר בטלפון</h2>
@@ -236,7 +242,7 @@
     <p>אפשר לכבות את המחסום בכל רגע: הגדרות ← המתג „אני עם השם”. אפשר גם לבטל את ההרשאות האלה בהגדרות של Android.</p>
 
     <h2>טיסות (מהדורה מלאה בלבד)</h2>
-    <p>למהדורה הקלה אין גישה לאינטרנט. המהדורה המלאה מתחברת רק דרך השירותים המקוונים שבמסך „זמנים בטיסה”, מאחורי מתג שהוא <strong>כבוי כברירת מחדל</strong>: כל עוד הוא כבוי, שום דבר לא יוצא מהטלפון. כל חיבור נעשה ב־HTTPS, ולפי בקשתכם. <strong>במהדורה שמתפרסמת ב־Google Play יש שירות מקוון אחד בלבד, מסלול של מספר טיסה</strong>: אין בה מעקב בזמן אמת, והיא אינה פונה לעולם ל־OpenSky Network.</p>
+    <p>למהדורה הקלה אין גישה לאינטרנט. המהדורה המלאה מתחברת רק דרך מזג האוויר המקומי (הסעיף הבא) ודרך השירותים המקוונים שבמסך „זמנים בטיסה”, מאחורי מתג שהוא <strong>כבוי כברירת מחדל</strong>: כל עוד הוא כבוי, שום דבר לא יוצא מהטלפון. כל חיבור נעשה ב־HTTPS, ולפי בקשתכם. <strong>במהדורה שמתפרסמת ב־Google Play יש שירות מקוון אחד בלבד, מסלול של מספר טיסה</strong>: אין בה מעקב בזמן אמת, והיא אינה פונה לעולם ל־OpenSky Network.</p>
     <ul>
       <li><strong>מסלול של מספר טיסה, דרך adsbdb</strong> (api.adsbdb.com): כשתגעו בזכוכית המגדלת ליד מספר הטיסה (או במקש החיפוש במקלדת), או כשתמלאו את הטיסה („מילוי הטיסה”, כרטיס מיובא) במספר בלי המסלול שלו. אם השירותים המקוונים כבויים, האפליקציה מבקשת קודם את הסכמתכם; ההסכמה מפעילה אותם, והם נשארים פעילים עד שתכבו את המתג (מתחת לתוצאות הטיסה, „דיוק המיקום”). הטלפון שולח את מספר הטיסה שהזנתם (ואם צריך, את קוד חברת התעופה שבתוכו), יחד עם הכותרות הטכניות של כל בקשה, ובהן דגם הטלפון וגרסת Android.</li>
       <li><strong>מעקב בזמן אמת, דרך OpenSky Network</strong> (opensky-network.org), <strong>רק במהדורה המלאה שמופצת מחוץ ל־Google Play</strong>: מתחיל בלחיצה על כפתור, כשהשירותים המקוונים פעילים. הטלפון שולח ריבוע קואורדינטות ברוחב של כ־10 מעלות סביב המיקום המשוער של המטוס, וכל קואורדינטה מעוגלת לעשירית מעלה, עם אותן כותרות טכניות. מספר הטיסה אינו נשלח: המטוס מאותר בתשובה, בטלפון.</li>
@@ -244,8 +250,11 @@
     </ul>
     <p>כמו בכל חיבור לאינטרנט, השירותים האלה רואים את כתובת ה־IP של החיבור שלכם. מדיניות הפרטיות שלהם חלה על מה שהם מקבלים. קישורים לאתרים (Sefaria, למשל) נפתחים בדפדפן שלכם, רק אם תגעו בהם.</p>
 
+    <h2>מזג האוויר המקומי (רשות)</h2>
+    <p>בהגדרות, המתג „מזג האוויר המקומי בשמיים” <strong>כבוי כברירת מחדל</strong>. כשהוא פעיל, ורק אם נבחר מיקום לזמנים, השמיים במסך הבית מראים את מזג האוויר. לכל היותר פעם בשעה האפליקציה שולחת אל Open-Meteo ‏(api.open-meteo.com, חינם, ללא חשבון) את המיקום הזה מעוגל לעשירית מעלה (כעשרה קילומטרים), יחד עם הכותרות הטכניות של כל בקשה; שום דבר אחר. התשובה (מזג האוויר וכמה השמיים מעוננים) נשארת במכשיר; כיבוי המתג מוחק אותה. Open-Meteo רואה את כתובת ה־IP של החיבור שלכם; מדיניות הפרטיות שלו חלה.</p>
+
     <h2>גרסת האתר</h2>
-    <p>גרסת האתר (iPhone ודפדפן): האתר, והדף הזה איתו, מתארחים אצל Cloudflare ‏(Cloudflare Pages), שרואה את כתובת ה־IP של החיבור שלכם כמו כל מארח ומנהלת יומנים טכניים משלה; באתר אין כלי ניתוח קהל ואין רכיבי מעקב. מה שתזינו נשאר בדפדפן הזה, במכשיר הזה, יחד עם הניגונים שתוסיפו; הדפדפן עלול למחוק אותו אם האתר לא נוסף למסך הבית: ייצאו באופן קבוע. „המיקום שלי” משתמש במיקום המדויק שהדפדפן נותן, לחישוב במכשיר בלבד. החיבור החיצוני היחיד: api.adsbdb.com, למסלול של מספר טיסה, אחרי הסכמתכם.</p>
+    <p>גרסת האתר (iPhone ודפדפן): האתר, והדף הזה איתו, מתארחים אצל Cloudflare ‏(Cloudflare Pages), שרואה את כתובת ה־IP של החיבור שלכם כמו כל מארח ומנהלת יומנים טכניים משלה; באתר אין כלי ניתוח קהל ואין רכיבי מעקב. מה שתזינו נשאר בדפדפן הזה, במכשיר הזה, יחד עם הניגונים שתוסיפו; הדפדפן עלול למחוק אותו אם האתר לא נוסף למסך הבית: ייצאו באופן קבוע. „המיקום שלי” משתמש במיקום המדויק שהדפדפן נותן, לחישוב במכשיר בלבד. חיבורים חיצוניים: api.adsbdb.com, למסלול של מספר טיסה, אחרי הסכמתכם; api.open-meteo.com, אם תפעילו את מזג האוויר המקומי.</p>
 
     <h2>ילדים</h2>
     <p>האפליקציה מיועדת למבוגרים ואינה אוספת ביודעין נתונים של ילדים.</p>

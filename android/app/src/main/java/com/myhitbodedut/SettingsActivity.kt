@@ -112,6 +112,13 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Button>(R.id.mode_button).setOnClickListener { askMode() }
         findViewById<Button>(R.id.version_button).setOnClickListener { startActivity(Intent(this, ChoixVersionActivity::class.java)) }
         findViewById<Button>(R.id.fond_button).setOnClickListener { askFond() }
+        // La photo de la carte-paysage (26/12) : le ciel dessiné ou une vraie photo.
+        findViewById<Button>(R.id.fond_photo_button).setOnClickListener {
+            val photos = FondPhoto.Photo.values()
+            choisirParmi(R.string.settings_fond_photo, photos.map { it.nom }, photos.indexOf(Store.fondPhoto(this))) {
+                Store.setFondPhoto(this, photos[it]); renderValues()
+            }
+        }
         findViewById<Button>(R.id.accent_button).setOnClickListener { askAccent() }
         // Personnalisation (14/10) : police hébraïque, écran d'ouverture, livre de la halakha.
         findViewById<Button>(R.id.police_button).setOnClickListener {
@@ -197,6 +204,7 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Button>(R.id.privacy_policy).setOnClickListener { ouvrirConfidentialite() }
         findViewById<Button>(R.id.licences_button).setOnClickListener { montrerLicences() }
         findViewById<Button>(R.id.dedicace_button).setOnClickListener { Dedicace.ouvrir(this) }
+        findViewById<Button>(R.id.partage_app_button).setOnClickListener { PartageApp.partager(this) }
         findViewById<Button>(R.id.reset_app).setOnClickListener { confirmerReinitialisation() }
     }
 
@@ -391,6 +399,14 @@ class SettingsActivity : AppCompatActivity() {
             refresh()
         }
         // Grand texte (14/10) : les textes de lecture à 140 % ; la barre « Aa » règle toujours finement.
+        // La météo du lieu dans le ciel du Jour (18/12) : l'édition qui a Internet seulement ; sans lieu des zmanim, l'aide le dit.
+        findViewById<View>(R.id.meteo_ligne).visibility = if (BuildConfig.SUIVI_VOL) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.meteo_aide).setText(
+            if (Store.meteo(this) && Store.lieuZmanim(this) == null) R.string.settings_meteo_sans_lieu else R.string.settings_meteo_hint)
+        if (BuildConfig.SUIVI_VOL) bindSwitch(R.id.meteo_switch, Store.meteo(this)) {
+            Store.setMeteo(this, it)
+            renderSwitches()
+        }
         bindSwitch(R.id.grand_texte_switch, Store.lectureEchelle(this) >= GRAND_TEXTE) { Store.setLectureEchelle(this, if (it) GRAND_TEXTE else 1f) }
         // L'écran gardé allumé pendant la lecture (audit du 12/11, FLECTURE-01), par défaut.
         bindSwitch(R.id.ecran_allume_switch, Store.lectureEcranAllume(this)) { Store.setLectureEcranAllume(this, it) }
@@ -514,6 +530,11 @@ class SettingsActivity : AppCompatActivity() {
         findViewById<Button>(R.id.mode_button).setText(Store.modeApparence(this).nom)
         findViewById<Button>(R.id.version_button).setText(VersionApp.courante(this).nom)
         findViewById<Button>(R.id.fond_button).setText(Store.fond(this).nom)
+        findViewById<Button>(R.id.fond_photo_button).apply {
+            setText(Store.fondPhoto(this@SettingsActivity).nom)
+            // Seuls Sérénité et Instant ont une carte-paysage.
+            (parent as View).visibility = if (VersionApp.courante(this@SettingsActivity) in listOf(VersionApp.SERENITE, VersionApp.INSTANT)) View.VISIBLE else View.GONE
+        }
         findViewById<Button>(R.id.accent_button).setText(Store.accent(this).nom)
         findViewById<Button>(R.id.police_button).setText(Store.lecturePolice(this).libelle)
         findViewById<Button>(R.id.ouverture_button).apply {
@@ -859,6 +880,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun montrerLicences() {
         fun asset(nom: String) = runCatching { assets.open("licences/$nom").bufferedReader().use { it.readText() } }.getOrDefault("")
         val texte = getString(R.string.licences_texte) + getString(R.string.licences_android) +
+            getString(R.string.licences_photos) +
             "\n\n— LGPL 2.1 —\n\n" + asset("LGPL-2.1-KosherJava.txt") +
             "\n\n— Apache 2.0 —\n\n" + asset("Apache-2.0-ZXing.txt") +
             // La lecture de la Torah (26/11) : le découpage d'@hebcal/leyning, sous licence BSD à 2 clauses.

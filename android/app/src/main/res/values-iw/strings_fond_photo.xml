@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La photo de la carte-paysage (26/12), FondPhoto. -->
+<resources>
+    <string name="settings_fond_photo">תמונת המסך הראשי</string>
+    <string name="fond_photo_ciel">שמיים מצוירים</string>
+    <string name="fond_photo_ouman_facade">אומן, הציון</string>
+    <string name="fond_photo_ouman_interieur">אומן, בתוך הציון</string>
+    <string name="fond_photo_hasard">אקראי, בכל פתיחה</string>
+    <string name="fond_photo_foret_lumiere">יער באור בוקר</string>
+    <string name="fond_photo_lac_montagnes">אגם והרים</string>
+    <string name="fond_photo_voie_lactee">שביל החלב</string>
+    <string name="fond_photo_desert_etoile">כוכב נופל מעל המדבר</string>
+    <string name="fond_photo_kotel">הכותל המערבי</string>
+    <string name="fond_photo_aix_les_bains">אקס-לה-בן</string>
+    <string name="fond_photo_lac_du_bourget">אגם בורז׳ה בשקיעה</string>
+    <string name="fond_photo_tignes">טין</string>
+    <string name="fond_photo_deux_alpes">לה דז אלפ</string>
+    <string name="fond_photo_kasbah_maroc">קסבה, מרוקו</string>
+    <string name="fond_photo_dunes_maroc">דיונות, מרוקו</string>
+    <string name="fond_photo_mer_morte">ים המלח בשקיעה</string>
+    <string name="fond_photo_kinneret">הכנרת</string>
+    <string name="fond_photo_eilat">אילת</string>
+    <string name="fond_photo_mediterranee">הים התיכון</string>
+    <string name="fond_photo_taranaki">הר טרנאקי, ניו זילנד</string>
+    <string name="fond_photo_lac_nz">אגם, ניו זילנד</string>
+    <string name="fond_photo_montagne_nz">הר, ניו זילנד</string>
+    <string name="fond_photo_uluru">אולורו, אוסטרליה</string>
+    <string name="fond_photo_lagon_australie">לגונה, אוסטרליה</string>
+    <string name="fond_photo_crepuscule_australie">דמדומים, אוסטרליה</string>
+    <string name="fond_photo_kever_rahel">קבר רחל</string>
+    <string name="fond_photo_meron">מירון, רבי שמעון בר יוחאי</string>
+    <string name="fond_photo_ari">ציון האר״י, צפת</string>
+    <string name="fond_photo_alkabets">ציון רבי שלמה אלקבץ, צפת</string>
+    <string name="fond_photo_rabbi_meir">ציון רבי מאיר בעל הנס, טבריה</string>
+    <string name="fond_photo_ramhal">ציון הרמח״ל, טבריה</string>
+    <string name="licences_photos">\n\nתמונות המסך הראשי\nאומן: תמונות של חברי בעל האפליקציה, ברשותם. נופים והכותל: Unsplash (רישיון Unsplash). קבר רחל: שלמה רודד (פיקיוויקי ישראל),‏ CC BY 2.5. ציון רבי מאיר בעל הנס: Djampa,‏ CC BY-SA 4.0. מירון, הכניסה לציון: אדם אחד משועמם,‏ CC BY-SA 4.0. ציוני האר״י ורבי שלמה אלקבץ: Louski1,‏ CC BY-SA 3.0. התמונות האלה מוויקישיתוף; הן מונחות על רקע מטושטש או חתוכות, והגרסאות האלה באותו רישיון כמו המקור (creativecommons.org/licenses). ציון הרמח״ל: Jonat, נחלת הכלל.</string>
+</resources>

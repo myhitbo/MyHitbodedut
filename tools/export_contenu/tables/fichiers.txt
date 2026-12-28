@@ -23,6 +23,7 @@ DanseMesure
 DefilementAuto
 DirectionJerusalem
 DureeSeance
+FondPhoto
 GateStatus
 GuideSujets
 Halakha
@@ -48,6 +49,7 @@ LibraryRules
 LivresBruts
 MarquesPages
 MelangeMusique
+Meteo
 MusicLibrary
 MusiquePlay
 Notifications

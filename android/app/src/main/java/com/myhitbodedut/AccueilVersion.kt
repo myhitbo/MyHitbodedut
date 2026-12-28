@@ -43,8 +43,8 @@ abstract class AccueilVersion : AppCompatActivity(), NoteDialog.Hote {
      * [arc] (le soleil et la lune qui traversent le ciel) seulement là où le haut du ciel est
      * libre de texte.
      */
-    fun paysage(nuages: Boolean = false, arc: Boolean = false): PaysageCiel =
-        PaysageCiel(CielDuJour.etat(this), resources.displayMetrics.density, nuages, arc).also {
+    fun paysage(nuages: Boolean = false, arc: Boolean = false): android.graphics.drawable.Drawable =
+        FondPhoto.drawable(this)?.also { paysageCourant = null } ?: PaysageCiel(CielDuJour.etat(this), resources.displayMetrics.density, nuages, arc).also {
             it.anime = cielPermis
             paysageCourant = it
             paysageNuages = nuages
@@ -70,6 +70,8 @@ abstract class AccueilVersion : AppCompatActivity(), NoteDialog.Hote {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Une nouvelle photo « au hasard » (FondPhoto) à chaque ouverture, pas à chaque rotation.
+        if (savedInstanceState == null) FondPhoto.nouveauTirage()
         if (VersionApp.courante(this) != version) {
             VersionApp.appliquer(this, VersionApp.courante(this))
             return

@@ -107,6 +107,14 @@
                 <Button android:id="@+id/fond_button" style="@style/SettingValue" />
             </LinearLayout>
 
+            <!-- La photo de la carte-paysage (26/12) : Sérénité et Instant seulement. -->
+            <LinearLayout style="@style/SettingRow">
+
+                <TextView style="@style/SettingLabel" android:text="@string/settings_fond_photo" />
+
+                <Button android:id="@+id/fond_photo_button" style="@style/SettingValue" />
+            </LinearLayout>
+
             <LinearLayout style="@style/SettingRow">
 
                 <TextView style="@style/SettingLabel" android:text="@string/settings_accent" />
@@ -119,6 +127,26 @@
                 <TextView style="@style/SettingLabel" android:text="@string/settings_police" />
 
                 <Button android:id="@+id/police_button" style="@style/SettingValue" />
+            </LinearLayout>
+
+            <!-- La météo du lieu dans le ciel du Jour (18/12) : édition complète seulement, éteinte par défaut. -->
+            <LinearLayout android:id="@+id/meteo_ligne" style="@style/SettingRow">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/SettingLabelStacked" android:text="@string/settings_meteo" />
+
+                    <TextView android:id="@+id/meteo_aide" style="@style/CardHint" android:text="@string/settings_meteo_hint" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/meteo_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
             </LinearLayout>
 
             <LinearLayout style="@style/SettingRow">
@@ -538,6 +566,20 @@
                 android:orientation="vertical" />
         </LinearLayout>
 
+        <!-- Partager l'application (17/12) : le lien du Play Store, par le choix du telephone. -->
+        <LinearLayout android:id="@+id/card_partage_app" style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="@string/section_partage_app" />
+
+            <TextView style="@style/CardHint" android:text="@string/section_partage_app_hint" />
+
+            <Button
+                android:id="@+id/partage_app_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/partage_app_bouton" />
+        </LinearLayout>
         <!-- Dédicace (04/11) : la demande part à l'équipe, par la messagerie de l'utilisateur. -->
         <LinearLayout android:id="@+id/card_dedicace" style="@style/Card">
 

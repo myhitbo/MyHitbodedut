@@ -132,6 +132,8 @@ object Store {
     private const val KEY_VOL_RAPPELS_ACTIFS = "vol_rappels_actifs"
     private const val KEY_VOL_RAPPEL_VU = "vol_rappel_vu"
     private const val KEY_SUIVI_DIRECT = "vol_suivi_direct"
+    private const val KEY_METEO = "ciel_meteo"
+    private const val KEY_METEO_RELEVE = "ciel_meteo_releve"
     private const val KEY_BOUSSOLE_ROSE = "boussole_rose"
     private const val KEY_POSITION_PROPOSEE = "position_proposee"
     private const val KEY_BOUSSOLE_CARTE = "boussole_carte"
@@ -162,6 +164,7 @@ object Store {
     private const val KEY_CELEBRATION_DATE = "celebration_date"
     private const val KEY_MODE = "apparence_mode"
     private const val KEY_FOND = "apparence_fond"
+    private const val KEY_FOND_PHOTO = "apparence_fond_photo"
     private const val KEY_ACCENT = "apparence_accent"
     /** La version de l'application (17/11) : Classique, Sérénité, Bento ou Pile. Absente tant qu'on n'a pas choisi. */
     private const val KEY_VERSION_APP = "version_app"
@@ -752,6 +755,23 @@ object Store {
 
     fun setBoussoleCarte(context: Context, carte: Boolean) {
         prefs(context).edit().putBoolean(KEY_BOUSSOLE_CARTE, carte).apply()
+    }
+
+    /**
+     * La météo locale dans le ciel du Jour (18/12, Meteo) : éteinte par défaut. Éteinte, le dernier
+     * relevé est oublié.
+     */
+    fun meteo(context: Context): Boolean = prefs(context).getBoolean(KEY_METEO, false)
+
+    fun setMeteo(context: Context, actif: Boolean) {
+        prefs(context).edit().putBoolean(KEY_METEO, actif).apply { if (!actif) remove(KEY_METEO_RELEVE) }.apply()
+    }
+
+    /** Le dernier relevé météo (Meteo.enTexte), qui reste sur le téléphone. */
+    fun meteoReleve(context: Context): Meteo.Releve? = Meteo.deTexte(prefs(context).getString(KEY_METEO_RELEVE, null))
+
+    fun setMeteoReleve(context: Context, r: Meteo.Releve) {
+        prefs(context).edit().putString(KEY_METEO_RELEVE, Meteo.enTexte(r)).apply()
     }
 
     fun suiviDirect(context: Context): Boolean = prefs(context).getBoolean(KEY_SUIVI_DIRECT, false)
@@ -1646,6 +1666,14 @@ object Store {
 
     fun setFond(context: Context, fond: Apparence.Fond) {
         prefs(context).edit().putString(KEY_FOND, fond.cle).apply()
+    }
+
+    /** La photo de la carte-paysage (FondPhoto, 26/12) ; au hasard par défaut (27/12). */
+    fun fondPhoto(context: Context): FondPhoto.Photo =
+        FondPhoto.Photo.parse(prefs(context).getString(KEY_FOND_PHOTO, null))
+
+    fun setFondPhoto(context: Context, photo: FondPhoto.Photo) {
+        prefs(context).edit().putString(KEY_FOND_PHOTO, photo.cle).apply()
     }
 
     /** La version choisie, ou null tant que l'écran de choix n'a pas été passé. */

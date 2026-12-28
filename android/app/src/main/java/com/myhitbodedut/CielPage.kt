@@ -13,6 +13,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import androidx.core.graphics.ColorUtils
+import kotlin.math.roundToInt
 
 /**
  * Le ciel du moment en fond de tout le Jour (24/11). Le propriétaire : « Fais en sorte que le
@@ -58,12 +59,17 @@ class CielPage(private val d: Float) : Drawable() {
         private set
     private var sombre = false
 
+    /** Ce que la météo fait au ciel (18/12) ; sans elle, rien. */
+    var meteo: Meteo.Effet = Meteo.Effet.AUCUN
+        private set
+
     private var jauge: PlanCiel.Zone? = null
     private var zones: List<PlanCiel.Zone> = emptyList()
 
     /** L'état du ciel et ses teintes ; ce qui en dépend sera repeint au prochain dessin. */
-    fun regler(etat: EtatCiel, teintes: TeintesCiel.Page, sombre: Boolean) {
-        if (etat == this.etat && teintes == this.teintes && sombre == this.sombre) return
+    fun regler(etat: EtatCiel, teintes: TeintesCiel.Page, sombre: Boolean, meteo: Meteo.Effet = Meteo.Effet.AUCUN) {
+        if (etat == this.etat && teintes == this.teintes && sombre == this.sombre && meteo == this.meteo) return
+        this.meteo = meteo
         if (teintes != this.teintes || sombre != this.sombre ||
             CielContinu.rayonSoleil(etat.hauteur) != CielContinu.rayonSoleil(this.etat.hauteur) ||
             etat.jourHebreu != this.etat.jourHebreu ||
@@ -349,7 +355,7 @@ class CielPage(private val d: Float) : Drawable() {
         if (haut > 0f) canvas.drawRect(0f, hf, wf, hf + haut, uni)
 
         // Les étoiles s'allument avec le crépuscule, chacune à son rythme ; le champ dérive d'un rien.
-        val lueurEtoiles = CielContinu.etoiles(e).toFloat()
+        val lueurEtoiles = (CielContinu.etoiles(e) * meteo.etoiles).toFloat()
         val et = etoile
         if (et != null && lueurEtoiles > 0f) {
             val dx = if (marche) CielVivant.deriveX(s) * d else 0f
@@ -376,7 +382,9 @@ class CielPage(private val d: Float) : Drawable() {
         // le disque ; puis les nuages, qui passent devant lui.
         val dedans = canvas.save()
         plan.anneaux?.let { canvas.clipOutPath(it) }
-        if (plan.avecAstre && plan.lueurAlpha > 0f) {
+        // Derrière les nuages d'un ciel couvert, l'astre se devine à peine.
+        val voileAstre = meteo.astre.toFloat()
+        if (plan.avecAstre && plan.lueurAlpha > 0f && voileAstre > 0f) {
             val x = plan.astreX
             val y = plan.astreY
             val h = halo
@@ -384,7 +392,7 @@ class CielPage(private val d: Float) : Drawable() {
                 val k = if (marche) CielVivant.tailleHalo(s) else 1f
                 val demi = h.width / 2f * k
                 cadre.set(x - demi, y - demi, x + demi, y + demi)
-                motif.alpha = ((if (marche) CielVivant.eclatHalo(s) else 1f) * plan.lueurAlpha * 255).toInt()
+                motif.alpha = ((if (marche) CielVivant.eclatHalo(s) else 1f) * plan.lueurAlpha * voileAstre * 255).toInt()
                 canvas.drawBitmap(h, null, cadre, motif)
             }
             val rr = rayons
@@ -392,23 +400,25 @@ class CielPage(private val d: Float) : Drawable() {
             if (rr != null && doux > 0f) {
                 val tour = canvas.save()
                 canvas.rotate(if (marche) (s * CielVivant.RAYONS_DEG_S % 360.0).toFloat() else 0f, x, y)
-                motif.alpha = (255 * doux * plan.astreAlpha).toInt()
+                motif.alpha = (255 * doux * plan.astreAlpha * voileAstre).toInt()
                 canvas.drawBitmap(rr, x - rr.width / 2f, y - rr.height / 2f, motif)
                 canvas.restoreToCount(tour)
             }
             val disque = if (plan.estSoleil) soleil else lune
             if (disque != null) {
-                motif.alpha = (255 * plan.astreAlpha).toInt()
+                motif.alpha = (255 * plan.astreAlpha * voileAstre).toInt()
                 canvas.drawBitmap(disque, x - disque.width / 2f, y - disque.height / 2f, motif)
             }
         }
 
         // Les nuages prennent la lumière du moment et passent de gauche à droite : le bord éclairé
         // dessous, le corps dessus. Vifs dans la bande des anneaux, loin de tout texte ; bornés sinon.
-        val presence = CielContinu.nuages(e).toFloat()
+        // Avec la météo, autant de nuages que le ciel en porte, et visibles la nuit s'il est couvert.
+        val presence = maxOf(CielContinu.nuages(e), 0.9 * meteo.gris).toFloat()
+        val visibles = PlanCiel.nuagesVisibles(meteo.nuages)
         if (presence > 0f) {
             val vitesse = CielVivant.NUAGE_DP_S * d
-            for (i in plan.nuagesY.indices) {
+            for (i in 0 until minOf(visibles, plan.nuagesY.size)) {
                 val forme = PlanCiel.NUAGES[i * 4 + 3].toInt()
                 val vif = plan.nuagesVifs[i]
                 val c = (if (vif) corpsVifs else corps)[forme]
@@ -428,11 +438,61 @@ class CielPage(private val d: Float) : Drawable() {
                 canvas.drawBitmap(c, null, cadre, motif)
             }
         }
+
+        // La brume : de longs voiles pâles sur le bas de l'écran, à l'opacité bornée des nuages.
+        val voile = corps[1]
+        if (meteo.brume > 0 && voile != null) {
+            motif.alpha = (255 * t.corpsAlpha * meteo.brume * 0.6).toInt().coerceIn(0, 255)
+            for (k in 0 until 4) {
+                val lw = wf * 1.6f
+                val lh = voile.height * 3f
+                val derive = if (marche) ((s * CielVivant.VOILE_DP_S * d * (1 + 0.3 * k) + k * 0.37 * wf) % (wf * 0.6)).toFloat() else k * 0.15f * wf
+                val x0 = derive - 0.6f * wf
+                val y = haut + hf * (0.42f + 0.15f * k)
+                cadre.set(x0, y, x0 + lw, y + lh)
+                canvas.drawBitmap(voile, null, cadre, motif)
+            }
+        }
+
+        // La pluie et la neige tombent sur tout l'écran ; sous un texte, à l'opacité bornée.
+        if (meteo.pluie > 0 || meteo.neige > 0) precipitations(canvas, t, plan, wf, hf, haut, if (marche) s else 0.0)
         canvas.restoreToCount(dedans)
 
         // Les collines devant tout le ciel.
         collines?.let { canvas.drawBitmap(it, 0f, hf - it.height, image) }
         canvas.restoreToCount(retour)
+    }
+
+    private val goutte = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
+    private val gouttes: FloatArray by lazy { CielVivant.gouttes(PlanCiel.GOUTTES, GRAINE + 1) }
+
+    /** Les gouttes (traits penchés, rapides) ou les flocons (points qui dansent, lents). */
+    private fun precipitations(canvas: Canvas, t: TeintesCiel.Page, plan: Plan, wf: Float, hf: Float, haut: Float, s: Double) {
+        val neige = meteo.neige > meteo.pluie
+        val part = (if (neige) meteo.neige else meteo.pluie)
+        val n = (PlanCiel.GOUTTES * part).toInt()
+        goutte.strokeWidth = (if (neige) 1f else 1.2f) * d
+        for (i in 0 until n) {
+            val o = i * CielVivant.CHAMPS_GOUTTE
+            val v = gouttes[o + 2]
+            val longueur = (if (neige) 0f else (10f + 8f * gouttes[o + 3]) * d)
+            val vitesse = (if (neige) CielVivant.NEIGE_DP_S else CielVivant.PLUIE_DP_S) * v * d
+            val cycle = hf + longueur + 8 * d
+            val y = haut + ((gouttes[o + 1] * cycle + s * vitesse) % cycle).toFloat() - longueur
+            var x = gouttes[o] * wf
+            if (neige) x += CielVivant.DANSE_NEIGE_DP * d * kotlin.math.sin(s * 0.9 + gouttes[o + 3] * 6.28).toFloat()
+            val r = if (neige) (1.2f + 1.6f * gouttes[o + 3]) * d else longueur
+            val sousTexte = zones.any { it.touche(x, y, r + 2 * d) }
+            if (neige) {
+                goutte.color = if (sousTexte) t.neige else t.neigeVif
+                goutte.alpha = (255 * (if (sousTexte) t.neigeAlpha else 0.85f)).toInt()
+                canvas.drawCircle(x, y, r, goutte)
+            } else {
+                goutte.color = if (sousTexte) t.pluie else t.pluieVif
+                goutte.alpha = (255 * (if (sousTexte) t.pluieAlpha else 0.55f)).toInt()
+                canvas.drawLine(x, y, x - longueur * PlanCiel.PENTE_PLUIE, y + longueur, goutte)
+            }
+        }
     }
 
     override fun setVisible(visible: Boolean, restart: Boolean): Boolean {
@@ -545,9 +605,21 @@ object PlanCiel {
     /**
      * Les trois nuages : départ (part de la largeur), place dans la hauteur des anneaux (0 en
      * haut, 1 en bas), échelle, forme (0 bombé, 1 long). Ils passent dans la bande des anneaux,
-     * à côté d'eux et derrière eux : il n'y a pas de texte, ils peuvent y être vifs.
+     * à côté d'eux et derrière eux : il n'y a pas de texte, ils peuvent y être vifs. Les trois
+     * derniers ne passent que dans un ciel plus chargé : la météo, depuis le 18/12.
      */
-    val NUAGES = floatArrayOf(0.08f, 0.06f, 0.9f, 0f, 0.30f, 0.52f, 0.8f, 1f, 0.62f, 0.86f, 0.75f, 0f)
+    val NUAGES = floatArrayOf(
+        0.08f, 0.06f, 0.9f, 0f, 0.30f, 0.52f, 0.8f, 1f, 0.62f, 0.86f, 0.75f, 0f,
+        0.45f, 0.24f, 0.7f, 1f, 0.84f, 0.40f, 0.85f, 0f, 0.20f, 0.72f, 0.95f, 1f,
+    )
+
+    /** Sans météo, les trois premiers ; avec elle, autant que la part [nuages] du ciel en porte (0 par ciel clair). */
+    fun nuagesVisibles(nuages: Double?): Int =
+        if (nuages == null) 3 else (nuages.coerceIn(0.0, 1.0) * NUAGES.size / 4).roundToInt()
+
+    /** Les gouttes ou flocons au plus fort, et la pente des gouttes (le vent). */
+    const val GOUTTES = 140
+    const val PENTE_PLUIE = 0.18f
 
     /** L'opacité d'un nuage vif, à son plus fort (la nuit, CielContinu.nuages l'atténue). */
     const val NUAGE_VIF = 0.85f

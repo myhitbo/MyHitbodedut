@@ -73,7 +73,7 @@ public enum CelebrationSuite: Sendable, Hashable {
 public final class CelebrationModele {
 
     /// La version web, jointe à chaque partage (CelebrationActivity.LIEN_WEB).
-    public static let lienWeb = "https://hil123.github.io/myhitbodedut-web/"
+    public static let lienWeb = "https://myhitbodedut.pages.dev/"
     /// Les notes et l'étoile qui montent de la scène, tirées au hasard, une par temps et 180 ms.
     public static let signes = ["\u{266A}", "\u{266B}", "\u{266A}", "\u{2726}"]
     public static let intervalleNotes: Int64 = DanseMesure.tempsMs + 180

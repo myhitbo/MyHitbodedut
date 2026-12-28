@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La photo de la carte-paysage (26/12), FondPhoto. -->
+<resources>
+    <string name="settings_fond_photo">Imagen de inicio</string>
+    <string name="fond_photo_ciel">Cielo dibujado</string>
+    <string name="fond_photo_ouman_facade">Umán, el tziyún</string>
+    <string name="fond_photo_ouman_interieur">Umán, dentro del tziyún</string>
+    <string name="fond_photo_hasard">Al azar, cada vez</string>
+    <string name="fond_photo_foret_lumiere">Bosque con luz de la mañana</string>
+    <string name="fond_photo_lac_montagnes">Lago y montañas</string>
+    <string name="fond_photo_voie_lactee">Vía Láctea</string>
+    <string name="fond_photo_desert_etoile">Estrella fugaz sobre el desierto</string>
+    <string name="fond_photo_kotel">El Muro Occidental</string>
+    <string name="fond_photo_aix_les_bains">Aix-les-Bains</string>
+    <string name="fond_photo_lac_du_bourget">Lago del Bourget al atardecer</string>
+    <string name="fond_photo_tignes">Tignes</string>
+    <string name="fond_photo_deux_alpes">Les Deux Alpes</string>
+    <string name="fond_photo_kasbah_maroc">Kasbah, Marruecos</string>
+    <string name="fond_photo_dunes_maroc">Dunas, Marruecos</string>
+    <string name="fond_photo_mer_morte">Mar Muerto al atardecer</string>
+    <string name="fond_photo_kinneret">Mar de Galilea</string>
+    <string name="fond_photo_eilat">Eilat</string>
+    <string name="fond_photo_mediterranee">Mediterráneo</string>
+    <string name="fond_photo_taranaki">Monte Taranaki, Nueva Zelanda</string>
+    <string name="fond_photo_lac_nz">Lago, Nueva Zelanda</string>
+    <string name="fond_photo_montagne_nz">Montaña, Nueva Zelanda</string>
+    <string name="fond_photo_uluru">Uluru, Australia</string>
+    <string name="fond_photo_lagon_australie">Laguna, Australia</string>
+    <string name="fond_photo_crepuscule_australie">Crepúsculo, Australia</string>
+    <string name="fond_photo_kever_rahel">Tumba de Raquel</string>
+    <string name="fond_photo_meron">Merón, Rabí Shimón bar Yojái</string>
+    <string name="fond_photo_ari">Tumba del Arí, Safed</string>
+    <string name="fond_photo_alkabets">Tumba de Rabí Shlomó Alkabetz, Safed</string>
+    <string name="fond_photo_rabbi_meir">Tumba de Rabí Meir Baal Hanés, Tiberíades</string>
+    <string name="fond_photo_ramhal">Tumba del Ramjal, Tiberíades</string>
+    <string name="licences_photos">\n\nFotos de la pantalla de inicio\nUman: fotos de amigos del propietario, con su permiso. Paisajes y el Muro Occidental: Unsplash (licencia Unsplash). Tumba de Raquel: Shlomo Roded (PikiWiki Israel), CC BY 2.5. Tumba de Rabí Meir Baal Hanés: Djampa, CC BY-SA 4.0. Merón, entrada de la tumba: אדם אחד משועמם, CC BY-SA 4.0. Tumbas del Arí y de Alkabetz: Louski1, CC BY-SA 3.0. Estas fotos vienen de Wikimedia Commons; están sobre un fondo difuminado o recortadas, y estas versiones tienen la misma licencia que el original (creativecommons.org/licenses). Tumba del Ramjal: Jonat, dominio público.</string>
+</resources>
