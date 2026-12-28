@@ -28,9 +28,9 @@
     <string name="fond_photo_lagon_australie">Lagon, Australie</string>
     <string name="fond_photo_crepuscule_australie">Crépuscule, Australie</string>
     <string name="fond_photo_kever_rahel">Kever Ra’hel</string>
-    <string name="fond_photo_meron">Méron, Rabbi Chimon bar Yo’haï</string>
     <string name="fond_photo_ari">Tombe du Ari, Safed</string>
     <string name="fond_photo_alkabets">Tombe de Rabbi Chlomo Alkabets, Safed</string>
+    <string name="fond_photo_rabbi_meir">Tombe de Rabbi Meïr Baal Haness, Tibériade</string>
     <string name="fond_photo_ramhal">Tombe du Ramhal, Tibériade</string>
-    <string name="licences_photos">\n\nPhotos de l’accueil\nOuman : photos d’amis du propriétaire, avec leur accord. Paysages et Kotel : Unsplash (licence Unsplash). Kever Ra’hel : Daniel Ventura, CC BY-SA 4.0. Méron : Davidbena, CC BY-SA 4.0. Tombes du Ari et d’Alkabets : Louski1, CC BY-SA 3.0. Ces trois photos viennent de Wikimedia Commons ; elles sont recadrées ou posées sur un fond flou, et ces versions sont sous la même licence (creativecommons.org/licenses/by-sa/4.0). Tombe du Ramhal : Jonat, domaine public.</string>
+    <string name="licences_photos">\n\nPhotos de l’accueil\nOuman : photos d’amis du propriétaire, avec leur accord. Paysages et Kotel : Unsplash (licence Unsplash). Kever Ra’hel : Shlomo Roded (PikiWiki Israel), CC BY 2.5. Tombe de Rabbi Meïr Baal Haness : Djampa, CC BY-SA 4.0. Tombes du Ari et d’Alkabets : Louski1, CC BY-SA 3.0. Ces photos viennent de Wikimedia Commons ; elles sont posées sur un fond flou ou recadrées, et ces versions sont sous la même licence que l’original (creativecommons.org/licenses). Tombe du Ramhal : Jonat, domaine public.</string>
 </resources>

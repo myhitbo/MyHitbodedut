@@ -28,9 +28,9 @@
     <string name="fond_photo_lagon_australie">Lagoon, Australia</string>
     <string name="fond_photo_crepuscule_australie">Dusk, Australia</string>
     <string name="fond_photo_kever_rahel">Rachel’s Tomb</string>
-    <string name="fond_photo_meron">Meron, Rabbi Shimon bar Yochai</string>
     <string name="fond_photo_ari">Tomb of the Arizal, Safed</string>
     <string name="fond_photo_alkabets">Tomb of Rabbi Shlomo Alkabetz, Safed</string>
+    <string name="fond_photo_rabbi_meir">Tomb of Rabbi Meir Baal HaNess, Tiberias</string>
     <string name="fond_photo_ramhal">Tomb of the Ramchal, Tiberias</string>
-    <string name="licences_photos">\n\nHome screen photos\nUman: photos by friends of the owner, used with their permission. Landscapes and the Western Wall: Unsplash (Unsplash License). Rachel’s Tomb: Daniel Ventura, CC BY-SA 4.0. Meron: Davidbena, CC BY-SA 4.0. Tombs of the Arizal and of Alkabetz: Louski1, CC BY-SA 3.0. These three photos come from Wikimedia Commons; they are cropped or set on a blurred background, and these versions are under the same license (creativecommons.org/licenses/by-sa/4.0). Tomb of the Ramchal: Jonat, public domain.</string>
+    <string name="licences_photos">\n\nHome screen photos\nUman: photos by friends of the owner, used with their permission. Landscapes and the Western Wall: Unsplash (Unsplash License). Rachel’s Tomb: Shlomo Roded (PikiWiki Israel), CC BY 2.5. Tomb of Rabbi Meir Baal HaNess: Djampa, CC BY-SA 4.0. Tombs of the Arizal and of Alkabetz: Louski1, CC BY-SA 3.0. These photos come from Wikimedia Commons; they are set on a blurred background or cropped, and these versions are under the same license as the original (creativecommons.org/licenses). Tomb of the Ramchal: Jonat, public domain.</string>
 </resources>

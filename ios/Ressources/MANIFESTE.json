@@ -13332,8 +13332,8 @@
   {
    "chemin": "Ressources/Images/fond_kever_rahel.webp",
    "source": "android/app/src/main/res/drawable-nodpi/fond_kever_rahel.webp",
-   "octets": 22848,
-   "sha256": "ffb53262838a48bda17648cfe6c535c455cbf9a0564ae4bd9e12ed8b42a68387",
+   "octets": 29244,
+   "sha256": "4e97399476ca0b3f6a97d316b8cd431930e85b00a58b5aa2a373434ea9d20cbd",
    "licence": "fournies par le propriétaire",
    "mention": ""
   },
@@ -13402,14 +13402,6 @@
    "mention": ""
   },
   {
-   "chemin": "Ressources/Images/fond_meron.webp",
-   "source": "android/app/src/main/res/drawable-nodpi/fond_meron.webp",
-   "octets": 28870,
-   "sha256": "83850443695ed33f81de430ea650c3cc945bd1321fb50b7da2eb7f07fc7d9b14",
-   "licence": "fournies par le propriétaire",
-   "mention": ""
-  },
-  {
    "chemin": "Ressources/Images/fond_montagne_nz.webp",
    "source": "android/app/src/main/res/drawable-nodpi/fond_montagne_nz.webp",
    "octets": 153148,
@@ -13434,10 +13426,18 @@
    "mention": ""
   },
   {
+   "chemin": "Ressources/Images/fond_rabbi_meir.webp",
+   "source": "android/app/src/main/res/drawable-nodpi/fond_rabbi_meir.webp",
+   "octets": 23730,
+   "sha256": "b928a090b82ee119bf11a97a4d69f423826862e54f3aabc6b1a2e4c6456f4663",
+   "licence": "fournies par le propriétaire",
+   "mention": ""
+  },
+  {
    "chemin": "Ressources/Images/fond_ramhal.webp",
    "source": "android/app/src/main/res/drawable-nodpi/fond_ramhal.webp",
-   "octets": 52998,
-   "sha256": "155a10ea965192ae2260645f799ab2eb8e7f093c94c5af92095abb412ce5f41a",
+   "octets": 24154,
+   "sha256": "8ad1b5f8af9cc2d2564cc557cabd742f0721c6f7f19da6b240abe9bf65c4b232",
    "licence": "fournies par le propriétaire",
    "mention": ""
   },
