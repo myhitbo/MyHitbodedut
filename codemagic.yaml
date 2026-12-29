@@ -11,6 +11,8 @@
 #                      À chaque envoi sur une branche claude/ios-* qui touche l'app ou ses extensions.
 #   ios-dev          : archive de développement signée, pour l'iPhone de l'ami (recette R1).
 #                      À la main ; demande le compte Apple (P1) et la clé d'API (P2), voir ios/SIGNATURE.md.
+#   ios-testflight   : la construction SANS_BARRIERE, signée App Store et envoyée sur TestFlight
+#                      (groupe externe « Testeurs », lien public, sans UDID). À la main.
 
 definitions:
   instance: &instance
@@ -161,3 +163,47 @@ workflows:
           done
     artifacts:
       - ios/build/*.ipa
+
+  ios-testflight:
+    name: iOS – TestFlight sans la barrière
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: MyHitbodedut
+    environment:
+      xcode: 26.6
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.myhitbodedut   # et com.myhitbodedut.widgets
+    scripts:
+      - *xcodegen
+      - name: Projet SANS_BARRIERE
+        script: cd ios && "$XG" generate --spec project-sans-barriere.yml
+      - name: Profils de signature
+        script: xcode-project use-profiles --project ios/MyHitbodedut.xcodeproj
+      - name: Archive (numéro de build = numéro Codemagic)
+        script: |
+          xcode-project build-ipa --project ios/MyHitbodedut.xcodeproj --scheme MyHitbodedut \
+            --ipa-directory ios/build \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$BUILD_NUMBER"
+      - name: Une seule extension, aucune trace de Family Controls
+        script: |
+          set -eo pipefail
+          cd ios/build
+          rm -rf Payload && unzip -q -o ./*.ipa
+          APP=Payload/MyHitbodedut.app
+          ls -d "$APP"/PlugIns/*.appex
+          test "$(ls -d "$APP"/PlugIns/*.appex | wc -l | tr -d ' ')" -eq 1
+          for p in "$APP" "$APP"/PlugIns/*.appex; do
+            if codesign -d --entitlements - --xml "$p" 2>/dev/null | grep -q 'com.apple.developer.family-controls'; then
+              echo "Family Controls présent : $p"; exit 1
+            fi
+          done
+    artifacts:
+      - ios/build/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups:
+          - Testeurs

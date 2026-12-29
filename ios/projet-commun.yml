@@ -69,6 +69,8 @@ targetTemplates:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
+        # Seul HTTPS (URLSession) : chiffrement exempté, App Store Connect ne pose plus la question à chaque build.
+        ITSAppUsesNonExemptEncryption: false
         # La position du téléphone (PORTAGE.md § 2.2.5) : approximative par défaut, comme ACCESS_COARSE_LOCATION ;
         # précise pour une fois au relevé GPS du vol. Les phrases sont traduites dans Chaines/InfoPlist.xcstrings.
         NSLocationWhenInUseUsageDescription: "Your location is only used for zmanim, the direction of Jerusalem and, in flight, the times below the plane. It stays on the device."
